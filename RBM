@@ -70,3 +70,4 @@ function addProduct(){let name=$('pname').value.trim(),price=Number($('pprice').
 function drawOrders(){let a=JSON.parse(localStorage.getItem('rbmOrders')||'[]');$('orders').innerHTML=a.map(o=>`<div class="summary"><b>${o.id}</b> — ${escapeHTML(o.status)}<br>${escapeHTML(o.name)} | ${escapeHTML(o.phone)}<br>${escapeHTML(o.address)}<br>Payment: ${o.payment} | Total: ৳${o.total}<br><small>${escapeHTML(o.created)}</small></div>`).join('')||'No orders yet.'}
 render();
 </script></body></html>
+<meta name="google-site-verification" content="bN-Umx37wL8_irrmyvBMwf8ivLup0N5CAAoofrwPh6c" />
