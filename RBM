@@ -1,7 +1,215 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="google" content="notranslate"><title>RBM Online Shopping</title>
+<meta name="google" content="notranslate"><title>RBM Online Shopping</title><style>
+  .product-card img,
+  .product img,
+  img[class*="product"] {
+    object-fit: contain !important;
+    background-color: #ffffff;
+    cursor: pointer;
+  }
+
+  #rbmProductModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+
+  #rbmProductModal.active {
+    display: flex;
+  }
+
+  .rbm-modal-box {
+    background: #ffffff;
+    color: #111111;
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 14px;
+    padding: 16px;
+    position: relative;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  .rbm-close-btn {
+    position: sticky;
+    top: 0;
+    float: right;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: #f1f1f1;
+    color: #111111;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .rbm-modal-img-wrap {
+    width: 100%;
+    height: 290px;
+    background: #f8f8f8;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 14px;
+    clear: both;
+  }
+
+  .rbm-modal-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .rbm-modal-cat {
+    font-size: 12px;
+    color: #f85606;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .rbm-modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    line-height: 1.35;
+  }
+
+  .rbm-modal-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: #f85606;
+    margin-bottom: 14px;
+  }
+
+  .rbm-modal-cart-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #f85606;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style><div id="rbmProductModal" onclick="rbmCloseOnBackdrop(event)">
+  <div class="rbm-modal-box">
+    <button type="button" class="rbm-close-btn" onclick="rbmCloseModal()" aria-label="Close">&times;</button>
+    <div class="rbm-modal-img-wrap">
+      <img id="rbmModalImg" src="" alt="Product Preview" />
+    </div>
+    <div id="rbmModalCat" class="rbm-modal-cat"></div>
+    <h3 id="rbmModalTitle" class="rbm-modal-title"></h3>
+    <div id="rbmModalPrice" class="rbm-modal-price"></div>
+    <button type="button" id="rbmModalAddBtn" class="rbm-modal-cart-btn">Add to Cart</button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    let targetCardForCart = null;
+
+    function findCardElement(el) {
+      const selectors = [
+        ".product-card",
+        ".product-item",
+        ".product",
+        ".card",
+        ".item",
+        "article"
+      ];
+      for (const sel of selectors) {
+        const match = el.closest(sel);
+        if (match && match.querySelector("img")) return match;
+      }
+      let parent = el.parentElement;
+      for (let i = 0; i < 4 && parent; i++) {
+        if (parent.querySelector("img")) return parent;
+        parent = parent.parentElement;
+      }
+      return null;
+    }
+
+    function extractCardData(card) {
+      const img = card.querySelector("img");
+      const imgSrc = img ? (img.currentSrc || img.src) : "";
+
+      const texts = Array.from(card.querySelectorAll("h1, h2, h3, h4, p, span, div"))
+        .map((node) => {
+          const hasChildBlock = node.querySelector("img, button, h1, h2, h3, h4, p");
+          return hasChildBlock ? "" : node.textContent.trim();
+        })
+        .filter((t) => t.length > 0 && !/add to cart/i.test(t));
+
+      const uniqueTexts = [...new Set(texts)];
+      const priceText = uniqueTexts.find((t) => /৳|BDT|\d{2,}/i.test(t) && t.length <= 20) || "";
+      const titleText =
+        uniqueTexts.find((t) => t !== priceText && t.length > 3 && !/fashion|watches|all/i.test(t)) ||
+        "Product";
+      const catText =
+        uniqueTexts.find((t) => t !== titleText && t !== priceText && t.length <= 25) ||
+        "RBM Store";
+
+      const cartBtn = Array.from(card.querySelectorAll("button, a, div")).find((btn) =>
+        /add to cart/i.test(btn.textContent.trim())
+      );
+
+      return { imgSrc, titleText, priceText, catText, cartBtn };
+    }
+
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("#rbmProductModal")) return;
+      if (e.target.closest("button, a, input, select, textarea")) {
+        const txt = e.target.closest("button, a").textContent.trim();
+        if (/add to cart/i.test(txt)) return;
+      }
+
+      const card = findCardElement(e.target);
+      if (!card) return;
+
+      const data = extractCardData(card);
+      if (!data.imgSrc) return;
+
+      targetCardForCart = data.cartBtn || null;
+      document.getElementById("rbmModalImg").src = data.imgSrc;
+      document.getElementById("rbmModalCat").textContent = data.catText;
+      document.getElementById("rbmModalTitle").textContent = data.titleText;
+      document.getElementById("rbmModalPrice").textContent = data.priceText;
+
+      document.getElementById("rbmProductModal").classList.add("active");
+    });
+
+    document.getElementById("rbmModalAddBtn").addEventListener("click", function () {
+      if (targetCardForCart) {
+        targetCardForCart.click();
+      }
+      rbmCloseModal();
+    });
+
+    window.rbmCloseModal = function () {
+      document.getElementById("rbmProductModal").classList.remove("active");
+    };
+
+    window.rbmCloseOnBackdrop = function (e) {
+      if (e.target && e.target.id === "rbmProductModal") {
+        rbmCloseModal();
+      }
+    };
+  })();
+</script>
 <style><meta name="google-site-verification" content="bN-Umx37wL8_irrmyvBMwf8ivLup0N5CAAoofrwPh6c" />
 :root{--o:#f36b21;--bg:#f5f6f8;--line:#e7e9ee}*{box-sizing:border-box}
 body{margin:0;font-family:Arial,system-ui,sans-serif;background:var(--bg);color:#20232a}
