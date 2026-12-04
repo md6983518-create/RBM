@@ -9,176 +9,130 @@
   <style>
     :root { --o: #f36b21; --bg: #f5f6f8; --line: #e7e9ee; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, system-ui, sans-serif; background: var(--bg); color: #20232a; }
-    header { background: #fff; position: sticky; top: 0; z-index: 2; box-shadow: 0 2px 10px #0001; }
-    .wrap { max-width: 1100px; margin: auto; padding: 14px 16px; }
-    .top { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-    .logo { font-size: 27px; font-weight: 900; color: var(--o); }
-    .search { display: flex; flex: 1; min-width: 180px; }
-    input, textarea, select { width: 100%; padding: 11px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: white; }
+    body { margin: 0; font-family: Arial, system-ui, sans-serif; background: var(--bg); color: #20232a; padding-bottom: 70px; }
+    header { background: #fff; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 10px #0001; }
+    .wrap { max-width: 1100px; margin: auto; padding: 12px 16px; }
+    .top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .logo { font-size: 26px; font-weight: 900; color: var(--o); }
+    .search { display: flex; flex: 1; min-width: 170px; }
+    input, textarea, select { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: white; }
     .search input { border-radius: 8px 0 0 8px; }
-    .btn { padding: 10px 14px; border: 0; border-radius: 8px; background: var(--o); color: #fff; font-weight: 700; cursor: pointer; }
+    .btn { padding: 9px 13px; border: 0; border-radius: 8px; background: var(--o); color: #fff; font-weight: 700; cursor: pointer; font-size: 13px; }
     .light { background: #fff; color: #333; border: 1px solid var(--line); }
-    nav { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 10px; }
-    nav button { border: 1px solid var(--line); background: #fff; border-radius: 20px; padding: 8px 12px; cursor: pointer; }
-    nav button.active { background: var(--o); color: white; }
-    .hero { background: linear-gradient(110deg, #f36b21, #ffb15f); color: #fff; border-radius: 15px; padding: 24px; margin: 18px 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
-    .card, .panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-    .card { cursor: pointer; position: relative; }
-    .card img { width: 100%; height: 145px; object-fit: contain; background: #fff; }
-    .img-badge {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: rgba(0, 0, 0, 0.65);
+    .danger { background: #dc3545; color: #fff; }
+    .success { background: #198754; color: #fff; }
+    .info { background: #0d6efd; color: #fff; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 8px; }
+    nav button { border: 1px solid var(--line); background: #fff; border-radius: 20px; padding: 7px 12px; cursor: pointer; font-size: 13px; }
+    nav button.active { background: var(--o); color: white; border-color: var(--o); }
+
+    /* অফার ব্যানার ও থাম্বনেইল */
+    .offer-strip { display: flex; gap: 10px; overflow-x: auto; padding: 10px 0 4px; }
+    .offer-card {
+      min-width: 215px;
+      background: linear-gradient(120deg, #ff512f, #f09819);
       color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
     }
-    .body { padding: 11px; }
-    .price { color: var(--o); font-weight: 800; margin: 8px 0; }
+    .offer-card img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: #fff; }
+    .offer-card b { display: block; font-size: 14px; }
+    .offer-card small { font-size: 11px; opacity: 0.95; }
+
+    .hero { background: linear-gradient(110deg, #f36b21, #ffb15f); color: #fff; border-radius: 15px; padding: 20px; margin: 14px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
+    .card, .panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .card { cursor: pointer; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+    .card img { width: 100%; height: 145px; object-fit: contain; background: #fff; }
+    .img-badge { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.68); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .disc-badge { position: absolute; top: 8px; right: 8px; background: #dc3545; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .body { padding: 10px; }
+    .price-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+    .price { color: var(--o); font-weight: 800; font-size: 16px; }
+    .old-price { color: #8c95a6; text-decoration: line-through; font-size: 12px; }
+    .stock-txt { font-size: 11px; font-weight: 700; color: #198754; }
+    .stock-out { font-size: 11px; font-weight: 700; color: #dc3545; }
+    .card-actions { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+    .like-btn { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 7px 9px; cursor: pointer; font-size: 13px; }
+    .like-btn.liked { background: #fff0f3; border-color: #ff4d6d; color: #ff4d6d; }
+
     .panel { padding: 16px; margin: 16px 0; }
     .hidden { display: none !important; }
     .field { display: grid; gap: 6px; margin: 10px 0; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; }
     .row > * { flex: 1; min-width: 0; }
     .muted { color: #697386; font-size: 13px; }
-    .item { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: center; }
+    .item { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: center; flex-wrap: wrap; }
+    .qty-box { display: flex; align-items: center; gap: 6px; }
+    .qty-box button { width: 28px; height: 28px; border: 1px solid var(--line); background: #fff; border-radius: 6px; font-weight: bold; cursor: pointer; }
     .summary { background: #fafafa; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 12px 0; }
-    .note { background: #fff6f0; border: 1px solid #ffd5bc; color: #9a3b08; border-radius: 8px; padding: 10px; margin-top: 8px; font-size: 13px; }
+    .note { background: #fff6f0; border: 1px solid #ffd5bc; color: #9a3b08; border-radius: 8px; padding: 10px; margin-top: 8px; font-size: 13px; line-height: 1.5; }
+    .reply-box { background: #eef6ff; border: 1px solid #b6d4fe; color: #084298; border-radius: 8px; padding: 8px 10px; margin-top: 6px; font-size: 13px; }
+    .bkash-box { background: #fff0f6; border: 1px solid #ffadd2; color: #9e1068; border-radius: 10px; padding: 12px; margin-top: 8px; }
+    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .chip-btn { padding: 6px 11px; border-radius: 16px; border: 1px solid var(--line); background: #fff; color: #20232a; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .chip-btn.active { background: var(--o); color: #fff; border-color: var(--o); }
+    .status-pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #eee; }
+    .status-Confirmed, .status-Packed, .status-Shipped, .status-Delivered { background: #d1e7dd; color: #0f5132; }
+    .status-Cancelled { background: #f8d7da; color: #842029; }
+    .status-New { background: #fff3cd; color: #664d03; }
+
+    /* রিসেন্টলি ভিউড */
+    .recent-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+    .recent-item { min-width: 130px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px; cursor: pointer; flex-shrink: 0; }
+    .recent-item img { width: 100%; height: 75px; object-fit: contain; }
+
+    /* ফ্লোটিং সাপোর্ট বাটন */
+    .float-support {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 50;
+      display: flex;
+      gap: 8px;
+    }
+    .float-btn {
+      padding: 11px 15px;
+      border-radius: 999px;
+      border: 0;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
     @media(max-width:560px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .card img { height: 120px; }
     }
 
-    /* প্রোডাক্ট ডিটেইলস ও মাল্টি-ইমেজ গ্যালারি পপআপ */
-    #rbmProductModal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      z-index: 99999;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }
+    /* প্রোডাক্ট ডিটেইলস পপআপ */
+    #rbmProductModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 99999; align-items: center; justify-content: center; padding: 14px; }
     #rbmProductModal.active { display: flex; }
-    .rbm-modal-box {
-      background: #ffffff;
-      color: #111111;
-      width: 100%;
-      max-width: 440px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 14px;
-      padding: 16px;
-      position: relative;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-    .rbm-close-btn {
-      position: sticky;
-      top: 0;
-      float: right;
-      width: 34px;
-      height: 34px;
-      border: none;
-      border-radius: 50%;
-      background: #f1f1f1;
-      color: #111111;
-      font-size: 20px;
-      font-weight: bold;
-      cursor: pointer;
-      z-index: 3;
-    }
-    .rbm-modal-img-wrap {
-      width: 100%;
-      height: 280px;
-      background: #f8f8f8;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      margin-bottom: 10px;
-      clear: both;
-      position: relative;
-    }
+    .rbm-modal-box { background: #fff; color: #111; width: 100%; max-width: 460px; max-height: 92vh; overflow-y: auto; border-radius: 14px; padding: 16px; position: relative; box-shadow: 0 12px 32px rgba(0,0,0,0.35); }
+    .rbm-close-btn { position: sticky; top: 0; float: right; width: 34px; height: 34px; border: none; border-radius: 50%; background: #f1f1f1; color: #111; font-size: 20px; font-weight: bold; cursor: pointer; z-index: 3; }
+    .rbm-modal-img-wrap { width: 100%; height: 250px; background: #f8f8f8; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px; clear: both; position: relative; }
     .rbm-modal-img-wrap img { width: 100%; height: 100%; object-fit: contain; }
-    .rbm-nav-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 34px;
-      height: 34px;
-      border: none;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.55);
-      color: #fff;
-      font-size: 18px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+    .rbm-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: none; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; font-size: 18px; font-weight: bold; cursor: pointer; }
     .rbm-prev-btn { left: 8px; }
     .rbm-next-btn { right: 8px; }
-    .rbm-counter {
-      position: absolute;
-      bottom: 8px;
-      right: 10px;
-      background: rgba(0, 0, 0, 0.65);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .rbm-thumbs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-    }
-    .rbm-thumb {
-      width: 56px;
-      height: 56px;
-      object-fit: contain;
-      background: #f8f8f8;
-      border: 2px solid #e7e9ee;
-      border-radius: 8px;
-      padding: 2px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
+    .rbm-counter { position: absolute; bottom: 8px; right: 10px; background: rgba(0,0,0,0.65); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .rbm-thumbs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+    .rbm-thumb { width: 52px; height: 52px; object-fit: contain; background: #f8f8f8; border: 2px solid #e7e9ee; border-radius: 8px; padding: 2px; cursor: pointer; flex-shrink: 0; }
     .rbm-thumb.active { border-color: #f85606; }
     .rbm-modal-cat { font-size: 12px; color: #f85606; font-weight: 600; margin-bottom: 4px; }
     .rbm-modal-title { font-size: 18px; font-weight: 700; margin: 0 0 8px; line-height: 1.35; }
-    .rbm-modal-price { font-size: 20px; font-weight: 800; color: #f85606; margin-bottom: 14px; }
-    .rbm-modal-actions { display: flex; gap: 10px; }
-    .rbm-modal-cart-btn {
-      flex: 1;
-      padding: 12px;
-      border: 1px solid #f85606;
-      border-radius: 8px;
-      background: #fff;
-      color: #f85606;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .rbm-modal-order-btn {
-      flex: 1;
-      padding: 12px;
-      border: none;
-      border-radius: 8px;
-      background: #f85606;
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .rbm-modal-actions { display: flex; gap: 10px; margin-top: 12px; }
+    .rbm-modal-cart-btn { flex: 1; padding: 11px; border: 1px solid #f85606; border-radius: 8px; background: #fff; color: #f85606; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .rbm-modal-order-btn { flex: 1; padding: 11px; border: none; border-radius: 8px; background: #f85606; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .review-box { background: #f9fafb; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-top: 8px; font-size: 13px; }
   </style>
 </head>
 <body>
@@ -192,6 +146,7 @@
         <input id="search" placeholder="Search products..." oninput="render()">
         <button class="btn" onclick="render()">Search</button>
       </div>
+      <button class="btn light" onclick="show('account')" id="accBtn">👤 Account</button>
       <button class="btn light" onclick="show('cart')">🛒 Cart <b id="cc">0</b></button>
       <button class="btn light" onclick="show('admin')">Admin</button>
     </div>
@@ -199,58 +154,165 @@
   </header>
 
   <main class="wrap">
+    <!-- হোম পেজ -->
     <section id="home">
+      <div class="offer-strip">
+        <div class="offer-card" onclick="filterCat('All')">
+          <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=200" alt="Offer">
+          <div><b>Mega Flash Sale</b><small>Code: RBM10 / SAVE50</small></div>
+        </div>
+        <div class="offer-card" style="background:linear-gradient(120deg,#11998e,#38ef7d)" onclick="filterCat('Fashion')">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200" alt="Fashion">
+          <div><b>Fashion Offer</b><small>Sizes S, M, L, XL</small></div>
+        </div>
+        <div class="offer-card" style="background:linear-gradient(120deg,#8e2de2,#4a00e0)" onclick="filterCat('Watches')">
+          <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=200" alt="Watch">
+          <div><b>Watch Deal</b><small>Buy up to 20 pcs</small></div>
+        </div>
+      </div>
+
       <div class="hero">
         <h1>Smart Shopping, Easy Life</h1>
         <p>Find your favorite products in one place — RBM</p>
       </div>
+
       <h2>All Products</h2>
       <div id="products" class="grid"></div>
+
+      <div id="recentWrap" class="hidden" style="margin-top:22px;">
+        <h3>Recently Viewed</h3>
+        <div id="recentList" class="recent-strip"></div>
+      </div>
     </section>
 
+    <!-- কাস্টমার অ্যাকাউন্ট, অর্ডার ও মেসেজ সেকশন -->
+    <section id="account" class="panel hidden">
+      <h2>Customer Account</h2>
+      <div id="authBox">
+        <p class="muted">আপনার জিমেইল অথবা মোবাইল নম্বর দিয়ে অ্যাকাউন্ট খুলুন বা লগইন করুন।</p>
+        <div class="field">Your Name<input id="uName" placeholder="আপনার নাম"></div>
+        <div class="field">Gmail or Mobile Number<input id="uContact" placeholder="example@gmail.com বা 01XXXXXXXXX"></div>
+        <button class="btn" onclick="customerLogin()">Login / Create Account</button>
+      </div>
+
+      <div id="userDash" class="hidden">
+        <div class="summary" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div><b id="userTitle"></b><br><small id="userSub" class="muted"></small></div>
+          <button class="btn light" onclick="customerLogout()">Logout</button>
+        </div>
+
+        <h3>My Orders (অর্ডার বাতিল বা ইনভয়েস দেখুন)</h3>
+        <div id="myOrders"></div>
+
+        <h3>Customer Support Message (ডেলিভারি বা অন্য কোনো সমস্যা হলে মেসেজ দিন)</h3>
+        <div class="field">
+          <textarea id="msgText" placeholder="যেমন: আমার অর্ডারটি এখনো ডেলিভারি হয় নাই, দয়া করে চেক করুন..."></textarea>
+        </div>
+        <button class="btn" onclick="sendCustomerMsg()">Send Message</button>
+        <div id="myMessages" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- কার্ট পেজ (একসাথে ২০টি পর্যন্ত অর্ডার) -->
     <section id="cart" class="panel hidden">
-      <h2>Your Cart</h2>
+      <h2>Your Cart (একসাথে সর্বোচ্চ ২০টি করে অর্ডার করা যাবে)</h2>
       <div id="cartitems"></div>
       <h3 id="total"></h3>
       <button class="btn" onclick="goCheckout()">Proceed to Checkout</button>
     </section>
 
+    <!-- অর্ডার পেজ -->
     <section id="checkout" class="panel hidden">
       <h2>Place Your Order</h2>
       <div class="field">Full Name<input id="buyer" placeholder="Enter your name"></div>
       <div class="field">Mobile Number<input id="phone" placeholder="01XXXXXXXXX" inputmode="tel"></div>
-      <div class="field">Delivery Address<textarea id="address" placeholder="House, area, thana/upazila, district"></textarea></div>
+
+      <div class="row">
+        <div class="field">
+          District (জেলা)
+          <select id="district" onchange="onDistrictChange()">
+            <option value="">-- Select District --</option>
+          </select>
+          <div class="chip-row" id="quickDistricts"></div>
+        </div>
+        <div class="field">
+          Thana / Upazila (থানা/উপজেলা)
+          <select id="thana" onchange="onThanaChange()">
+            <option value="">-- Select Thana/Upazila --</option>
+          </select>
+          <div class="chip-row" id="quickThanas"></div>
+        </div>
+      </div>
+
+      <div class="field">Delivery Address (বিস্তারিত ঠিকানা)<textarea id="address" placeholder="House, road/village, landmark"></textarea></div>
+
       <div class="field">Delivery Area
         <select id="zone" onchange="updateTotal()">
           <option value="60">Inside Dhaka — Delivery ৳60</option>
           <option value="120">Outside Dhaka — Delivery ৳120</option>
         </select>
       </div>
-      <div class="field">Payment Method<select id="pay"><option>Cash on Delivery</option></select></div>
-      <div class="note">Cash on Delivery: Pay the delivery person when you receive your parcel.</div>
+
+      <div class="row">
+        <div class="field">Promo Code (Optional: RBM10 বা SAVE50)
+          <input id="promo" placeholder="Enter promo code" oninput="updateTotal()">
+        </div>
+        <div class="field">Payment Method
+          <select id="pay" onchange="togglePaymentBox()">
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="bKash">bKash (01327415021)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="codNote" class="note">Cash on Delivery: Pay the delivery person when you receive your parcel.</div>
+
+      <div id="bkashBox" class="bkash-box hidden">
+        <b>bKash Personal / Agent Number:</b> <code>01327415021</code>
+        <div class="muted" style="color:#9e1068;margin-top:4px;">Send Money / Payment করে নিচে আপনার বিকাশ নম্বর ও TrxID দিন।</div>
+        <div class="field">Your bKash Number<input id="bkashSender" placeholder="01XXXXXXXXX" inputmode="tel"></div>
+        <div class="field">bKash Transaction ID (TrxID)<input id="bkashTrx" placeholder="e.g. 9XK4L2P8"></div>
+      </div>
+
       <div class="summary" id="bill"></div>
       <button class="btn" onclick="placeOrder()">Confirm Order</button>
     </section>
 
+    <!-- অ্যাডমিন প্যানেল -->
     <section id="admin" class="panel hidden">
       <h2>RBM Admin Demo</h2>
-      <p class="muted">This PIN is for local demo use only. A live store requires secure server-side authentication.</p>
+      <p class="muted">Demo PIN: 2468</p>
       <div class="field">Demo PIN<input id="pin" type="password" placeholder="2468"></div>
       <button class="btn" onclick="login()">Login</button>
       <div id="adminarea" class="hidden">
         <h3>Add a New Product</h3>
         <div class="field">Product Name<input id="pname"></div>
         <div class="row">
-          <div class="field">Price (BDT)<input id="pprice" type="number" min="1"></div>
+          <div class="field">Regular Price (আসল দাম)<input id="pold" type="number" min="0" placeholder="e.g. 650"></div>
+          <div class="field">Offer Price (ডিসকাউন্ট দাম)<input id="pprice" type="number" min="1" placeholder="e.g. 350"></div>
+          <div class="field">Stock Qty<input id="pstock" type="number" min="0" value="20"></div>
           <div class="field">Category<input id="pcat" placeholder="Fashion"></div>
         </div>
-        <div class="field">Choose Product Images (Multiple colors/angles)<input id="photo" type="file" accept="image/*" multiple></div>
+        <div class="field">Choose Product Images (Multiple colors)<input id="photo" type="file" accept="image/*" multiple></div>
         <button class="btn" onclick="addProduct()">Add Product</button>
-        <h3>Order List</h3>
+
+        <h3>Manage Products (Edit / Delete)</h3>
+        <div id="adminProducts"></div>
+
+        <h3>Order List (কনফার্ম / ট্র্যাক / বাতিল / ইনভয়েস)</h3>
         <div id="orders"></div>
+
+        <h3>Customer Messages & Reply</h3>
+        <div id="adminMsgs"></div>
       </div>
     </section>
   </main>
+
+  <!-- ফ্লোটিং সাপোর্ট বাটন -->
+  <div class="float-support">
+    <a class="float-btn" style="background:#25d366" href="https://wa.me/8801327415021" target="_blank">WhatsApp</a>
+    <a class="float-btn" style="background:#f36b21" href="tel:01327415021">Call Now</a>
+  </div>
 
   <footer class="wrap muted">© RBM Online Shopping</footer>
 
@@ -260,71 +322,188 @@
       <button type="button" class="rbm-close-btn" onclick="rbmCloseModal()" aria-label="Close">&times;</button>
       <div class="rbm-modal-img-wrap">
         <img id="rbmModalImg" src="" alt="Product Preview" />
-        <button type="button" id="rbmPrevBtn" class="rbm-nav-btn rbm-prev-btn" onclick="changeSlide(-1)" aria-label="Previous">&lsaquo;</button>
-        <button type="button" id="rbmNextBtn" class="rbm-nav-btn rbm-next-btn" onclick="changeSlide(1)" aria-label="Next">&rsaquo;</button>
+        <button type="button" id="rbmPrevBtn" class="rbm-nav-btn rbm-prev-btn" onclick="changeSlide(-1)">&lsaquo;</button>
+        <button type="button" id="rbmNextBtn" class="rbm-nav-btn rbm-next-btn" onclick="changeSlide(1)">&rsaquo;</button>
         <span id="rbmImgCounter" class="rbm-counter">1/1</span>
       </div>
       <div id="rbmThumbs" class="rbm-thumbs"></div>
       <div id="rbmModalCat" class="rbm-modal-cat"></div>
       <h3 id="rbmModalTitle" class="rbm-modal-title"></h3>
-      <div id="rbmModalPrice" class="rbm-modal-price"></div>
+      <div class="price-row">
+        <span id="rbmModalPrice" class="price" style="font-size:20px;"></span>
+        <span id="rbmModalOldPrice" class="old-price"></span>
+        <span id="rbmModalDisc" style="color:#dc3545;font-size:12px;font-weight:700;"></span>
+      </div>
+      <div id="rbmModalStock" style="margin-bottom:8px;"></div>
+
+      <div class="row">
+        <div class="field">Size:
+          <select id="modalSize">
+            <option>Free Size</option>
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+          </select>
+        </div>
+        <div class="field">Quantity (Max 20):
+          <input id="modalQty" type="number" min="1" max="20" value="1">
+        </div>
+      </div>
+
       <div class="rbm-modal-actions">
         <button type="button" id="rbmModalAddBtn" class="rbm-modal-cart-btn">Add to Cart</button>
         <button type="button" id="rbmModalOrderBtn" class="rbm-modal-order-btn">Order Now</button>
+      </div>
+      <button type="button" class="btn light" style="width:100%;margin-top:8px;" onclick="shareCurrentProduct()">Share Product Link</button>
+
+      <hr style="margin:14px 0;border:0;border-top:1px solid var(--line);">
+      <b>Customer Reviews & Rating</b>
+      <div id="modalReviews"></div>
+      <div class="row" style="margin-top:8px;">
+        <select id="revRating" style="max-width:110px;">
+          <option value="5">★★★★★ (5)</option>
+          <option value="4">★★★★☆ (4)</option>
+          <option value="3">★★★☆☆ (3)</option>
+          <option value="2">★★☆☆☆ (2)</option>
+          <option value="1">★☆☆☆☆ (1)</option>
+        </select>
+        <input id="revText" placeholder="আপনার মতামত লিখুন...">
+        <button type="button" class="btn" onclick="addReview()">Post</button>
       </div>
     </div>
   </div>
 
   <script>
     const $ = id => document.getElementById(id);
+
+    const BD_LOCATIONS = {
+      "Dhaka": ["Dhaka North", "Dhaka South", "Savar", "Dhamrai", "Keraniganj", "Nawabganj", "Dohar"],
+      "Chattogram": ["Chattogram Sadar", "Cox's Bazar", "Cumilla", "Feni", "Brahmanbaria", "Noakhali", "Chandpur", "Lakshmipur"],
+      "Rajshahi": ["Rajshahi Sadar", "Bogura", "Pabna", "Sirajganj", "Naogaon", "Natore"],
+      "Sylhet": ["Sylhet Sadar", "Moulvibazar", "Habiganj", "Sunamganj"],
+      "Khulna": ["Khulna Sadar", "Jashore", "Satkhira", "Kushtia", "Jhenaidah", "Bagerhat"],
+      "Barishal": ["Barishal Sadar", "Bhola", "Patuakhali", "Pirojpur"],
+      "Rangpur": ["Rangpur Sadar", "Dinajpur", "Gaibandha", "Kurigram"],
+      "Mymensingh": ["Mymensingh Sadar", "Jamalpur", "Netrokona", "Sherpur"]
+    };
+
     let rawProducts = JSON.parse(localStorage.getItem('rbmProducts') || 'null') || [
-      { id: 1, name: 'Stylish T-Shirt', price: 350, cat: 'Fashion', imgs: ['https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500'] },
-      { id: 2, name: 'Casual Watch', price: 650, cat: 'Watches', imgs: ['https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500'] }
+      { id: 1, name: 'Stylish T-Shirt', oldPrice: 550, price: 350, stock: 20, cat: 'Fashion', likes: 12, reviews: [{ user: 'Rifat', rating: 5, text: 'কাপড় খুব ভালো!' }], imgs: ['https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500'] },
+      { id: 2, name: 'Casual Watch', oldPrice: 950, price: 650, stock: 15, cat: 'Watches', likes: 8, reviews: [], imgs: ['https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500'] }
     ];
     let products = rawProducts.map(p => ({
       ...p,
+      oldPrice: p.oldPrice || 0,
+      stock: typeof p.stock === 'number' ? p.stock : 20,
+      likes: p.likes || 0,
+      reviews: Array.isArray(p.reviews) ? p.reviews : [],
       imgs: Array.isArray(p.imgs) && p.imgs.length ? p.imgs : (p.img ? [p.img] : [])
     }));
 
+    let likedIds = JSON.parse(localStorage.getItem('rbmLikes') || '[]');
+    let recentIds = JSON.parse(localStorage.getItem('rbmRecent') || '[]');
+    let currentUser = JSON.parse(localStorage.getItem('rbmUser') || 'null');
     let cart = [], selectedCat = 'All';
     let currentModalProductId = null, currentImages = [], currentImgIndex = 0;
 
+    function saveProducts() {
+      try { localStorage.setItem('rbmProducts', JSON.stringify(products)); return true; }
+      catch (e) { alert('Storage is full. Please use smaller images.'); return false; }
+    }
+
+    function initLocations() {
+      const distSelect = $('district'), districts = Object.keys(BD_LOCATIONS);
+      distSelect.innerHTML = '<option value="">-- Select District --</option>' + districts.map(d => `<option value="${escapeHTML(d)}">${escapeHTML(d)}</option>`).join('');
+      $('quickDistricts').innerHTML = districts.map(d => `<button type="button" class="chip-btn" data-dist="${escapeHTML(d)}" onclick="pickDistrict('${escapeHTML(d)}')">${escapeHTML(d)}</button>`).join('');
+    }
+
+    function pickDistrict(dist) { $('district').value = dist; onDistrictChange(); }
+    function onDistrictChange() {
+      const dist = $('district').value, thanaSelect = $('thana'), quickThanas = $('quickThanas');
+      document.querySelectorAll('#quickDistricts .chip-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.dist === dist));
+      if (!dist || !BD_LOCATIONS[dist]) { thanaSelect.innerHTML = '<option value="">-- Select Thana/Upazila --</option>'; quickThanas.innerHTML = ''; updateTotal(); return; }
+      const thanas = BD_LOCATIONS[dist];
+      thanaSelect.innerHTML = '<option value="">-- Select Thana/Upazila --</option>' + thanas.map(t => `<option value="${escapeHTML(t)}">${escapeHTML(t)}</option>`).join('');
+      quickThanas.innerHTML = thanas.map(t => `<button type="button" class="chip-btn" data-thana="${escapeHTML(t)}" onclick="pickThana('${escapeHTML(t)}')">${escapeHTML(t)}</button>`).join('');
+      $('zone').value = dist === 'Dhaka' ? '60' : '120';
+      updateTotal();
+    }
+    function pickThana(thana) { $('thana').value = thana; onThanaChange(); }
+    function onThanaChange() { const thana = $('thana').value; document.querySelectorAll('#quickThanas .chip-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.thana === thana)); }
+    function togglePaymentBox() { const m = $('pay').value; $('codNote').classList.toggle('hidden', m !== 'Cash on Delivery'); $('bkashBox').classList.toggle('hidden', m !== 'bKash'); }
+
     function show(id) {
-      ['home', 'cart', 'checkout', 'admin'].forEach(x => $(x).classList.toggle('hidden', x !== id));
+      ['home', 'account', 'cart', 'checkout', 'admin'].forEach(x => $(x).classList.toggle('hidden', x !== id));
       if (id === 'cart') drawCart();
-      if (id === 'checkout') updateTotal();
+      if (id === 'checkout') { togglePaymentBox(); updateTotal(); }
+      if (id === 'account') renderAccount();
       if (id === 'admin' && sessionStorage.rbmAdmin === 'yes') {
         $('adminarea').classList.remove('hidden');
-        drawOrders();
+        drawAdminProducts(); drawOrders(); drawAdminMsgs();
       }
       window.scrollTo(0, 0);
     }
 
     function render() {
-      let q = $('search').value.toLowerCase();
-      let cats = ['All', ...new Set(products.map(p => p.cat))];
+      let q = $('search').value.toLowerCase(), cats = ['All', ...new Set(products.map(p => p.cat))];
       $('cats').innerHTML = cats.map(c => `<button class="${selectedCat === c ? 'active' : ''}" onclick="filterCat('${encodeURIComponent(c)}')">${escapeHTML(c)}</button>`).join('');
       let list = products.filter(p => (selectedCat === 'All' || p.cat === selectedCat) && p.name.toLowerCase().includes(q));
       $('products').innerHTML = list.map(p => {
         const mainImg = (p.imgs && p.imgs[0]) || p.img || '';
         const countBadge = (p.imgs && p.imgs.length > 1) ? `<span class="img-badge">${p.imgs.length} colors</span>` : '';
+        const hasDisc = p.oldPrice > p.price, discPct = hasDisc ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
+        const discBadge = hasDisc ? `<span class="disc-badge">-${discPct}%</span>` : '';
+        const isLiked = likedIds.includes(p.id);
+        const stockHtml = p.stock > 0 ? `<span class="stock-txt">In Stock (${p.stock})</span>` : `<span class="stock-out">Out of Stock</span>`;
         return `
           <article class="card" onclick="openProductModal(${p.id})">
-            ${countBadge}
+            ${countBadge}${discBadge}
             <img src="${mainImg}" alt="">
             <div class="body">
               <b>${escapeHTML(p.name)}</b>
-              <div class="muted">${escapeHTML(p.cat)}</div>
-              <div class="price">৳${p.price}</div>
-              <button class="btn" onclick="event.stopPropagation(); addCart(${p.id})">Add to Cart</button>
+              <div class="muted">${escapeHTML(p.cat)} • ${stockHtml}</div>
+              <div class="price-row">
+                <span class="price">৳${p.price}</span>
+                ${hasDisc ? `<span class="old-price">৳${p.oldPrice}</span>` : ''}
+              </div>
+              <div class="card-actions">
+                <button class="btn" style="flex:1" ${p.stock <= 0 ? 'disabled' : ''} onclick="event.stopPropagation(); addCart(${p.id}, 1, 'Free Size')">Add</button>
+                <button class="like-btn ${isLiked ? 'liked' : ''}" onclick="event.stopPropagation(); toggleLike(${p.id})">♥ ${p.likes || 0}</button>
+              </div>
             </div>
           </article>`;
       }).join('') || 'No products found';
+      renderRecent();
+    }
+
+    function renderRecent() {
+      const items = recentIds.map(id => products.find(p => p.id === id)).filter(Boolean);
+      $('recentWrap').classList.toggle('hidden', !items.length);
+      $('recentList').innerHTML = items.map(p => `
+        <div class="recent-item" onclick="openProductModal(${p.id})">
+          <img src="${(p.imgs && p.imgs[0]) || p.img || ''}" alt="">
+          <div style="font-size:12px;font-weight:700;margin-top:4px;">${escapeHTML(p.name)}</div>
+          <div class="price" style="font-size:13px;margin:2px 0;">৳${p.price}</div>
+        </div>`).join('');
+    }
+
+    function toggleLike(id) {
+      let p = products.find(x => x.id === id);
+      if (!p) return;
+      if (likedIds.includes(id)) { likedIds = likedIds.filter(x => x !== id); p.likes = Math.max(0, (p.likes || 1) - 1); }
+      else { likedIds.push(id); p.likes = (p.likes || 0) + 1; }
+      localStorage.setItem('rbmLikes', JSON.stringify(likedIds));
+      saveProducts(); render();
     }
 
     function openProductModal(id) {
       let p = products.find(x => x.id === id);
       if (!p) return;
+      recentIds = [id, ...recentIds.filter(x => x !== id)].slice(0, 8);
+      localStorage.setItem('rbmRecent', JSON.stringify(recentIds));
+      renderRecent();
+
       currentModalProductId = p.id;
       currentImages = (p.imgs && p.imgs.length) ? p.imgs : (p.img ? [p.img] : []);
       currentImgIndex = 0;
@@ -332,106 +511,224 @@
       $('rbmModalCat').textContent = p.cat;
       $('rbmModalTitle').textContent = p.name;
       $('rbmModalPrice').textContent = '৳' + p.price;
+      const hasDisc = p.oldPrice > p.price;
+      $('rbmModalOldPrice').textContent = hasDisc ? '৳' + p.oldPrice : '';
+      $('rbmModalDisc').textContent = hasDisc ? `(Save ৳${p.oldPrice - p.price})` : '';
+      $('rbmModalStock').innerHTML = p.stock > 0 ? `<span class="stock-txt">Available Stock: ${p.stock} pcs</span>` : `<span class="stock-out">Currently Out of Stock</span>`;
+      $('modalQty').value = 1;
+      $('modalSize').value = 'Free Size';
 
       const hasMany = currentImages.length > 1;
       $('rbmPrevBtn').style.display = hasMany ? 'block' : 'none';
       $('rbmNextBtn').style.display = hasMany ? 'block' : 'none';
-
       renderModalGallery();
+      renderReviews(p);
       $('rbmProductModal').classList.add('active');
     }
 
+    function renderReviews(p) {
+      $('modalReviews').innerHTML = (p.reviews || []).map(r => `<div class="review-box"><b>${escapeHTML(r.user)}</b> — ${'★'.repeat(r.rating)}<br>${escapeHTML(r.text)}</div>`).join('') || '<p class="muted">এখনো কোনো রিভিউ নেই।</p>';
+    }
+
+    function addReview() {
+      let p = products.find(x => x.id === currentModalProductId);
+      let text = $('revText').value.trim(), rating = Number($('revRating').value) || 5;
+      if (!p || !text) return alert('রিভিউ লিখুন।');
+      p.reviews = p.reviews || [];
+      p.reviews.unshift({ user: currentUser ? currentUser.name : 'Customer', rating, text });
+      saveProducts();
+      $('revText').value = '';
+      renderReviews(p);
+    }
+
+    function shareCurrentProduct() {
+      const url = window.location.href;
+      if (navigator.clipboard) navigator.clipboard.writeText(url);
+      alert('স্টোরের লিংক কপি হয়েছে: ' + url);
+    }
+
     function renderModalGallery() {
-      const activeSrc = currentImages[currentImgIndex] || '';
-      $('rbmModalImg').src = activeSrc;
+      $('rbmModalImg').src = currentImages[currentImgIndex] || '';
       $('rbmImgCounter').textContent = `${currentImgIndex + 1}/${Math.max(currentImages.length, 1)}`;
-
-      if (currentImages.length > 1) {
-        $('rbmThumbs').innerHTML = currentImages.map((src, idx) =>
-          `<img src="${src}" class="rbm-thumb ${idx === currentImgIndex ? 'active' : ''}" onclick="selectSlide(${idx})" alt="Option ${idx + 1}">`
-        ).join('');
-      } else {
-        $('rbmThumbs').innerHTML = '';
-      }
+      $('rbmThumbs').innerHTML = currentImages.length > 1
+        ? currentImages.map((src, idx) => `<img src="${src}" class="rbm-thumb ${idx === currentImgIndex ? 'active' : ''}" onclick="selectSlide(${idx})">`).join('')
+        : '';
     }
-
-    function selectSlide(idx) {
-      currentImgIndex = idx;
-      renderModalGallery();
-    }
-
-    function changeSlide(step) {
-      if (!currentImages.length) return;
-      currentImgIndex = (currentImgIndex + step + currentImages.length) % currentImages.length;
-      renderModalGallery();
-    }
-
-    function rbmCloseModal() {
-      $('rbmProductModal').classList.remove('active');
-    }
-
-    function rbmCloseOnBackdrop(e) {
-      if (e.target && e.target.id === 'rbmProductModal') rbmCloseModal();
-    }
+    function selectSlide(idx) { currentImgIndex = idx; renderModalGallery(); }
+    function changeSlide(step) { if (!currentImages.length) return; currentImgIndex = (currentImgIndex + step + currentImages.length) % currentImages.length; renderModalGallery(); }
+    function rbmCloseModal() { $('rbmProductModal').classList.remove('active'); }
+    function rbmCloseOnBackdrop(e) { if (e.target && e.target.id === 'rbmProductModal') rbmCloseModal(); }
 
     $('rbmModalAddBtn').addEventListener('click', function () {
-      if (currentModalProductId !== null) addCart(currentModalProductId);
+      let q = Math.min(20, Math.max(1, Number($('modalQty').value) || 1));
+      if (currentModalProductId !== null) addCart(currentModalProductId, q, $('modalSize').value);
       rbmCloseModal();
     });
 
     $('rbmModalOrderBtn').addEventListener('click', function () {
-      if (currentModalProductId !== null) addCart(currentModalProductId);
+      let q = Math.min(20, Math.max(1, Number($('modalQty').value) || 1));
+      if (currentModalProductId !== null) addCart(currentModalProductId, q, $('modalSize').value);
       rbmCloseModal();
       show('checkout');
     });
 
-    function escapeHTML(s) {
-      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    }
-
+    function escapeHTML(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
     function filterCat(c) { selectedCat = decodeURIComponent(c); render(); }
 
-    function addCart(id) {
-      let p = products.find(x => x.id === id), x = cart.find(x => x.id === id);
-      if (x) x.qty++; else cart.push({ ...p, qty: 1 });
-      $('cc').textContent = cart.reduce((s, x) => s + x.qty, 0);
+    function addCart(id, qty = 1, size = 'Free Size') {
+      let p = products.find(x => x.id === id);
+      if (!p || p.stock <= 0) return alert('এই পণ্যটি বর্তমানে স্টকে নেই।');
+      let maxAllowed = Math.min(20, p.stock);
+      let x = cart.find(i => i.id === id && i.size === size);
+      if (x) x.qty = Math.min(maxAllowed, x.qty + qty);
+      else cart.push({ ...p, size, qty: Math.min(maxAllowed, qty) });
+      $('cc').textContent = cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    function changeCartQty(idx, delta) {
+      let x = cart[idx];
+      if (!x) return;
+      let maxAllowed = Math.min(20, x.stock || 20);
+      x.qty = Math.min(maxAllowed, Math.max(0, x.qty + delta));
+      if (x.qty === 0) cart.splice(idx, 1);
+      $('cc').textContent = cart.reduce((s, i) => s + i.qty, 0);
+      drawCart();
     }
 
     function subtotal() { return cart.reduce((s, x) => s + x.price * x.qty, 0); }
 
     function drawCart() {
-      $('cartitems').innerHTML = cart.map(x => `<div class="item"><span>${escapeHTML(x.name)} × ${x.qty}</span><b>৳${x.price * x.qty}</b></div>`).join('') || 'Your cart is empty';
+      $('cartitems').innerHTML = cart.map((x, idx) => `
+        <div class="item">
+          <span>${escapeHTML(x.name)} (${escapeHTML(x.size || 'Free Size')}) — ৳${x.price}</span>
+          <div class="qty-box">
+            <button onclick="changeCartQty(${idx}, -1)">-</button>
+            <b>${x.qty}</b>
+            <button onclick="changeCartQty(${idx}, 1)">+</button>
+            <b style="margin-left:8px;">৳${x.price * x.qty}</b>
+          </div>
+        </div>`).join('') || 'Your cart is empty';
       $('total').textContent = 'Subtotal: ৳' + subtotal();
     }
 
-    function goCheckout() {
-      if (!cart.length) return alert('Please add a product to your cart first.');
-      show('checkout');
+    function goCheckout() { if (!cart.length) return alert('Please add a product to your cart first.'); show('checkout'); }
+
+    function calcDiscount(sub) {
+      const code = ($('promo').value || '').trim().toUpperCase();
+      if (code === 'RBM10') return Math.round(sub * 0.10);
+      if (code === 'SAVE50' && sub >= 300) return 50;
+      return 0;
     }
 
     function updateTotal() {
-      let d = Number($('zone').value);
-      $('bill').innerHTML = `Subtotal: ৳${subtotal()}<br>Delivery Charge: ৳${d}<hr>Total Payable: <b>৳${subtotal() + d}</b>`;
+      let sub = subtotal(), disc = calcDiscount(sub), d = Number($('zone').value);
+      let payTotal = Math.max(0, sub - disc) + d;
+      $('bill').innerHTML = `Subtotal: ৳${sub}<br>Promo Discount: -৳${disc}<br>Delivery Charge: ৳${d}<hr>Total Payable: <b>৳${payTotal}</b>`;
+    }
+
+    function customerLogin() {
+      let name = $('uName').value.trim(), contact = $('uContact').value.trim();
+      if (!name || !contact) return alert('আপনার নাম এবং জিমেইল বা মোবাইল নম্বর দিন।');
+      currentUser = { name, contact };
+      localStorage.setItem('rbmUser', JSON.stringify(currentUser));
+      renderAccount();
+    }
+    function customerLogout() { currentUser = null; localStorage.removeItem('rbmUser'); renderAccount(); }
+
+    function printInvoice(orderId) {
+      let orders = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
+      let o = orders.find(x => x.id === orderId);
+      if (!o) return;
+      const win = window.open('', '_blank');
+      win.document.write(`<h3>RBM Online Shopping - Invoice (${o.id})</h3><p>Name: ${escapeHTML(o.name)} | Phone: ${escapeHTML(o.phone)}<br>Address: ${escapeHTML(o.address)}<br>Status: ${escapeHTML(o.status)} | Payment: ${escapeHTML(o.payment)}<br>Total: <b>৳${o.total}</b></p>`);
+      win.print();
+    }
+
+    function renderAccount() {
+      $('accBtn').textContent = currentUser ? `👤 ${currentUser.name}` : '👤 Account';
+      $('authBox').classList.toggle('hidden', !!currentUser);
+      $('userDash').classList.toggle('hidden', !currentUser);
+      if (!currentUser) return;
+      $('userTitle').textContent = currentUser.name;
+      $('userSub').textContent = currentUser.contact;
+
+      let orders = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
+      $('myOrders').innerHTML = orders.map(o => `
+        <div class="summary">
+          <b>${o.id}</b> <span class="status-pill status-${o.status.split(' ')[0]}">${escapeHTML(o.status)}</span><br>
+          Total: <b>৳${o.total}</b> (${escapeHTML(o.payment)})<br>
+          <small>${escapeHTML(o.address)}</small><br>
+          <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;">
+            ${o.status === 'New Order' ? `<button class="btn danger" style="padding:6px 10px;" onclick="cancelOrder('${o.id}')">অর্ডার বাতিল করুন</button>` : ''}
+            <button class="btn light" style="padding:6px 10px;" onclick="printInvoice('${o.id}')">Invoice</button>
+          </div>
+        </div>`).join('') || '<p class="muted">কোনো অর্ডার পাওয়া যায়নি।</p>';
+
+      let msgs = JSON.parse(localStorage.getItem('rbmMsgs') || '[]').filter(m => m.contact === currentUser.contact);
+      $('myMessages').innerHTML = msgs.map(m => `
+        <div class="note">
+          <b>আপনি:</b> ${escapeHTML(m.text)}<br><small>${escapeHTML(m.time)}</small>
+          ${m.reply ? `<div class="reply-box"><b>RBM Support:</b> ${escapeHTML(m.reply)}</div>` : ''}
+        </div>`).join('');
+    }
+
+    function cancelOrder(id) {
+      if (!confirm('আপনি কি নিশ্চিতভাবে এই অর্ডারটি বাতিল করতে চান?')) return;
+      let orders = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
+      let o = orders.find(x => x.id === id);
+      if (o) o.status = 'Cancelled';
+      localStorage.setItem('rbmOrders', JSON.stringify(orders));
+      renderAccount();
+    }
+
+    function sendCustomerMsg() {
+      if (!currentUser) return;
+      let text = $('msgText').value.trim();
+      if (!text) return alert('মেসেজ লিখুন।');
+      let msgs = JSON.parse(localStorage.getItem('rbmMsgs') || '[]');
+      msgs.unshift({ id: 'M' + Date.now(), name: currentUser.name, contact: currentUser.contact, text, reply: '', time: new Date().toLocaleString('en-BD') });
+      localStorage.setItem('rbmMsgs', JSON.stringify(msgs));
+      $('msgText').value = '';
+      renderAccount();
+      alert('আপনার মেসেজ পাঠানো হয়েছে।');
     }
 
     function placeOrder() {
-      let name = $('buyer').value.trim(), phone = $('phone').value.trim(), address = $('address').value.trim();
-      if (!name || !/^01[0-9]{9}$/.test(phone) || !address || !cart.length) {
-        return alert('Please enter your name, valid 11-digit mobile number, delivery address, and add products to your cart.');
+      let name = $('buyer').value.trim(), phone = $('phone').value.trim();
+      let district = $('district').value.trim(), thana = $('thana').value.trim(), detailAddr = $('address').value.trim();
+      let payment = $('pay').value, bkashSender = $('bkashSender').value.trim(), bkashTrx = $('bkashTrx').value.trim();
+
+      if (!name || !/^01[0-9]{9}$/.test(phone) || !district || !thana || !detailAddr || !cart.length) {
+        return alert('Please enter your name, valid 11-digit mobile number, district, thana/upazila, delivery address, and add products to your cart.');
       }
-      let delivery = Number($('zone').value),
-        order = {
-          id: 'RBM' + Date.now(), name, phone, address,
-          items: cart.map(x => ({ name: x.name, price: x.price, qty: x.qty })),
-          subtotal: subtotal(), delivery, total: subtotal() + delivery,
-          payment: 'Cash on Delivery', status: 'New Order', created: new Date().toLocaleString('en-BD')
-        };
+      if (payment === 'bKash' && (!/^01[0-9]{9}$/.test(bkashSender) || !bkashTrx)) {
+        return alert('Please enter your valid 11-digit bKash number and Transaction ID (TrxID).');
+      }
+
+      cart.forEach(item => {
+        let p = products.find(prod => prod.id === item.id);
+        if (p) p.stock = Math.max(0, p.stock - item.qty);
+      });
+      saveProducts();
+
+      let sub = subtotal(), disc = calcDiscount(sub), delivery = Number($('zone').value);
+      let total = Math.max(0, sub - disc) + delivery;
+      let order = {
+        id: 'RBM' + Date.now(), name, phone, district, thana,
+        address: `${detailAddr}, ${thana}, ${district}`,
+        items: cart.map(x => ({ name: x.name, size: x.size || 'Free Size', price: x.price, qty: x.qty })),
+        subtotal: sub, discount: disc, delivery, total,
+        payment, bkashSender: payment === 'bKash' ? bkashSender : '', bkashTrx: payment === 'bKash' ? bkashTrx : '',
+        status: 'New Order', created: new Date().toLocaleString('en-BD')
+      };
+
       let orders = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
       orders.unshift(order);
       localStorage.setItem('rbmOrders', JSON.stringify(orders));
-      alert('Your demo order has been placed! Order number: ' + order.id + '. This order is saved only in this browser on this device.');
+      alert('অর্ডার সফলভাবে সম্পন্ন হয়েছে! Order ID: ' + order.id);
       cart = [];
       $('cc').textContent = '0';
+      render();
       show('home');
     }
 
@@ -439,43 +736,106 @@
       if ($('pin').value === '2468') {
         sessionStorage.rbmAdmin = 'yes';
         $('adminarea').classList.remove('hidden');
-        drawOrders();
+        drawAdminProducts(); drawOrders(); drawAdminMsgs();
       } else alert('Incorrect PIN');
     }
 
     function addProduct() {
-      let name = $('pname').value.trim(), price = Number($('pprice').value), cat = $('pcat').value.trim(), files = Array.from($('photo').files || []);
-      if (!name || price <= 0 || !cat || !files.length) {
-        return alert('Please enter the product name, price, category, and choose at least one image.');
-      }
-      if (files.some(f => f.size > 1000000)) {
-        return alert('Please use images smaller than 1 MB each.');
-      }
+      let name = $('pname').value.trim(), oldPrice = Number($('pold').value) || 0, price = Number($('pprice').value), stock = Number($('pstock').value) || 0, cat = $('pcat').value.trim();
+      let files = Array.from($('photo').files || []);
+      if (!name || price <= 0 || !cat || !files.length) return alert('নাম, দাম, ক্যাটাগরি এবং ছবি দিন।');
+      if (files.some(f => f.size > 1000000)) return alert('প্রতিটি ছবি ১ মেগাবাইটের কম রাখুন।');
 
       Promise.all(files.map(file => new Promise((resolve, reject) => {
-        const r = new FileReader();
-        r.onload = () => resolve(r.result);
-        r.onerror = reject;
-        r.readAsDataURL(file);
+        const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(file);
       }))).then(imgs => {
-        const newProd = { id: Date.now(), name, price, cat, imgs, img: imgs[0] };
-        products.unshift(newProd);
-        try {
-          localStorage.setItem('rbmProducts', JSON.stringify(products));
-          render();
-          alert('Product added successfully.');
-        } catch (e) {
-          products.shift();
-          alert('Storage is full. Please use fewer or smaller images.');
-        }
+        products.unshift({ id: Date.now(), name, oldPrice, price, stock, cat, likes: 0, reviews: [], imgs, img: imgs[0] });
+        if (saveProducts()) { render(); drawAdminProducts(); alert('Product added successfully.'); }
+        else products.shift();
       });
+    }
+
+    function drawAdminProducts() {
+      $('adminProducts').innerHTML = products.map(p => `
+        <div class="item">
+          <span><b>${escapeHTML(p.name)}</b> — ৳${p.price} (Stock: ${p.stock})</span>
+          <div style="display:flex;gap:6px;">
+            <button class="btn info" onclick="editProduct(${p.id})">Edit</button>
+            <button class="btn danger" onclick="deleteProduct(${p.id})">Delete</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function editProduct(id) {
+      let p = products.find(x => x.id === id);
+      if (!p) return;
+      let newPrice = Number(prompt('নতুন দাম লিখুন:', p.price));
+      let newStock = Number(prompt('নতুন স্টক সংখ্যা লিখুন:', p.stock));
+      if (!isNaN(newPrice) && newPrice > 0) p.price = newPrice;
+      if (!isNaN(newStock) && newStock >= 0) p.stock = newStock;
+      saveProducts(); render(); drawAdminProducts();
+    }
+
+    function deleteProduct(id) {
+      if (!confirm('এই পণ্যটি মুছে ফেলবেন?')) return;
+      products = products.filter(x => x.id !== id);
+      saveProducts(); render(); drawAdminProducts();
+    }
+
+    function updateOrderStatus(id, status) {
+      let orders = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
+      let o = orders.find(x => x.id === id);
+      if (o) o.status = status;
+      localStorage.setItem('rbmOrders', JSON.stringify(orders));
+      drawOrders();
     }
 
     function drawOrders() {
       let a = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
-      $('orders').innerHTML = a.map(o => `<div class="summary"><b>${o.id}</b> — ${escapeHTML(o.status)}<br>${escapeHTML(o.name)} | ${escapeHTML(o.phone)}<br>${escapeHTML(o.address)}<br>Payment: ${o.payment} | Total: ৳${o.total}<br><small>${escapeHTML(o.created)}</small></div>`).join('') || 'No orders yet.';
+      $('orders').innerHTML = a.map(o => {
+        const bkashInfo = o.payment === 'bKash' ? `<br>bKash: ${escapeHTML(o.bkashSender)} | TrxID: <b>${escapeHTML(o.bkashTrx)}</b>` : '';
+        return `
+          <div class="summary">
+            <b>${o.id}</b> <span class="status-pill status-${o.status.split(' ')[0]}">${escapeHTML(o.status)}</span><br>
+            ${escapeHTML(o.name)} | ${escapeHTML(o.phone)}<br>${escapeHTML(o.address)}<br>
+            Payment: <b>${escapeHTML(o.payment)}</b> | Total: ৳${o.total}${bkashInfo}<br>
+            <small>${escapeHTML(o.created)}</small>
+            <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+              <button class="btn success" onclick="updateOrderStatus('${o.id}','Confirmed')">Confirm</button>
+              <button class="btn info" onclick="updateOrderStatus('${o.id}','Shipped')">Shipped</button>
+              <button class="btn success" onclick="updateOrderStatus('${o.id}','Delivered')">Delivered</button>
+              <button class="btn danger" onclick="updateOrderStatus('${o.id}','Cancelled')">Cancel</button>
+              <button class="btn light" onclick="printInvoice('${o.id}')">Invoice</button>
+            </div>
+          </div>`;
+      }).join('') || 'No orders yet.';
     }
 
+    function drawAdminMsgs() {
+      let msgs = JSON.parse(localStorage.getItem('rbmMsgs') || '[]');
+      $('adminMsgs').innerHTML = msgs.map((m, idx) => `
+        <div class="summary">
+          <b>${escapeHTML(m.name)}</b> (${escapeHTML(m.contact)})<br>${escapeHTML(m.text)}<br><small>${escapeHTML(m.time)}</small>
+          ${m.reply ? `<div class="reply-box"><b>Reply:</b> ${escapeHTML(m.reply)}</div>` : ''}
+          <div class="row" style="margin-top:8px;">
+            <input id="repInput_${idx}" placeholder="উত্তর লিখুন..." value="${escapeHTML(m.reply || '')}">
+            <button class="btn" onclick="saveAdminReply(${idx})">Reply</button>
+          </div>
+        </div>`).join('') || 'No messages yet.';
+    }
+
+    function saveAdminReply(idx) {
+      let msgs = JSON.parse(localStorage.getItem('rbmMsgs') || '[]');
+      let val = $(`repInput_${idx}`).value.trim();
+      if (!msgs[idx] || !val) return;
+      msgs[idx].reply = val;
+      localStorage.setItem('rbmMsgs', JSON.stringify(msgs));
+      drawAdminMsgs();
+      alert('রিপ্লাই সেভ হয়েছে।');
+    }
+
+    initLocations();
+    renderAccount();
     render();
   </script>
 </body>
