@@ -1,279 +1,367 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="google" content="notranslate"><title>RBM Online Shopping</title><style>
-  .product-card img,
-  .product img,
-  img[class*="product"] {
-    object-fit: contain !important;
-    background-color: #ffffff;
-    cursor: pointer;
-  }
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="google" content="notranslate">
+  <meta name="google-site-verification" content="bN-Umx37wL8_irrmyvBMwf8ivLup0N5CAAoofrwPh6c" />
+  <title>RBM Online Shopping</title>
+  <style>
+    :root { --o: #f36b21; --bg: #f5f6f8; --line: #e7e9ee; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, system-ui, sans-serif; background: var(--bg); color: #20232a; }
+    header { background: #fff; position: sticky; top: 0; z-index: 2; box-shadow: 0 2px 10px #0001; }
+    .wrap { max-width: 1100px; margin: auto; padding: 14px 16px; }
+    .top { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .logo { font-size: 27px; font-weight: 900; color: var(--o); }
+    .search { display: flex; flex: 1; min-width: 180px; }
+    input, textarea, select { width: 100%; padding: 11px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: white; }
+    .search input { border-radius: 8px 0 0 8px; }
+    .btn { padding: 10px 14px; border: 0; border-radius: 8px; background: var(--o); color: #fff; font-weight: 700; cursor: pointer; }
+    .light { background: #fff; color: #333; border: 1px solid var(--line); }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 10px; }
+    nav button { border: 1px solid var(--line); background: #fff; border-radius: 20px; padding: 8px 12px; cursor: pointer; }
+    nav button.active { background: var(--o); color: white; }
+    .hero { background: linear-gradient(110deg, #f36b21, #ffb15f); color: #fff; border-radius: 15px; padding: 24px; margin: 18px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+    .card, .panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .card { cursor: pointer; }
+    .card img { width: 100%; height: 145px; object-fit: contain; background: #fff; }
+    .body { padding: 11px; }
+    .price { color: var(--o); font-weight: 800; margin: 8px 0; }
+    .panel { padding: 16px; margin: 16px 0; }
+    .hidden { display: none !important; }
+    .field { display: grid; gap: 6px; margin: 10px 0; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .row > * { flex: 1; min-width: 0; }
+    .muted { color: #697386; font-size: 13px; }
+    .item { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: center; }
+    .summary { background: #fafafa; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 12px 0; }
+    .note { background: #fff6f0; border: 1px solid #ffd5bc; color: #9a3b08; border-radius: 8px; padding: 10px; margin-top: 8px; font-size: 13px; }
+    @media(max-width:560px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card img { height: 120px; }
+    }
 
-  #rbmProductModal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.72);
-    z-index: 99999;
-    align-items: center;
-    justify-content: center;
-    padding: 14px;
-  }
-
-  #rbmProductModal.active {
-    display: flex;
-  }
-
-  .rbm-modal-box {
-    background: #ffffff;
-    color: #111111;
-    width: 100%;
-    max-width: 440px;
-    max-height: 90vh;
-    overflow-y: auto;
-    border-radius: 14px;
-    padding: 16px;
-    position: relative;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-  }
-
-  .rbm-close-btn {
-    position: sticky;
-    top: 0;
-    float: right;
-    width: 34px;
-    height: 34px;
-    border: none;
-    border-radius: 50%;
-    background: #f1f1f1;
-    color: #111111;
-    font-size: 20px;
-    font-weight: bold;
-    cursor: pointer;
-    z-index: 2;
-  }
-
-  .rbm-modal-img-wrap {
-    width: 100%;
-    height: 290px;
-    background: #f8f8f8;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    margin-bottom: 14px;
-    clear: both;
-  }
-
-  .rbm-modal-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  .rbm-modal-cat {
-    font-size: 12px;
-    color: #f85606;
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-
-  .rbm-modal-title {
-    font-size: 18px;
-    font-weight: 700;
-    margin: 0 0 8px;
-    line-height: 1.35;
-  }
-
-  .rbm-modal-price {
-    font-size: 20px;
-    font-weight: 800;
-    color: #f85606;
-    margin-bottom: 14px;
-  }
-
-  .rbm-modal-cart-btn {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    background: #f85606;
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-</style><div id="rbmProductModal" onclick="rbmCloseOnBackdrop(event)">
-  <div class="rbm-modal-box">
-    <button type="button" class="rbm-close-btn" onclick="rbmCloseModal()" aria-label="Close">&times;</button>
-    <div class="rbm-modal-img-wrap">
-      <img id="rbmModalImg" src="" alt="Product Preview" />
+    /* প্রোডাক্ট ডিটেইলস পপআপ */
+    #rbmProductModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    #rbmProductModal.active { display: flex; }
+    .rbm-modal-box {
+      background: #ffffff;
+      color: #111111;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      padding: 16px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .rbm-close-btn {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 50%;
+      background: #f1f1f1;
+      color: #111111;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .rbm-modal-img-wrap {
+      width: 100%;
+      height: 290px;
+      background: #f8f8f8;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 14px;
+      clear: both;
+    }
+    .rbm-modal-img-wrap img { width: 100%; height: 100%; object-fit: contain; }
+    .rbm-modal-cat { font-size: 12px; color: #f85606; font-weight: 600; margin-bottom: 4px; }
+    .rbm-modal-title { font-size: 18px; font-weight: 700; margin: 0 0 8px; line-height: 1.35; }
+    .rbm-modal-price { font-size: 20px; font-weight: 800; color: #f85606; margin-bottom: 14px; }
+    .rbm-modal-actions { display: flex; gap: 10px; }
+    .rbm-modal-cart-btn {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #f85606;
+      border-radius: 8px;
+      background: #fff;
+      color: #f85606;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rbm-modal-order-btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #f85606;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div onclick="show('home')" style="cursor:pointer">
+        <div class="logo">RBM</div>
+        <small>ONLINE SHOPPING</small>
+      </div>
+      <div class="search">
+        <input id="search" placeholder="Search products..." oninput="render()">
+        <button class="btn" onclick="render()">Search</button>
+      </div>
+      <button class="btn light" onclick="show('cart')">🛒 Cart <b id="cc">0</b></button>
+      <button class="btn light" onclick="show('admin')">Admin</button>
     </div>
-    <div id="rbmModalCat" class="rbm-modal-cat"></div>
-    <h3 id="rbmModalTitle" class="rbm-modal-title"></h3>
-    <div id="rbmModalPrice" class="rbm-modal-price"></div>
-    <button type="button" id="rbmModalAddBtn" class="rbm-modal-cart-btn">Add to Cart</button>
+    <nav class="wrap" id="cats"></nav>
+  </header>
+
+  <main class="wrap">
+    <section id="home">
+      <div class="hero">
+        <h1>Smart Shopping, Easy Life</h1>
+        <p>Find your favorite products in one place — RBM</p>
+      </div>
+      <h2>All Products</h2>
+      <div id="products" class="grid"></div>
+    </section>
+
+    <section id="cart" class="panel hidden">
+      <h2>Your Cart</h2>
+      <div id="cartitems"></div>
+      <h3 id="total"></h3>
+      <button class="btn" onclick="goCheckout()">Proceed to Checkout</button>
+    </section>
+
+    <section id="checkout" class="panel hidden">
+      <h2>Place Your Order</h2>
+      <div class="field">Full Name<input id="buyer" placeholder="Enter your name"></div>
+      <div class="field">Mobile Number<input id="phone" placeholder="01XXXXXXXXX" inputmode="tel"></div>
+      <div class="field">Delivery Address<textarea id="address" placeholder="House, area, thana/upazila, district"></textarea></div>
+      <div class="field">Delivery Area
+        <select id="zone" onchange="updateTotal()">
+          <option value="60">Inside Dhaka — Delivery ৳60</option>
+          <option value="120">Outside Dhaka — Delivery ৳120</option>
+        </select>
+      </div>
+      <div class="field">Payment Method<select id="pay"><option>Cash on Delivery</option></select></div>
+      <div class="note">Cash on Delivery: Pay the delivery person when you receive your parcel.</div>
+      <div class="summary" id="bill"></div>
+      <button class="btn" onclick="placeOrder()">Confirm Order</button>
+    </section>
+
+    <section id="admin" class="panel hidden">
+      <h2>RBM Admin Demo</h2>
+      <p class="muted">This PIN is for local demo use only. A live store requires secure server-side authentication.</p>
+      <div class="field">Demo PIN<input id="pin" type="password" placeholder="2468"></div>
+      <button class="btn" onclick="login()">Login</button>
+      <div id="adminarea" class="hidden">
+        <h3>Add a New Product</h3>
+        <div class="field">Product Name<input id="pname"></div>
+        <div class="row">
+          <div class="field">Price (BDT)<input id="pprice" type="number" min="1"></div>
+          <div class="field">Category<input id="pcat" placeholder="Fashion"></div>
+        </div>
+        <div class="field">Choose Product Image<input id="photo" type="file" accept="image/*"></div>
+        <button class="btn" onclick="addProduct()">Add Product</button>
+        <h3>Order List</h3>
+        <div id="orders"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap muted">© RBM Online Shopping</footer>
+
+  <!-- প্রোডাক্ট ডিটেইলস পপআপ -->
+  <div id="rbmProductModal" onclick="rbmCloseOnBackdrop(event)">
+    <div class="rbm-modal-box">
+      <button type="button" class="rbm-close-btn" onclick="rbmCloseModal()" aria-label="Close">&times;</button>
+      <div class="rbm-modal-img-wrap">
+        <img id="rbmModalImg" src="" alt="Product Preview" />
+      </div>
+      <div id="rbmModalCat" class="rbm-modal-cat"></div>
+      <h3 id="rbmModalTitle" class="rbm-modal-title"></h3>
+      <div id="rbmModalPrice" class="rbm-modal-price"></div>
+      <div class="rbm-modal-actions">
+        <button type="button" id="rbmModalAddBtn" class="rbm-modal-cart-btn">Add to Cart</button>
+        <button type="button" id="rbmModalOrderBtn" class="rbm-modal-order-btn">Order Now</button>
+      </div>
+    </div>
   </div>
-</div>
 
-<script>
-  (function () {
-    let targetCardForCart = null;
+  <script>
+    const $ = id => document.getElementById(id);
+    let products = JSON.parse(localStorage.getItem('rbmProducts') || 'null') || [
+      { id: 1, name: 'Stylish T-Shirt', price: 350, cat: 'Fashion', img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500' },
+      { id: 2, name: 'Casual Watch', price: 650, cat: 'Watches', img: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500' }
+    ];
+    let cart = [], selectedCat = 'All', currentModalProductId = null;
 
-    function findCardElement(el) {
-      const selectors = [
-        ".product-card",
-        ".product-item",
-        ".product",
-        ".card",
-        ".item",
-        "article"
-      ];
-      for (const sel of selectors) {
-        const match = el.closest(sel);
-        if (match && match.querySelector("img")) return match;
+    function show(id) {
+      ['home', 'cart', 'checkout', 'admin'].forEach(x => $(x).classList.toggle('hidden', x !== id));
+      if (id === 'cart') drawCart();
+      if (id === 'checkout') updateTotal();
+      if (id === 'admin' && sessionStorage.rbmAdmin === 'yes') {
+        $('adminarea').classList.remove('hidden');
+        drawOrders();
       }
-      let parent = el.parentElement;
-      for (let i = 0; i < 4 && parent; i++) {
-        if (parent.querySelector("img")) return parent;
-        parent = parent.parentElement;
-      }
-      return null;
+      window.scrollTo(0, 0);
     }
 
-    function extractCardData(card) {
-      const img = card.querySelector("img");
-      const imgSrc = img ? (img.currentSrc || img.src) : "";
-
-      const texts = Array.from(card.querySelectorAll("h1, h2, h3, h4, p, span, div"))
-        .map((node) => {
-          const hasChildBlock = node.querySelector("img, button, h1, h2, h3, h4, p");
-          return hasChildBlock ? "" : node.textContent.trim();
-        })
-        .filter((t) => t.length > 0 && !/add to cart/i.test(t));
-
-      const uniqueTexts = [...new Set(texts)];
-      const priceText = uniqueTexts.find((t) => /৳|BDT|\d{2,}/i.test(t) && t.length <= 20) || "";
-      const titleText =
-        uniqueTexts.find((t) => t !== priceText && t.length > 3 && !/fashion|watches|all/i.test(t)) ||
-        "Product";
-      const catText =
-        uniqueTexts.find((t) => t !== titleText && t !== priceText && t.length <= 25) ||
-        "RBM Store";
-
-      const cartBtn = Array.from(card.querySelectorAll("button, a, div")).find((btn) =>
-        /add to cart/i.test(btn.textContent.trim())
-      );
-
-      return { imgSrc, titleText, priceText, catText, cartBtn };
+    function render() {
+      let q = $('search').value.toLowerCase();
+      let cats = ['All', ...new Set(products.map(p => p.cat))];
+      $('cats').innerHTML = cats.map(c => `<button class="${selectedCat === c ? 'active' : ''}" onclick="filterCat('${encodeURIComponent(c)}')">${escapeHTML(c)}</button>`).join('');
+      let list = products.filter(p => (selectedCat === 'All' || p.cat === selectedCat) && p.name.toLowerCase().includes(q));
+      $('products').innerHTML = list.map(p => `
+        <article class="card" onclick="openProductModal(${p.id})">
+          <img src="${p.img}" alt="">
+          <div class="body">
+            <b>${escapeHTML(p.name)}</b>
+            <div class="muted">${escapeHTML(p.cat)}</div>
+            <div class="price">৳${p.price}</div>
+            <button class="btn" onclick="event.stopPropagation(); addCart(${p.id})">Add to Cart</button>
+          </div>
+        </article>`).join('') || 'No products found';
     }
 
-    document.addEventListener("click", function (e) {
-      if (e.target.closest("#rbmProductModal")) return;
-      if (e.target.closest("button, a, input, select, textarea")) {
-        const txt = e.target.closest("button, a").textContent.trim();
-        if (/add to cart/i.test(txt)) return;
-      }
+    function openProductModal(id) {
+      let p = products.find(x => x.id === id);
+      if (!p) return;
+      currentModalProductId = p.id;
+      $('rbmModalImg').src = p.img;
+      $('rbmModalCat').textContent = p.cat;
+      $('rbmModalTitle').textContent = p.name;
+      $('rbmModalPrice').textContent = '৳' + p.price;
+      $('rbmProductModal').classList.add('active');
+    }
 
-      const card = findCardElement(e.target);
-      if (!card) return;
+    function rbmCloseModal() {
+      $('rbmProductModal').classList.remove('active');
+    }
 
-      const data = extractCardData(card);
-      if (!data.imgSrc) return;
+    function rbmCloseOnBackdrop(e) {
+      if (e.target && e.target.id === 'rbmProductModal') rbmCloseModal();
+    }
 
-      targetCardForCart = data.cartBtn || null;
-      document.getElementById("rbmModalImg").src = data.imgSrc;
-      document.getElementById("rbmModalCat").textContent = data.catText;
-      document.getElementById("rbmModalTitle").textContent = data.titleText;
-      document.getElementById("rbmModalPrice").textContent = data.priceText;
-
-      document.getElementById("rbmProductModal").classList.add("active");
-    });
-
-    document.getElementById("rbmModalAddBtn").addEventListener("click", function () {
-      if (targetCardForCart) {
-        targetCardForCart.click();
-      }
+    $('rbmModalAddBtn').addEventListener('click', function () {
+      if (currentModalProductId !== null) addCart(currentModalProductId);
       rbmCloseModal();
     });
 
-    window.rbmCloseModal = function () {
-      document.getElementById("rbmProductModal").classList.remove("active");
-    };
+    $('rbmModalOrderBtn').addEventListener('click', function () {
+      if (currentModalProductId !== null) addCart(currentModalProductId);
+      rbmCloseModal();
+      show('checkout');
+    });
 
-    window.rbmCloseOnBackdrop = function (e) {
-      if (e.target && e.target.id === "rbmProductModal") {
-        rbmCloseModal();
+    function escapeHTML(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function filterCat(c) { selectedCat = decodeURIComponent(c); render(); }
+
+    function addCart(id) {
+      let p = products.find(x => x.id === id), x = cart.find(x => x.id === id);
+      if (x) x.qty++; else cart.push({ ...p, qty: 1 });
+      $('cc').textContent = cart.reduce((s, x) => s + x.qty, 0);
+    }
+
+    function subtotal() { return cart.reduce((s, x) => s + x.price * x.qty, 0); }
+
+    function drawCart() {
+      $('cartitems').innerHTML = cart.map(x => `<div class="item"><span>${escapeHTML(x.name)} × ${x.qty}</span><b>৳${x.price * x.qty}</b></div>`).join('') || 'Your cart is empty';
+      $('total').textContent = 'Subtotal: ৳' + subtotal();
+    }
+
+    function goCheckout() {
+      if (!cart.length) return alert('Please add a product to your cart first.');
+      show('checkout');
+    }
+
+    function updateTotal() {
+      let d = Number($('zone').value);
+      $('bill').innerHTML = `Subtotal: ৳${subtotal()}<br>Delivery Charge: ৳${d}<hr>Total Payable: <b>৳${subtotal() + d}</b>`;
+    }
+
+    function placeOrder() {
+      let name = $('buyer').value.trim(), phone = $('phone').value.trim(), address = $('address').value.trim();
+      if (!name || !/^01[0-9]{9}$/.test(phone) || !address || !cart.length) {
+        return alert('Please enter your name, valid 11-digit mobile number, delivery address, and add products to your cart.');
       }
-    };
-  })();
-</script>
-<style><meta name="google-site-verification" content="bN-Umx37wL8_irrmyvBMwf8ivLup0N5CAAoofrwPh6c" />
-:root{--o:#f36b21;--bg:#f5f6f8;--line:#e7e9ee}*{box-sizing:border-box}
-body{margin:0;font-family:Arial,system-ui,sans-serif;background:var(--bg);color:#20232a}
-header{background:#fff;position:sticky;top:0;z-index:2;box-shadow:0 2px 10px #0001}
-.wrap{max-width:1100px;margin:auto;padding:14px 16px}.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.logo{font-size:27px;font-weight:900;color:var(--o)}.search{display:flex;flex:1;min-width:180px}
-input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit;background:white}
-.search input{border-radius:8px 0 0 8px}.btn{padding:10px 14px;border:0;border-radius:8px;background:var(--o);color:#fff;font-weight:700;cursor:pointer}
-.light{background:#fff;color:#333;border:1px solid var(--line)}nav{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px}
-nav button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 12px;cursor:pointer}
-nav button.active{background:var(--o);color:white}.hero{background:linear-gradient(110deg,#f36b21,#ffb15f);color:#fff;border-radius:15px;padding:24px;margin:18px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.card img{width:100%;height:145px;object-fit:cover;background:#eee}.body{padding:11px}.price{color:var(--o);font-weight:800;margin:8px 0}
-.panel{padding:16px;margin:16px 0}.hidden{display:none!important}.field{display:grid;gap:6px;margin:10px 0}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:0}.muted{color:#697386;font-size:13px}
-.item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
-.summary{background:#fafafa;border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}
-.note{background:#fff6f0;border:1px solid #ffd5bc;color:#9a3b08;border-radius:8px;padding:10px;margin-top:8px;font-size:13px}
-@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card img{height:120px}}
-</style></head>
-<body>
-<header><div class="wrap top">
-<div onclick="show('home')" style="cursor:pointer"><div class="logo">RBM</div><small>ONLINE SHOPPING</small></div>
-<div class="search"><input id="search" placeholder="Search products..." oninput="render()"><button class="btn" onclick="render()">Search</button></div>
-<button class="btn light" onclick="show('cart')">🛒 Cart <b id="cc">0</b></button>
-<button class="btn light" onclick="show('admin')">Admin</button></div><nav class="wrap" id="cats"></nav></header>
-<main class="wrap">
-<section id="home"><div class="hero"><h1>Smart Shopping, Easy Life</h1><p>Find your favorite products in one place — RBM</p></div><h2>All Products</h2><div id="products" class="grid"></div></section>
-<section id="cart" class="panel hidden"><h2>Your Cart</h2><div id="cartitems"></div><h3 id="total"></h3><button class="btn" onclick="goCheckout()">Proceed to Checkout</button></section>
-<section id="checkout" class="panel hidden"><h2>Place Your Order</h2>
-<div class="field">Full Name<input id="buyer" placeholder="Enter your name"></div><div class="field">Mobile Number<input id="phone" placeholder="01XXXXXXXXX" inputmode="tel"></div>
-<div class="field">Delivery Address<textarea id="address" placeholder="House, area, thana/upazila, district"></textarea></div>
-<div class="field">Delivery Area<select id="zone" onchange="updateTotal()"><option value="60">Inside Dhaka — Delivery ৳60</option><option value="120">Outside Dhaka — Delivery ৳120</option></select></div>
-<div class="field">Payment Method<select id="pay"><option>Cash on Delivery</option></select></div>
-<div class="note">Cash on Delivery: Pay the delivery person when you receive your parcel.</div>
-<div class="summary" id="bill"></div><button class="btn" onclick="placeOrder()">Confirm Order</button></section>
-<section id="admin" class="panel hidden"><h2>RBM Admin Demo</h2><p class="muted">This PIN is for local demo use only. A live store requires secure server-side authentication.</p>
-<div class="field">Demo PIN<input id="pin" type="password" placeholder="2468"></div><button class="btn" onclick="login()">Login</button>
-<div id="adminarea" class="hidden"><h3>Add a New Product</h3><div class="field">Product Name<input id="pname"></div>
-<div class="row"><div class="field">Price (BDT)<input id="pprice" type="number" min="1"></div><div class="field">Category<input id="pcat" placeholder="Fashion"></div></div>
-<div class="field">Choose Product Image<input id="photo" type="file" accept="image/*"></div><button class="btn" onclick="addProduct()">Add Product</button>
-<h3>Order List</h3><div id="orders"></div></div></section></main>
-<footer class="wrap muted">© RBM Online Shopping</footer>
-<script>
-const $=id=>document.getElementById(id);
-let products=JSON.parse(localStorage.getItem('rbmProducts')||'null')||[
-{id:1,name:'Stylish T-Shirt',price:350,cat:'Fashion',img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500'},
-{id:2,name:'Casual Watch',price:650,cat:'Watches',img:'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500'}];
-let cart=[],selectedCat='All';
-function show(id){['home','cart','checkout','admin'].forEach(x=>$(x).classList.toggle('hidden',x!==id));if(id==='cart')drawCart();if(id==='checkout')updateTotal();if(id==='admin'&&sessionStorage.rbmAdmin==='yes'){$('adminarea').classList.remove('hidden');drawOrders()}}
-function render(){let q=$('search').value.toLowerCase(),cats=['All',...new Set(products.map(p=>p.cat))];$('cats').innerHTML=cats.map(c=>`<button class="${selectedCat===c?'active':''}" onclick="filterCat('${encodeURIComponent(c)}')">${escapeHTML(c)}</button>`).join('');
-let list=products.filter(p=>(selectedCat==='All'||p.cat===selectedCat)&&p.name.toLowerCase().includes(q));$('products').innerHTML=list.map(p=>`<article class="card"><img src="${p.img}" alt=""><div class="body"><b>${escapeHTML(p.name)}</b><div class="muted">${escapeHTML(p.cat)}</div><div class="price">৳${p.price}</div><button class="btn" onclick="addCart(${p.id})">Add to Cart</button></div></article>`).join('')||'No products found'}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function filterCat(c){selectedCat=decodeURIComponent(c);render()}
-function addCart(id){let p=products.find(x=>x.id===id),x=cart.find(x=>x.id===id);if(x)x.qty++;else cart.push({...p,qty:1});$('cc').textContent=cart.reduce((s,x)=>s+x.qty,0)}
-function subtotal(){return cart.reduce((s,x)=>s+x.price*x.qty,0)}
-function drawCart(){$('cartitems').innerHTML=cart.map(x=>`<div class="item"><span>${escapeHTML(x.name)} × ${x.qty}</span><b>৳${x.price*x.qty}</b></div>`).join('')||'Your cart is empty';$('total').textContent='Subtotal: ৳'+subtotal()}
-function goCheckout(){if(!cart.length)return alert('Please add a product to your cart first.');show('checkout')}
-function updateTotal(){let d=Number($('zone').value);$('bill').innerHTML=`Subtotal: ৳${subtotal()}<br>Delivery Charge: ৳${d}<hr>Total Payable: <b>৳${subtotal()+d}</b>`}
-function placeOrder(){let name=$('buyer').value.trim(),phone=$('phone').value.trim(),address=$('address').value.trim();if(!name||!/^01[0-9]{9}$/.test(phone)||!address||!cart.length)return alert('Please enter your name, valid 11-digit mobile number, delivery address, and add products to your cart.');
-let delivery=Number($('zone').value),order={id:'RBM'+Date.now(),name,phone,address,items:cart.map(x=>({name:x.name,price:x.price,qty:x.qty})),subtotal:subtotal(),delivery,total:subtotal()+delivery,payment:'Cash on Delivery',status:'New Order',created:new Date().toLocaleString('en-BD')};
-let orders=JSON.parse(localStorage.getItem('rbmOrders')||'[]');orders.unshift(order);localStorage.setItem('rbmOrders',JSON.stringify(orders));alert('Your demo order has been placed! Order number: '+order.id+'. This order is saved only in this browser on this device.');cart=[];$('cc').textContent='0';show('home')}
-function login(){if($('pin').value==='2468'){sessionStorage.rbmAdmin='yes';$('adminarea').classList.remove('hidden');drawOrders()}else alert('Incorrect PIN')}
-function addProduct(){let name=$('pname').value.trim(),price=Number($('pprice').value),cat=$('pcat').value.trim(),file=$('photo').files[0];if(!name||price<=0||!cat||!file)return alert('Please enter the product name, price, category, and choose an image.');if(file.size>1000000)return alert('Please use an image smaller than 1 MB.');let r=new FileReader();r.onload=()=>{products.unshift({id:Date.now(),name,price,cat,img:r.result});try{localStorage.setItem('rbmProducts',JSON.stringify(products));render();alert('Product added successfully.')}catch(e){products.shift();alert('Storage is full. Please use a smaller image.')}};r.readAsDataURL(file)}
-function drawOrders(){let a=JSON.parse(localStorage.getItem('rbmOrders')||'[]');$('orders').innerHTML=a.map(o=>`<div class="summary"><b>${o.id}</b> — ${escapeHTML(o.status)}<br>${escapeHTML(o.name)} | ${escapeHTML(o.phone)}<br>${escapeHTML(o.address)}<br>Payment: ${o.payment} | Total: ৳${o.total}<br><small>${escapeHTML(o.created)}</small></div>`).join('')||'No orders yet.'}
-render();
-</script></body></html>
+      let delivery = Number($('zone').value),
+        order = {
+          id: 'RBM' + Date.now(), name, phone, address,
+          items: cart.map(x => ({ name: x.name, price: x.price, qty: x.qty })),
+          subtotal: subtotal(), delivery, total: subtotal() + delivery,
+          payment: 'Cash on Delivery', status: 'New Order', created: new Date().toLocaleString('en-BD')
+        };
+      let orders = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
+      orders.unshift(order);
+      localStorage.setItem('rbmOrders', JSON.stringify(orders));
+      alert('Your demo order has been placed! Order number: ' + order.id + '. This order is saved only in this browser on this device.');
+      cart = [];
+      $('cc').textContent = '0';
+      show('home');
+    }
+
+    function login() {
+      if ($('pin').value === '2468') {
+        sessionStorage.rbmAdmin = 'yes';
+        $('adminarea').classList.remove('hidden');
+        drawOrders();
+      } else alert('Incorrect PIN');
+    }
+
+    function addProduct() {
+      let name = $('pname').value.trim(), price = Number($('pprice').value), cat = $('pcat').value.trim(), file = $('photo').files[0];
+      if (!name || price <= 0 || !cat || !file) return alert('Please enter the product name, price, category, and choose an image.');
+      if (file.size > 1000000) return alert('Please use an image smaller than 1 MB.');
+      let r = new FileReader();
+      r.onload = () => {
+        products.unshift({ id: Date.now(), name, price, cat, img: r.result });
+        try {
+          localStorage.setItem('rbmProducts', JSON.stringify(products));
+          render();
+          alert('Product added successfully.');
+        } catch (e) {
+          products.shift();
+          alert('Storage is full. Please use a smaller image.');
+        }
+      };
+      r.readAsDataURL(file);
+    }
+
+    function drawOrders() {
+      let a = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
+      $('orders').innerHTML = a.map(o => `<div class="summary"><b>${o.id}</b> — ${escapeHTML(o.status)}<br>${escapeHTML(o.name)} | ${escapeHTML(o.phone)}<br>${escapeHTML(o.address)}<br>Payment: ${o.payment} | Total: ৳${o.total}<br><small>${escapeHTML(o.created)}</small></div>`).join('') || 'No orders yet.';
+    }
+
+    render();
+  </script>
+</body>
+</html>
