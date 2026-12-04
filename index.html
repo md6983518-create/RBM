@@ -25,8 +25,19 @@
     .hero { background: linear-gradient(110deg, #f36b21, #ffb15f); color: #fff; border-radius: 15px; padding: 24px; margin: 18px 0; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
     .card, .panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-    .card { cursor: pointer; }
+    .card { cursor: pointer; position: relative; }
     .card img { width: 100%; height: 145px; object-fit: contain; background: #fff; }
+    .img-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
     .body { padding: 11px; }
     .price { color: var(--o); font-weight: 800; margin: 8px 0; }
     .panel { padding: 16px; margin: 16px 0; }
@@ -43,7 +54,7 @@
       .card img { height: 120px; }
     }
 
-    /* প্রোডাক্ট ডিটেইলস পপআপ */
+    /* প্রোডাক্ট ডিটেইলস ও মাল্টি-ইমেজ গ্যালারি পপআপ */
     #rbmProductModal {
       display: none;
       position: fixed;
@@ -80,21 +91,68 @@
       font-size: 20px;
       font-weight: bold;
       cursor: pointer;
-      z-index: 2;
+      z-index: 3;
     }
     .rbm-modal-img-wrap {
       width: 100%;
-      height: 290px;
+      height: 280px;
       background: #f8f8f8;
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       clear: both;
+      position: relative;
     }
     .rbm-modal-img-wrap img { width: 100%; height: 100%; object-fit: contain; }
+    .rbm-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .rbm-prev-btn { left: 8px; }
+    .rbm-next-btn { right: 8px; }
+    .rbm-counter {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .rbm-thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .rbm-thumb {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      background: #f8f8f8;
+      border: 2px solid #e7e9ee;
+      border-radius: 8px;
+      padding: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .rbm-thumb.active { border-color: #f85606; }
     .rbm-modal-cat { font-size: 12px; color: #f85606; font-weight: 600; margin-bottom: 4px; }
     .rbm-modal-title { font-size: 18px; font-weight: 700; margin: 0 0 8px; line-height: 1.35; }
     .rbm-modal-price { font-size: 20px; font-weight: 800; color: #f85606; margin-bottom: 14px; }
@@ -186,7 +244,7 @@
           <div class="field">Price (BDT)<input id="pprice" type="number" min="1"></div>
           <div class="field">Category<input id="pcat" placeholder="Fashion"></div>
         </div>
-        <div class="field">Choose Product Image<input id="photo" type="file" accept="image/*"></div>
+        <div class="field">Choose Product Images (Multiple colors/angles)<input id="photo" type="file" accept="image/*" multiple></div>
         <button class="btn" onclick="addProduct()">Add Product</button>
         <h3>Order List</h3>
         <div id="orders"></div>
@@ -202,7 +260,11 @@
       <button type="button" class="rbm-close-btn" onclick="rbmCloseModal()" aria-label="Close">&times;</button>
       <div class="rbm-modal-img-wrap">
         <img id="rbmModalImg" src="" alt="Product Preview" />
+        <button type="button" id="rbmPrevBtn" class="rbm-nav-btn rbm-prev-btn" onclick="changeSlide(-1)" aria-label="Previous">&lsaquo;</button>
+        <button type="button" id="rbmNextBtn" class="rbm-nav-btn rbm-next-btn" onclick="changeSlide(1)" aria-label="Next">&rsaquo;</button>
+        <span id="rbmImgCounter" class="rbm-counter">1/1</span>
       </div>
+      <div id="rbmThumbs" class="rbm-thumbs"></div>
       <div id="rbmModalCat" class="rbm-modal-cat"></div>
       <h3 id="rbmModalTitle" class="rbm-modal-title"></h3>
       <div id="rbmModalPrice" class="rbm-modal-price"></div>
@@ -215,11 +277,17 @@
 
   <script>
     const $ = id => document.getElementById(id);
-    let products = JSON.parse(localStorage.getItem('rbmProducts') || 'null') || [
-      { id: 1, name: 'Stylish T-Shirt', price: 350, cat: 'Fashion', img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500' },
-      { id: 2, name: 'Casual Watch', price: 650, cat: 'Watches', img: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500' }
+    let rawProducts = JSON.parse(localStorage.getItem('rbmProducts') || 'null') || [
+      { id: 1, name: 'Stylish T-Shirt', price: 350, cat: 'Fashion', imgs: ['https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500'] },
+      { id: 2, name: 'Casual Watch', price: 650, cat: 'Watches', imgs: ['https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500'] }
     ];
-    let cart = [], selectedCat = 'All', currentModalProductId = null;
+    let products = rawProducts.map(p => ({
+      ...p,
+      imgs: Array.isArray(p.imgs) && p.imgs.length ? p.imgs : (p.img ? [p.img] : [])
+    }));
+
+    let cart = [], selectedCat = 'All';
+    let currentModalProductId = null, currentImages = [], currentImgIndex = 0;
 
     function show(id) {
       ['home', 'cart', 'checkout', 'admin'].forEach(x => $(x).classList.toggle('hidden', x !== id));
@@ -237,27 +305,65 @@
       let cats = ['All', ...new Set(products.map(p => p.cat))];
       $('cats').innerHTML = cats.map(c => `<button class="${selectedCat === c ? 'active' : ''}" onclick="filterCat('${encodeURIComponent(c)}')">${escapeHTML(c)}</button>`).join('');
       let list = products.filter(p => (selectedCat === 'All' || p.cat === selectedCat) && p.name.toLowerCase().includes(q));
-      $('products').innerHTML = list.map(p => `
-        <article class="card" onclick="openProductModal(${p.id})">
-          <img src="${p.img}" alt="">
-          <div class="body">
-            <b>${escapeHTML(p.name)}</b>
-            <div class="muted">${escapeHTML(p.cat)}</div>
-            <div class="price">৳${p.price}</div>
-            <button class="btn" onclick="event.stopPropagation(); addCart(${p.id})">Add to Cart</button>
-          </div>
-        </article>`).join('') || 'No products found';
+      $('products').innerHTML = list.map(p => {
+        const mainImg = (p.imgs && p.imgs[0]) || p.img || '';
+        const countBadge = (p.imgs && p.imgs.length > 1) ? `<span class="img-badge">${p.imgs.length} colors</span>` : '';
+        return `
+          <article class="card" onclick="openProductModal(${p.id})">
+            ${countBadge}
+            <img src="${mainImg}" alt="">
+            <div class="body">
+              <b>${escapeHTML(p.name)}</b>
+              <div class="muted">${escapeHTML(p.cat)}</div>
+              <div class="price">৳${p.price}</div>
+              <button class="btn" onclick="event.stopPropagation(); addCart(${p.id})">Add to Cart</button>
+            </div>
+          </article>`;
+      }).join('') || 'No products found';
     }
 
     function openProductModal(id) {
       let p = products.find(x => x.id === id);
       if (!p) return;
       currentModalProductId = p.id;
-      $('rbmModalImg').src = p.img;
+      currentImages = (p.imgs && p.imgs.length) ? p.imgs : (p.img ? [p.img] : []);
+      currentImgIndex = 0;
+
       $('rbmModalCat').textContent = p.cat;
       $('rbmModalTitle').textContent = p.name;
       $('rbmModalPrice').textContent = '৳' + p.price;
+
+      const hasMany = currentImages.length > 1;
+      $('rbmPrevBtn').style.display = hasMany ? 'block' : 'none';
+      $('rbmNextBtn').style.display = hasMany ? 'block' : 'none';
+
+      renderModalGallery();
       $('rbmProductModal').classList.add('active');
+    }
+
+    function renderModalGallery() {
+      const activeSrc = currentImages[currentImgIndex] || '';
+      $('rbmModalImg').src = activeSrc;
+      $('rbmImgCounter').textContent = `${currentImgIndex + 1}/${Math.max(currentImages.length, 1)}`;
+
+      if (currentImages.length > 1) {
+        $('rbmThumbs').innerHTML = currentImages.map((src, idx) =>
+          `<img src="${src}" class="rbm-thumb ${idx === currentImgIndex ? 'active' : ''}" onclick="selectSlide(${idx})" alt="Option ${idx + 1}">`
+        ).join('');
+      } else {
+        $('rbmThumbs').innerHTML = '';
+      }
+    }
+
+    function selectSlide(idx) {
+      currentImgIndex = idx;
+      renderModalGallery();
+    }
+
+    function changeSlide(step) {
+      if (!currentImages.length) return;
+      currentImgIndex = (currentImgIndex + step + currentImages.length) % currentImages.length;
+      renderModalGallery();
     }
 
     function rbmCloseModal() {
@@ -338,22 +444,31 @@
     }
 
     function addProduct() {
-      let name = $('pname').value.trim(), price = Number($('pprice').value), cat = $('pcat').value.trim(), file = $('photo').files[0];
-      if (!name || price <= 0 || !cat || !file) return alert('Please enter the product name, price, category, and choose an image.');
-      if (file.size > 1000000) return alert('Please use an image smaller than 1 MB.');
-      let r = new FileReader();
-      r.onload = () => {
-        products.unshift({ id: Date.now(), name, price, cat, img: r.result });
+      let name = $('pname').value.trim(), price = Number($('pprice').value), cat = $('pcat').value.trim(), files = Array.from($('photo').files || []);
+      if (!name || price <= 0 || !cat || !files.length) {
+        return alert('Please enter the product name, price, category, and choose at least one image.');
+      }
+      if (files.some(f => f.size > 1000000)) {
+        return alert('Please use images smaller than 1 MB each.');
+      }
+
+      Promise.all(files.map(file => new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      }))).then(imgs => {
+        const newProd = { id: Date.now(), name, price, cat, imgs, img: imgs[0] };
+        products.unshift(newProd);
         try {
           localStorage.setItem('rbmProducts', JSON.stringify(products));
           render();
           alert('Product added successfully.');
         } catch (e) {
           products.shift();
-          alert('Storage is full. Please use a smaller image.');
+          alert('Storage is full. Please use fewer or smaller images.');
         }
-      };
-      r.readAsDataURL(file);
+      });
     }
 
     function drawOrders() {
@@ -364,4 +479,4 @@
     render();
   </script>
 </body>
-  </html>
+          </html>
