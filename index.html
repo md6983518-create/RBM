@@ -5,252 +5,257 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="google" content="notranslate">
   <meta name="google-site-verification" content="bN-Umx37wL8_irrmyvBMwf8ivLup0N5CAAoofrwPh6c" />
-  <meta property="og:title" content="RBM Online Shopping">
-  <meta property="og:description" content="Smart Shopping, Easy Life — Best Products • Best Price • Better Life at RBM Online Shopping.">
+  <meta property="og:title" content="RBM Online Shop">
+  <meta property="og:description" content="Smart Shopping, Easy Life — RBM Online Shop.">
   <meta property="og:type" content="website">
-  <title>RBM Online Shopping</title>
+  <title>RBM Online Shop</title>
   <style>
     :root {
-      --teal: #007c8c;
-      --teal-light: #e6f4f6;
+      --teal: #007b8a;
+      --teal-soft: #e5f4f6;
       --pink: #e61e6c;
-      --pink-dark: #c41458;
-      --bg: #f4f5f7;
+      --pink-dark: #c41358;
+      --bg: #f5f6f8;
       --line: #e5e7eb;
-      --ink: #1f2937;
+      --ink: #111827;
+      --muted: #6b7280;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Segoe UI', Arial, system-ui, sans-serif; background: var(--bg); color: var(--ink); padding-bottom: 78px; }
+    body { margin: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); padding-bottom: 76px; }
 
-    /* Header & Search (Cartup Style) */
-    header { background: #fff; position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--line); }
-    .hdr-top { max-width: 1100px; margin: auto; padding: 10px 14px 6px; display: flex; gap: 10px; align-items: center; }
-    .brand-mini { font-size: 20px; font-weight: 900; color: var(--pink); cursor: pointer; letter-spacing: -0.5px; white-space: nowrap; }
-    .search-pill {
+    /* Top Search Bar & Category Tabs */
+    header { background: #fff; position: sticky; top: 0; z-index: 35; border-bottom: 1px solid var(--line); }
+    .hdr-top { max-width: 1120px; margin: auto; padding: 8px 12px 4px; display: flex; align-items: center; gap: 8px; }
+    .search-box {
       flex: 1; display: flex; align-items: center; gap: 6px;
-      background: #f3f4f6; border: 1.5px solid #d1d5db; border-radius: 999px; padding: 4px 10px;
+      background: #f3f4f6; border: 1.5px solid #2b8a98; border-radius: 999px; padding: 4px 10px;
     }
-    .search-pill input { border: 0; outline: none; background: transparent; width: 100%; font-size: 14px; padding: 5px 4px; }
-    .search-pill button { border: 0; background: transparent; font-size: 16px; cursor: pointer; color: #4b5563; }
-    .hdr-admin-btn { border: 1px solid var(--line); background: #fff; color: #374151; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .search-box .brand-tag { font-size: 11px; font-weight: 800; color: var(--teal); white-space: nowrap; cursor: pointer; }
+    .search-box input { flex: 1; border: 0; background: transparent; outline: none; font-size: 13px; padding: 4px; }
+    .icon-btn { border: 0; background: transparent; font-size: 18px; cursor: pointer; padding: 4px; color: #374151; }
+    .admin-pill { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 
-    /* Category Underline Tabs */
-    .cat-tabs { max-width: 1100px; margin: auto; padding: 0 14px; display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; }
-    .cat-tabs::-webkit-scrollbar { display: none; }
-    .cat-tabs button {
+    .cat-bar { max-width: 1120px; margin: auto; padding: 0 12px; display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; }
+    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-bar button {
       border: 0; background: transparent; padding: 8px 2px; font-size: 13px; font-weight: 600;
       color: #4b5563; cursor: pointer; white-space: nowrap; border-bottom: 2.5px solid transparent;
     }
-    .cat-tabs button.active { color: #111827; font-weight: 800; border-bottom-color: #111827; }
+    .cat-bar button.active { color: #111827; font-weight: 800; border-bottom-color: #111827; }
 
-    .wrap { max-width: 1100px; margin: auto; padding: 12px 14px; }
+    .wrap { max-width: 1120px; margin: auto; padding: 10px 12px; }
+    .hidden { display: none !important; }
 
-    /* Hero Banner */
-    .hero-banner {
-      background: linear-gradient(120deg, #005f73 0%, #0a9396 60%, #94d2bd 100%);
-      color: #fff; border-radius: 16px; padding: 20px; margin-bottom: 12px;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    /* Hero Slider */
+    .hero-slider {
+      position: relative; border-radius: 14px; overflow: hidden; margin-bottom: 10px;
+      background: linear-gradient(110deg, #006d77 0%, #0096c7 55%, #48cae4 100%);
+      color: #fff; padding: 18px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .hero-banner h1 { margin: 0 0 4px; font-size: 24px; line-height: 1.2; }
-    .hero-banner p { margin: 0 0 10px; font-size: 13px; opacity: 0.95; }
-    .hero-badge { background: #111827; color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+    .hero-slider h1 { margin: 0 0 4px; font-size: 20px; }
+    .hero-slider p { margin: 0 0 10px; font-size: 12px; opacity: 0.95; }
+    .hero-cod-pill { background: #111827; color: #fff; font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 8px; text-align: center; }
 
     /* 3 Promo Cards */
-    .promo-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .promo-card {
-      background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px;
-      text-align: center; cursor: pointer; font-size: 12px; font-weight: 700; color: #111827;
+    .promo-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .promo-box {
+      background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px;
+      text-align: center; cursor: pointer; font-size: 11px; font-weight: 800;
     }
-    .promo-card span { display: block; font-size: 20px; margin-bottom: 4px; }
-    .promo-card small { display: block; font-size: 10px; color: var(--pink); font-weight: 700; margin-top: 2px; }
+    .promo-box .p-ico { font-size: 18px; display: block; margin-bottom: 3px; }
+    .promo-box .p-sub { font-size: 10px; color: var(--pink); display: block; margin-top: 2px; }
 
-    /* Quick Icon Strip */
-    .quick-strip { display: flex; gap: 12px; overflow-x: auto; padding: 4px 0 12px; scrollbar-width: none; }
-    .quick-strip::-webkit-scrollbar { display: none; }
-    .quick-item { min-width: 68px; text-align: center; cursor: pointer; flex-shrink: 0; }
-    .quick-icon {
-      width: 48px; height: 48px; margin: 0 auto 5px; border-radius: 14px;
-      background: #fff; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 22px;
+    /* Quick Strip */
+    .quick-row { display: flex; gap: 10px; overflow-x: auto; padding: 4px 0 10px; scrollbar-width: none; }
+    .quick-row::-webkit-scrollbar { display: none; }
+    .q-card { min-width: 66px; text-align: center; cursor: pointer; flex-shrink: 0; }
+    .q-icon { width: 46px; height: 46px; margin: 0 auto 4px; border-radius: 12px; background: #fff; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .q-card span { font-size: 10px; font-weight: 700; color: #374151; display: block; line-height: 1.2; }
+
+    /* Mega Banner & Featured Brands */
+    .mega-strip {
+      background: linear-gradient(90deg, #fce7f3, #e0f2fe); border: 1px solid #fbcfe8;
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; cursor: pointer;
     }
-    .quick-item span { font-size: 11px; font-weight: 600; color: #374151; display: block; line-height: 1.2; }
+    .sec-title { font-size: 16px; font-weight: 800; margin: 12px 0 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .brands-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+    .brand-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; cursor: pointer; }
+    .brand-card b { display: block; font-size: 13px; margin-bottom: 3px; }
+    .brand-tag { display: inline-block; background: #fee2e2; color: #b91c1c; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
 
-    /* Section Header */
-    .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
-    .sec-head h2 { margin: 0; font-size: 17px; font-weight: 800; }
+    /* Deals You Can't Miss 2-Column Grid */
+    .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media(min-width: 700px) { .prod-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; } }
+    .p-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+    .p-img { height: 150px; background: #fff; padding: 8px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .p-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .p-body { padding: 8px; }
+    .v-badge { display: inline-block; background: #111827; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; margin-bottom: 4px; }
+    .p-name { font-size: 12px; font-weight: 600; color: #111827; line-height: 1.3; height: 32px; overflow: hidden; margin-bottom: 4px; }
+    .p-rate { font-size: 11px; color: #f59e0b; font-weight: 700; margin-bottom: 3px; }
+    .p-price-line { display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; }
+    .p-now { color: var(--pink); font-weight: 800; font-size: 14px; }
+    .p-was { color: #9ca3af; font-size: 10px; text-decoration: line-through; }
+    .p-off { color: var(--pink); font-size: 10px; font-weight: 700; }
+    .p-del { font-size: 10px; color: #6b7280; font-weight: 600; margin: 3px 0 7px; }
+    .p-add-btn { width: 100%; padding: 6px; border-radius: 6px; border: 1.5px solid var(--teal); background: #fff; color: var(--teal); font-weight: 700; font-size: 12px; cursor: pointer; }
+    .p-add-btn:hover { background: var(--teal-soft); }
 
-    /* Product Grid (Cartup 2-column mobile style) */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; }
-    .card {
-      background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
-      cursor: pointer; position: relative; display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .card-img-box { position: relative; background: #fff; padding: 8px; height: 155px; display: flex; align-items: center; justify-content: center; }
-    .card-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .verified-badge {
-      display: inline-block; background: #111827; color: #fff; font-size: 10px; font-weight: 700;
-      padding: 2px 6px; border-radius: 4px; margin-bottom: 4px;
-    }
-    .img-count { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.65); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px; }
-    .wish-float { position: absolute; top: 8px; right: 8px; border: 0; background: rgba(255,255,255,0.9); border-radius: 50%; width: 28px; height: 28px; cursor: pointer; font-size: 14px; }
-    .wish-float.active { color: var(--pink); }
+    /* Categories Split Layout */
+    .cat-split { display: grid; grid-template-columns: 102px 1fr; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; min-height: 360px; }
+    .cat-left { background: #f3f4f6; border-right: 1px solid var(--line); }
+    .cat-left-item { padding: 12px 8px; font-size: 11px; font-weight: 700; text-align: center; cursor: pointer; border-bottom: 1px solid #e5e7eb; color: #374151; }
+    .cat-left-item.active { background: #fff; color: var(--pink); border-left: 3px solid var(--pink); }
+    .cat-right { padding: 12px; }
+    .subcat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .subcat-box { background: #f9fafb; border: 1px solid var(--line); border-radius: 8px; padding: 8px 4px; text-align: center; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .subcat-box span { display: block; font-size: 20px; margin-bottom: 3px; }
 
-    .card-body { padding: 8px 10px 10px; }
-    .card-title { font-size: 13px; font-weight: 600; color: #111827; line-height: 1.3; height: 34px; overflow: hidden; margin-bottom: 4px; }
-    .card-rating { font-size: 11px; color: #f59e0b; font-weight: 700; margin-bottom: 4px; }
-    .price-row { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
-    .price { color: var(--pink); font-weight: 800; font-size: 15px; }
-    .old-price { color: #9ca3af; text-decoration: line-through; font-size: 11px; }
-    .disc-pct { color: var(--pink); font-size: 11px; font-weight: 700; }
-    .free-del { font-size: 10px; color: #6b7280; font-weight: 600; margin: 3px 0 8px; }
-    .add-outline-btn {
-      width: 100%; padding: 7px; border-radius: 8px; border: 1.5px solid var(--teal);
-      background: #fff; color: var(--teal); font-weight: 700; font-size: 12px; cursor: pointer;
-    }
-    .add-outline-btn:hover { background: var(--teal-light); }
-    .add-outline-btn:disabled { border-color: #d1d5db; color: #9ca3af; cursor: not-allowed; }
-
-    /* General Buttons & Panels */
-    .panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 12px 0; }
-    .hidden { display: none !important; }
+    /* Panels, Buttons, Orders & Account */
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin: 10px 0; }
     .btn { padding: 9px 14px; border: 0; border-radius: 8px; background: var(--pink); color: #fff; font-weight: 700; cursor: pointer; font-size: 13px; }
-    .btn:hover { background: var(--pink-dark); }
     .btn-teal { background: var(--teal); color: #fff; }
     .light { background: #fff; color: #374151; border: 1px solid var(--line); }
     .danger { background: #dc2626; color: #fff; }
     .success { background: #16a34a; color: #fff; }
     .info { background: #0284c7; color: #fff; }
-
-    .field { display: grid; gap: 6px; margin: 10px 0; font-size: 13px; font-weight: 600; }
-    input, textarea, select { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .field { display: grid; gap: 5px; margin: 9px 0; font-size: 12px; font-weight: 700; }
+    input, textarea, select { width: 100%; padding: 9px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff; font-weight: 400; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
     .row > * { flex: 1; min-width: 0; }
-    .muted { color: #6b7280; font-size: 12px; }
-    .summary { background: #f9fafb; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 10px 0; }
-    .item { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: center; flex-wrap: wrap; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .summary { background: #f9fafb; border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin: 8px 0; }
+    .item { display: flex; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); align-items: center; flex-wrap: wrap; }
     .qty-box { display: flex; align-items: center; gap: 6px; }
-    .qty-box button { width: 28px; height: 28px; border: 1px solid var(--line); background: #fff; border-radius: 6px; font-weight: bold; cursor: pointer; }
-
-    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-    .chip-btn { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: #374151; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .qty-box button { width: 26px; height: 26px; border: 1px solid var(--line); background: #fff; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+    .chip-btn { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: #374151; font-size: 11px; font-weight: 700; cursor: pointer; }
     .chip-btn.active { background: var(--pink); color: #fff; border-color: var(--pink); }
 
-    .status-pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #eee; }
+    .status-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #eee; }
     .status-Confirmed, .status-Shipped, .status-Delivered { background: #dcfce7; color: #166534; }
-    .status-Cancelled { background: #fee2e2; color: #991b1b; }
+    .status-Cancelled { background: #fbd5d5; color: #c81e1e; }
     .status-New { background: #fef3c7; color: #92400e; }
-
-    .progress-track { display: flex; gap: 6px; margin: 8px 0; flex-wrap: wrap; }
-    .prog-step { flex: 1; min-width: 65px; text-align: center; font-size: 11px; font-weight: 700; padding: 5px; border-radius: 6px; background: #e5e7eb; color: #4b5563; }
+    .progress-track { display: flex; gap: 4px; margin: 8px 0; flex-wrap: wrap; }
+    .prog-step { flex: 1; min-width: 60px; text-align: center; font-size: 10px; font-weight: 700; padding: 4px; border-radius: 6px; background: #e5e7eb; color: #4b5563; }
     .prog-step.done { background: var(--teal); color: #fff; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-card { background: var(--teal-soft); border: 1px solid #bae6fd; border-radius: 10px; padding: 10px; }
+    .stat-card b { font-size: 16px; color: var(--teal); display: block; }
+    .note { background: #fdf2f8; border: 1px solid #fbcfe8; color: #9d174d; border-radius: 8px; padding: 9px; margin-top: 8px; font-size: 12px; }
+    .reply-box { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; border-radius: 8px; padding: 8px; margin-top: 6px; font-size: 12px; }
+    .bkash-box { background: #fff0f6; border: 1px solid #ffadd2; color: #9e1068; border-radius: 10px; padding: 10px; margin-top: 8px; }
+    .pay-option { display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; cursor: pointer; font-size: 13px; font-weight: 600; }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .stat-card { background: var(--teal-light); border: 1px solid #bae6fd; border-radius: 10px; padding: 12px; }
-    .stat-card b { font-size: 18px; color: var(--teal); display: block; }
-    .note { background: #fdf2f8; border: 1px solid #fbcfe8; color: #9d174d; border-radius: 8px; padding: 10px; margin-top: 8px; font-size: 13px; }
-    .reply-box { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; border-radius: 8px; padding: 8px 10px; margin-top: 6px; font-size: 13px; }
-    .bkash-box { background: #fff0f6; border: 1px solid #ffadd2; color: #9e1068; border-radius: 10px; padding: 12px; margin-top: 8px; }
-
-    /* Bottom Navigation Bar (5 Icons like Cartup) */
+    /* Bottom Navigation Bar (5 Icons) */
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
       background: #fff; border-top: 1px solid var(--line);
-      display: flex; justify-content: space-around; align-items: center; padding: 6px 4px;
+      display: flex; justify-content: space-around; align-items: center; padding: 5px 4px;
     }
     .bnav-btn {
-      background: transparent; border: 0; color: #4b5563; font-size: 11px; font-weight: 600;
-      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; position: relative; padding: 2px 8px;
+      background: transparent; border: 0; color: #4b5563; font-size: 10px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; position: relative; padding: 2px 6px;
     }
-    .bnav-btn span.ico { font-size: 19px; }
+    .bnav-btn .ico { font-size: 18px; }
     .bnav-btn.active { color: var(--pink); font-weight: 800; }
     .bnav-badge {
-      position: absolute; top: 0; right: 4px; background: var(--pink); color: #fff;
-      font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 999px;
+      position: absolute; top: 0; right: 2px; background: var(--pink); color: #fff;
+      font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px;
     }
 
-    .float-support { position: fixed; right: 12px; bottom: 68px; z-index: 40; display: flex; gap: 6px; }
-    .float-btn { padding: 8px 12px; border-radius: 999px; font-weight: 700; color: #fff; text-decoration: none; font-size: 11px; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
-
-    /* Product Detail Modal (Cartup Style) */
+    /* Product Detail Modal */
     #rbmProductModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 99999; align-items: flex-end; justify-content: center; }
     #rbmProductModal.active { display: flex; }
     .rbm-modal-box {
-      background: #fff; color: #111; width: 100%; max-width: 500px; max-height: 94vh;
-      overflow-y: auto; border-radius: 18px 18px 0 0; padding: 14px 16px 80px; position: relative;
+      background: #fff; color: #111; width: 100%; max-width: 520px; max-height: 94vh;
+      overflow-y: auto; border-radius: 16px 16px 0 0; padding: 12px 14px 76px; position: relative;
     }
-    @media(min-width:600px) {
-      #rbmProductModal { align-items: center; padding: 16px; }
-      .rbm-modal-box { border-radius: 16px; padding-bottom: 20px; }
-    }
-    .rbm-close-btn { position: sticky; top: 0; float: right; width: 32px; height: 32px; border: none; border-radius: 50%; background: #f3f4f6; font-size: 20px; font-weight: bold; cursor: pointer; z-index: 3; }
-    .rbm-modal-img-wrap { width: 100%; height: 250px; background: #fff; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px; clear: both; position: relative; cursor: zoom-in; }
-    .rbm-modal-img-wrap.zoomed { height: 350px; background: #111; cursor: zoom-out; }
+    @media(min-width: 600px) { #rbmProductModal { align-items: center; padding: 16px; } .rbm-modal-box { border-radius: 16px; padding-bottom: 18px; } }
+    .rbm-close-btn { position: sticky; top: 0; float: right; width: 30px; height: 30px; border: none; border-radius: 50%; background: #f3f4f6; font-size: 18px; font-weight: bold; cursor: pointer; z-index: 3; }
+    .rbm-modal-img-wrap { width: 100%; height: 240px; background: #fff; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 8px; clear: both; position: relative; cursor: zoom-in; }
+    .rbm-modal-img-wrap.zoomed { height: 340px; background: #111; cursor: zoom-out; }
     .rbm-modal-img-wrap img { width: 100%; height: 100%; object-fit: contain; }
-    .rbm-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: none; border-radius: 50%; background: rgba(0,0,0,0.5); color: #fff; font-size: 18px; cursor: pointer; }
-    .rbm-prev-btn { left: 8px; }
-    .rbm-next-btn { right: 8px; }
-    .rbm-counter { position: absolute; bottom: 8px; right: 10px; background: rgba(0,0,0,0.65); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
-    .rbm-thumbs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; }
-    .rbm-thumb { width: 52px; height: 52px; object-fit: contain; background: #f9fafb; border: 2px solid var(--line); border-radius: 8px; padding: 2px; cursor: pointer; flex-shrink: 0; }
+    .rbm-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border: none; border-radius: 50%; background: rgba(0,0,0,0.5); color: #fff; font-size: 18px; cursor: pointer; }
+    .rbm-prev-btn { left: 8px; } .rbm-next-btn { right: 8px; }
+    .rbm-counter { position: absolute; bottom: 8px; right: 10px; background: rgba(0,0,0,0.65); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .rbm-thumbs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 6px; }
+    .rbm-thumb { width: 48px; height: 48px; object-fit: contain; background: #f9fafb; border: 2px solid var(--line); border-radius: 8px; padding: 2px; cursor: pointer; flex-shrink: 0; }
     .rbm-thumb.active { border-color: var(--teal); }
-    .swatch-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-    .swatch-chip { padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .swatch-chip.active { border-color: var(--teal); background: var(--teal-light); color: var(--teal); }
+    .swatch-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px; }
+    .swatch-chip { padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .swatch-chip.active { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+    .info-strip { background: #f9fafb; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin: 8px 0; font-size: 12px; }
+    .info-strip div { padding: 4px 0; border-bottom: 1px dashed #e5e7eb; display: flex; justify-content: space-between; }
+    .info-strip div:last-child { border-bottom: 0; }
 
-    .modal-sticky-bar {
-      display: flex; gap: 8px; align-items: center; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line);
-    }
-    .modal-mini-btn { border: 0; background: transparent; font-size: 11px; font-weight: 700; color: #4b5563; cursor: pointer; display: flex; flex-direction: column; align-items: center; padding: 0 6px; }
-    .modal-cart-btn { flex: 1; padding: 11px; border: 1.5px solid var(--teal); border-radius: 10px; background: #fff; color: var(--teal); font-weight: 700; font-size: 14px; cursor: pointer; }
-    .modal-buy-btn { flex: 1; padding: 11px; border: 0; border-radius: 10px; background: var(--pink); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
-    .review-box { background: #f9fafb; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-top: 8px; font-size: 13px; }
+    .modal-sticky-bar { display: flex; gap: 8px; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .modal-mini-btn { border: 0; background: transparent; font-size: 10px; font-weight: 700; color: #374151; cursor: pointer; display: flex; flex-direction: column; align-items: center; padding: 0 5px; }
+    .modal-cart-btn { flex: 1; padding: 10px; border: 1.5px solid var(--teal); border-radius: 10px; background: #fff; color: var(--teal); font-weight: 700; font-size: 13px; cursor: pointer; }
+    .modal-buy-btn { flex: 1; padding: 10px; border: 0; border-radius: 10px; background: var(--pink); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .review-box { background: #f9fafb; border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin-top: 6px; font-size: 12px; }
   </style>
 </head>
 <body>
   <header>
     <div class="hdr-top">
-      <div class="brand-mini" onclick="show('home')" id="brandName">RBM</div>
-      <div class="search-pill">
-        <span style="color:#6b7280;">🔍</span>
-        <input id="search" placeholder="Search in RBM..." oninput="render()">
-        <button onclick="render()" title="Search">➜</button>
+      <div class="search-box">
+        <span class="brand-tag" onclick="show('home')" id="brandName">RBM Online Shop</span>
+        <span>🔍</span>
+        <input id="search" placeholder="Search in RBM Online Shop..." oninput="render()">
+        <button class="icon-btn" onclick="render()" title="Search">➜</button>
       </div>
-      <button class="hdr-admin-btn" onclick="show('admin')">Admin</button>
+      <button class="icon-btn" onclick="show('wishlist')" title="Wishlist">♡ <span id="wc">0</span></button>
+      <button class="admin-pill" onclick="show('admin')">Admin</button>
     </div>
-    <div class="cat-tabs" id="cats"></div>
+    <div class="cat-bar" id="cats"></div>
   </header>
 
   <main class="wrap">
+    <!-- HOME -->
     <section id="home">
-      <div class="hero-banner">
+      <div class="hero-slider">
         <div>
-          <h1 id="heroTitle">Electronic & Fashion Deals</h1>
-          <p id="heroDesc">Up to 70% Off • Free Delivery Above ৳1000</p>
-          <button class="btn" onclick="toggleFlashTab()">Shop Deals Now</button>
+          <h1 id="heroTitle">RBM Online Shop Deals</h1>
+          <p id="heroDesc">Up to 75% Off • 15% Pre Payment Savings</p>
+          <button class="btn" onclick="toggleFlashTab()">Shop Now</button>
         </div>
-        <div class="hero-badge" id="flashTimer">Ends in: 03:45:12</div>
+        <div class="hero-cod-pill">Get Tk. 50 Off<br>on Delivery • <span id="flashTimer">03:45:12</span></div>
       </div>
 
-      <div class="promo-3">
-        <div class="promo-card" onclick="filterCat('Fashion')"><span>👕</span>Fashion<small>Up to 50% Off</small></div>
-        <div class="promo-card" onclick="toggleDiscOnly()"><span>💳</span>15% Off<small>Promo: RBM10</small></div>
-        <div class="promo-card" onclick="toggleFlashTab()"><span>⚡</span>Double Savings<small>Flash Deals</small></div>
+      <div class="promo-row">
+        <div class="promo-box" onclick="filterCat('Fashion')"><span class="p-ico">👕</span>Fashion<span class="p-sub">Up to 50% Off</span></div>
+        <div class="promo-box" onclick="toggleDiscOnly()"><span class="p-ico">💳</span>15% Pre Payment<span class="p-sub">0% EMI • RBM10</span></div>
+        <div class="promo-box" onclick="toggleFlashTab()"><span class="p-ico">⚡</span>Double Savings<span class="p-sub">Flash Deals</span></div>
       </div>
 
-      <div class="quick-strip">
-        <div class="quick-item" onclick="toggleDiscOnly()"><div class="quick-icon">🏷️</div><span>Lowest Price</span></div>
-        <div class="quick-item" onclick="filterCat('All')"><div class="quick-icon">✅</div><span>100% Authentic</span></div>
-        <div class="quick-item" onclick="toggleFlashTab()"><div class="quick-icon">🔥</div><span>Latest Drops</span></div>
-        <div class="quick-item" onclick="filterCat('Electronics')"><div class="quick-icon">🎧</div><span>Electronics</span></div>
-        <div class="quick-item" onclick="filterCat('Watches')"><div class="quick-icon">⌚</div><span>Watches</span></div>
-        <div class="quick-item" onclick="show('wishlist')"><div class="quick-icon">❤️</div><span>Saved (<b id="wc">0</b>)</span></div>
+      <div class="quick-row">
+        <div class="q-card" onclick="toggleDiscOnly()"><div class="q-icon">🏷️</div><span>Lowest Price</span></div>
+        <div class="q-card" onclick="filterCat('All')"><div class="q-icon">✅</div><span>100% Authentic</span></div>
+        <div class="q-card" onclick="toggleFlashTab()"><div class="q-icon">🔥</div><span>Latest Drops</span></div>
+        <div class="q-card" onclick="filterCat('Electronics')"><div class="q-icon">🎧</div><span>Electronics</span></div>
+        <div class="q-card" onclick="filterCat('Watches')"><div class="q-icon">⌚</div><span>Watches</span></div>
+        <div class="q-card" onclick="filterCat('Groceries')"><div class="q-icon">🛒</div><span>Groceries</span></div>
+      </div>
+
+      <div class="mega-strip" onclick="toggleDiscOnly()">
+        <span>🎉 Mega Deals — Up to 35% Discount</span>
+        <span style="color:var(--pink);">See More ›</span>
+      </div>
+
+      <div class="sec-title"><span>Featured Brands</span></div>
+      <div class="brands-grid">
+        <div class="brand-card" onclick="filterCat('Electronics')"><b>Panasonic & Electronics</b><span class="brand-tag">Up to 49% Off</span></div>
+        <div class="brand-card" onclick="filterCat('Fashion')"><b>Fashion & Lifestyle</b><span class="brand-tag">Flat 30% Off</span></div>
       </div>
 
       <div id="lastOrderSlip" class="panel hidden" style="border-color:#16a34a;background:#f0fdf4;"></div>
 
-      <div class="sec-head">
-        <h2 id="secHeading">Deals you can't miss</h2>
+      <div class="sec-title">
+        <span id="secHeading">Deals you can't miss</span>
         <div style="display:flex;gap:6px;align-items:center;">
-          <select id="sortSelect" onchange="render()" style="width:auto;padding:6px 8px;font-size:12px;">
+          <select id="sortSelect" onchange="render()" style="width:auto;padding:5px 7px;font-size:11px;">
             <option value="default">Featured</option>
             <option value="low">Price: Low</option>
             <option value="high">Price: High</option>
@@ -260,135 +265,245 @@
         </div>
       </div>
 
-      <div id="products" class="grid"></div>
+      <div id="products" class="prod-grid"></div>
 
-      <div id="recentWrap" class="hidden" style="margin-top:18px;">
-        <h3 style="font-size:15px;">Recently Viewed</h3>
-        <div id="recentList" class="quick-strip"></div>
+      <div id="recentWrap" class="hidden" style="margin-top:16px;">
+        <h3 style="font-size:14px;margin:0 0 8px;">Recently viewed</h3>
+        <div id="recentList" class="quick-row"></div>
       </div>
 
-      <div class="panel" style="margin-top:16px;">
-        <h3 style="margin-top:0;font-size:15px;">Help & Contact</h3>
-        <p class="muted"><b>Customer Care:</b> <a id="faqPhoneLink" href="tel:01320806371" style="color:var(--pink);font-weight:700;text-decoration:none;"><span id="faqPhone">01320806371</span></a></p>
-        <p class="muted"><b>bKash Payment:</b> <span id="faqBkash">01320806371</span> | <b>Delivery:</b> ১–৪ কার্যদিবস</p>
+      <div class="panel" style="margin-top:14px;">
+        <h3 style="margin:0 0 6px;font-size:14px;">Help & Support</h3>
+        <p class="muted" style="margin:3px 0;"><b>Customer Care:</b> <a id="faqPhoneLink" href="tel:01320806371" style="color:var(--pink);font-weight:700;text-decoration:none;"><span id="faqPhone">01320806371</span></a></p>
+        <p class="muted" style="margin:3px 0;"><b>bKash / Nagad:</b> <span id="faqBkash">01320806371</span> • <b>Delivery:</b> 1–4 working days</p>
       </div>
     </section>
 
-    <section id="track" class="panel hidden">
-      <h2>My Orders & Tracking</h2>
-      <p class="muted">Order ID (যেমন: RBM170...) বা ১১ সংখ্যার মোবাইল নম্বর দিয়ে অর্ডার খুঁজুন।</p>
-      <div class="row">
-        <input id="trackInput" placeholder="Enter Order ID or 01XXXXXXXXX">
-        <button class="btn" onclick="searchTrackOrder()">Track Order</button>
-      </div>
-      <div id="trackResult" style="margin-top:12px;"></div>
-    </section>
-
-    <section id="wishlist" class="panel hidden">
-      <h2>Saved Wishlist</h2>
-      <div id="wishlistItems" class="grid"></div>
-    </section>
-
-    <section id="account" class="panel hidden">
-      <h2>Customer Account</h2>
-      <div id="authBox">
-        <p class="muted">আপনার নাম ও জিমেইল বা মোবাইল নম্বর দিয়ে লগইন করুন।</p>
-        <div class="field">Your Name<input id="uName" placeholder="আপনার নাম"></div>
-        <div class="field">Gmail or Mobile Number<input id="uContact" placeholder="example@gmail.com বা 01XXXXXXXXX"></div>
-        <button class="btn" onclick="customerLogin()">Login / Create Account</button>
-      </div>
-
-      <div id="userDash" class="hidden">
-        <div class="summary" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-          <div><b id="userTitle"></b><br><small id="userSub" class="muted"></small></div>
-          <button class="btn light" onclick="customerLogout()">Logout</button>
+    <!-- CATEGORIES SPLIT VIEW -->
+    <section id="categories" class="hidden">
+      <div class="cat-split">
+        <div class="cat-left" id="catLeftList"></div>
+        <div class="cat-right">
+          <h3 id="catRightTitle" style="margin:0 0 10px;font-size:15px;"></h3>
+          <div id="subcatGrid" class="subcat-grid"></div>
+          <h4 style="margin:8px 0;font-size:13px;">Products in Category</h4>
+          <div id="catProductsGrid" class="prod-grid"></div>
         </div>
+      </div>
+    </section>
 
-        <h3>Default Delivery Address</h3>
-        <div class="field"><input id="profAddr" placeholder="যেমন: নাসিরনগর সদর, ব্রাহ্মণবাড়িয়া"></div>
-        <button class="btn light" onclick="saveProfileAddr()">Save Address</button>
-
-        <h3>My Orders</h3>
-        <div id="myOrders"></div>
-
-        <h3>Customer Support Message</h3>
-        <div class="field">
+    <!-- MESSAGE / NOTIFICATIONS -->
+    <section id="message" class="panel hidden">
+      <div style="display:flex;gap:14px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px;">
+        <button class="chip-btn active" id="mTabChat" onclick="switchMsgTab('chat')">💬 Chat</button>
+        <button class="chip-btn" id="mTabOrders" onclick="switchMsgTab('orders')">📦 Orders</button>
+      </div>
+      <div id="msgChatPane">
+        <p class="muted">অর্ডার, পেমেন্ট বা ডেলিভারি নিয়ে সাপোর্টে মেসেজ পাঠান:</p>
+        <div class="field">Your Name<input id="chatName" placeholder="Md rifat Mia"></div>
+        <div class="field">Mobile or Gmail<input id="chatContact" placeholder="01320806371"></div>
+        <div class="field">Topic
           <select id="msgTopic">
-            <option>ডেলিভারি দেরি হচ্ছে</option>
-            <option>প্রোডাক্ট / সাইজ বদলাতে চাই</option>
-            <option>পেমেন্ট / বিকাশ তথ্য</option>
-            <option>অন্যান্য সমস্যা</option>
+            <option>Delivery Update</option>
+            <option>Order & Payment</option>
+            <option>Product / Size</option>
+            <option>Other</option>
           </select>
         </div>
-        <div class="field"><textarea id="msgText" placeholder="আপনার মেসেজ লিখুন..."></textarea></div>
+        <div class="field">Message<textarea id="msgText" placeholder="আপনার মেসেজ লিখুন..."></textarea></div>
         <button class="btn" onclick="sendCustomerMsg()">Send Message</button>
         <div id="myMessages" style="margin-top:12px;"></div>
       </div>
+      <div id="msgOrdersPane" class="hidden">
+        <p class="muted">Order ID বা ফোন নম্বর দিয়ে অর্ডার খুঁজুন:</p>
+        <div class="row">
+          <input id="trackInput" placeholder="Enter Order ID or 01XXXXXXXXX">
+          <button class="btn" onclick="searchTrackOrder()">Track</button>
+        </div>
+        <div id="trackResult" style="margin-top:10px;"></div>
+      </div>
     </section>
 
+    <!-- MY CART -->
     <section id="cart" class="panel hidden">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-        <h2 style="margin:0;">My Cart</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-size:18px;">My Cart</h2>
         <button class="btn light" onclick="clearCart()">Clear Cart</button>
       </div>
-      <div id="cartitems"></div>
-      <h3 id="total"></h3>
+      <div id="cartitems" style="margin-top:8px;"></div>
+      <h3 id="total" style="margin:10px 0;"></h3>
       <button class="btn" style="width:100%;" onclick="goCheckout()">Proceed to Checkout</button>
+
+      <div style="margin-top:18px;">
+        <h3 style="font-size:14px;margin:0 0 8px;">Recently viewed</h3>
+        <div id="cartRecentGrid" class="prod-grid"></div>
+      </div>
     </section>
 
+    <!-- CHECKOUT -->
     <section id="checkout" class="panel hidden">
-      <h2>Checkout</h2>
-      <div class="field">Full Name<input id="buyer" placeholder="Enter your name"></div>
-      <div class="field">Mobile Number<input id="phone" placeholder="01XXXXXXXXX" inputmode="tel"></div>
-
-      <div class="row">
-        <div class="field">
-          District (জেলা)
-          <select id="district" onchange="onDistrictChange()"><option value="">-- Select District --</option></select>
-          <div class="chip-row" id="quickDistricts"></div>
+      <h2 style="margin:0 0 10px;font-size:18px;">Checkout</h2>
+      <div class="summary">
+        <b>Shipping to:</b>
+        <div class="field">Full Name<input id="buyer" placeholder="Md rifat Mia"></div>
+        <div class="field">Mobile Number<input id="phone" placeholder="01320806371" inputmode="tel"></div>
+        <div class="row">
+          <div class="field">District (জেলা)
+            <select id="district" onchange="onDistrictChange()"><option value="">-- Select District --</option></select>
+            <div class="chip-row" id="quickDistricts"></div>
+          </div>
+          <div class="field">Thana / Upazila (থানা/উপজেলা)
+            <select id="thana" onchange="onThanaChange()"><option value="">-- Select Thana/Upazila --</option></select>
+            <div class="chip-row" id="quickThanas"></div>
+          </div>
         </div>
-        <div class="field">
-          Thana / Upazila (থানা/উপজেলা)
-          <select id="thana" onchange="onThanaChange()"><option value="">-- Select Thana/Upazila --</option></select>
-          <div class="chip-row" id="quickThanas"></div>
-        </div>
-      </div>
-
-      <div class="field">Delivery Address<textarea id="address" placeholder="House, road/village, landmark"></textarea></div>
-
-      <div class="field">Delivery Area
-        <select id="zone" onchange="updateTotal()">
-          <option value="60" id="zoneDhaka">Inside Dhaka — Delivery ৳60</option>
-          <option value="120" id="zoneOutside">Outside Dhaka — Delivery ৳120</option>
-        </select>
-      </div>
-
-      <div class="row">
-        <div class="field">Voucher / Promo Code (RBM10 বা SAVE50)
-          <input id="promo" placeholder="Enter voucher code" oninput="updateTotal()">
-        </div>
-        <div class="field">Select Payment Method
-          <select id="pay" onchange="togglePaymentBox()">
-            <option value="Cash on Delivery">Cash on Delivery</option>
-            <option value="bKash" id="bkashOpt">bKash (01320806371)</option>
+        <div class="field">Delivery Address<textarea id="address" placeholder="House, road/village, landmark"></textarea></div>
+        <div class="field">Standard Delivery
+          <select id="zone" onchange="updateTotal()">
+            <option value="60" id="zoneDhaka">Inside Dhaka — Fee ৳60</option>
+            <option value="120" id="zoneOutside">Outside Dhaka — Fee ৳120</option>
           </select>
         </div>
       </div>
 
-      <div id="codNote" class="note">Cash on Delivery: Pay the delivery person when you receive your parcel.</div>
-      <div id="bkashBox" class="bkash-box hidden">
-        <b>bKash Personal / Agent Number:</b> <code id="bkashNumLabel">01320806371</code>
-        <div class="muted" style="color:#9e1068;margin-top:4px;">Send Money করে নিচে আপনার বিকাশ নম্বর ও TrxID দিন।</div>
-        <div class="field">Your bKash Number<input id="bkashSender" placeholder="01XXXXXXXXX" inputmode="tel"></div>
-        <div class="field">bKash Transaction ID (TrxID)<input id="bkashTrx" placeholder="e.g. 9XK4L2P8"></div>
+      <div class="summary">
+        <b>Order items</b>
+        <div id="checkoutItemsList"></div>
+      </div>
+
+      <div class="field">Enter voucher code (RBM10 বা SAVE50)
+        <div class="row">
+          <input id="promo" placeholder="Enter voucher code" oninput="updateTotal()">
+          <button type="button" class="btn light" onclick="updateTotal()">Apply</button>
+        </div>
+      </div>
+
+      <div class="summary">
+        <b>Select payment method</b>
+        <div style="margin-top:8px;">
+          <label class="pay-option"><input type="radio" name="payChoice" value="Cash on Delivery" checked onchange="syncPaySelect(this.value)"> Cash on Delivery</label>
+          <label class="pay-option"><input type="radio" name="payChoice" value="EMI" onchange="syncPaySelect(this.value)"> EMI (0% / Installment)</label>
+          <label class="pay-option"><input type="radio" name="payChoice" value="Credit/Debit Card" onchange="syncPaySelect(this.value)"> Credit/Debit Card (Add New Card)</label>
+          <label class="pay-option"><input type="radio" name="payChoice" value="bKash" onchange="syncPaySelect(this.value)"> <span id="bkashOptLabel">bKash (01320806371)</span></label>
+          <label class="pay-option"><input type="radio" name="payChoice" value="Nagad" onchange="syncPaySelect(this.value)"> Nagad</label>
+          <label class="pay-option"><input type="radio" name="payChoice" value="Upay" onchange="syncPaySelect(this.value)"> Upay</label>
+          <label class="pay-option"><input type="radio" name="payChoice" value="gpay" onchange="syncPaySelect(this.value)"> gpay</label>
+        </div>
+        <select id="pay" class="hidden" onchange="togglePaymentBox()">
+          <option value="Cash on Delivery">Cash on Delivery</option>
+          <option value="EMI">EMI</option>
+          <option value="Credit/Debit Card">Credit/Debit Card</option>
+          <option value="bKash">bKash</option>
+          <option value="Nagad">Nagad</option>
+          <option value="Upay">Upay</option>
+          <option value="gpay">gpay</option>
+        </select>
+        <div id="codNote" class="note">Cash on Delivery: Pay when you receive your parcel.</div>
+        <div id="bkashBox" class="bkash-box hidden">
+          <b>bKash Number:</b> <code id="bkashNumLabel">01320806371</code>
+          <div class="field">Your bKash / Wallet Number<input id="bkashSender" placeholder="01XXXXXXXXX" inputmode="tel"></div>
+          <div class="field">Transaction ID (TrxID)<input id="bkashTrx" placeholder="e.g. 9XK4L2P8"></div>
+        </div>
       </div>
 
       <div class="summary" id="bill"></div>
-      <button class="btn" style="width:100%;" onclick="placeOrder()">Order & Pay</button>
+      <button class="btn" style="width:100%;padding:12px;font-size:15px;" onclick="placeOrder()">Order & Pay</button>
     </section>
 
+    <!-- WISHLIST -->
+    <section id="wishlist" class="panel hidden">
+      <h2 style="margin:0 0 10px;font-size:18px;">Saved WishList</h2>
+      <div id="wishlistItems" class="prod-grid"></div>
+    </section>
+
+    <!-- ACCOUNT (Exact Screenshot Layout) -->
+    <section id="account" class="hidden">
+      <div id="authBox" class="panel">
+        <h2 style="margin:0 0 8px;font-size:18px;">Account</h2>
+        <p class="muted">আপনার নাম ও মোবাইল বা জিমেইল দিয়ে একাউন্ট সেট করুন:</p>
+        <div class="field">Your Name<input id="uName" placeholder="Md rifat Mia"></div>
+        <div class="field">Gmail or Mobile Number<input id="uContact" placeholder="01320806371"></div>
+        <div class="field">Profile Photo URL (Optional)<input id="uAvatar" placeholder="https://..."></div>
+        <button class="btn" onclick="customerLogin()">Save Account</button>
+      </div>
+
+      <div id="userDash" class="hidden">
+        <!-- Top Teal Profile Banner -->
+        <div style="background:linear-gradient(180deg,#bceaf0 0%,#d7f3f7 100%);padding:16px 14px 18px;border-radius:0 0 14px 14px;display:flex;justify-content:space-between;align-items:center;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <img id="accAvatarImg" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150" alt="Profile" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #fff;">
+            <div>
+              <div id="userTitle" style="font-size:17px;font-weight:700;color:#111827;">Md rifat Mia</div>
+              <div onclick="show('wishlist')" style="font-size:12px;color:#374151;cursor:pointer;margin-top:2px;">
+                <span id="accWishCount">1</span> WishList 📷
+              </div>
+            </div>
+          </div>
+          <button onclick="customerLogout()" title="Settings / Logout" style="background:transparent;border:0;font-size:22px;cursor:pointer;color:#1f2937;">⚙️</button>
+        </div>
+
+        <!-- My Orders Header & 5 Icons -->
+        <div style="background:#fff;margin-top:8px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <b style="font-size:15px;">My Orders</b>
+            <a href="javascript:void(0)" onclick="filterAccountOrders('All')" style="font-size:12px;color:#374151;text-decoration:none;font-weight:600;">View All Orders &gt;</a>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center;">
+            <button onclick="filterAccountOrders('To Pay')" style="background:transparent;border:0;cursor:pointer;font-size:11px;color:#374151;padding:4px;">
+              <span style="display:block;font-size:20px;margin-bottom:4px;">💳</span>To Pay
+            </button>
+            <button onclick="filterAccountOrders('To Ship')" style="background:transparent;border:0;cursor:pointer;font-size:11px;color:#374151;padding:4px;">
+              <span style="display:block;font-size:20px;margin-bottom:4px;">📦</span>To Ship
+            </button>
+            <button onclick="filterAccountOrders('To Receive')" style="background:transparent;border:0;cursor:pointer;font-size:11px;color:#374151;padding:4px;">
+              <span style="display:block;font-size:20px;margin-bottom:4px;">🚚</span>To Receive
+            </button>
+            <button onclick="filterAccountOrders('To Review')" style="background:transparent;border:0;cursor:pointer;font-size:11px;color:#374151;padding:4px;">
+              <span style="display:block;font-size:20px;margin-bottom:4px;">⭐</span>To Review
+            </button>
+            <button onclick="filterAccountOrders('My Returns')" style="background:transparent;border:0;cursor:pointer;font-size:11px;color:#374151;padding:4px;">
+              <span style="display:block;font-size:20px;margin-bottom:4px;">↩️</span>My Returns
+            </button>
+          </div>
+        </div>
+
+        <!-- Order Cards List -->
+        <div id="myOrders" style="margin-top:8px;"></div>
+
+        <!-- Pink Divider & 5 Action Icons -->
+        <div style="background:#fff;margin-top:10px;padding:12px 10px;border-radius:10px;border:1px solid var(--line);">
+          <div style="width:14px;height:3px;background:var(--pink);border-radius:999px;margin:0 auto 12px;"></div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center;">
+            <button onclick="show('message')" style="background:transparent;border:0;cursor:pointer;font-size:11px;color:#111827;padding:4px;">
+              <span style="display:block;font-size:22px;margin-bottom:4px;">🎧</span>Chat
+            </button>
+            <button onclick="alert('Customer Care: ' + (storeCfg.phone || '01320806371'))" style="background:transparent;border:0;cursor:pointer;font-size:11px;color:#111827;padding:4px;">
+              <span style="display:block;font-size:22px;margin-bottom:4px;">❓</span>Help
+            </button>
+            <button onclick="show('checkout')" style="background:transparent;border:0;cursor:pointer;font-size:11px;color:#111827;padding:4px;">
+              <span style="display:block;font-size:22px;margin-bottom:4px;">💳</span>Payment
+            </button>
+            <button onclick="filterAccountOrders('Cancelled')" style="position:relative;background:transparent;border:0;cursor:pointer;font-size:11px;color:#111827;padding:4px;">
+              <span id="accCancelBadge" style="position:absolute;top:0;right:10px;background:var(--pink);color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:999px;">1</span>
+              <span style="display:block;font-size:22px;margin-bottom:4px;">📄</span>Cancellations
+            </button>
+            <button onclick="toggleAddrEditor()" style="background:transparent;border:0;cursor:pointer;font-size:11px;color:#111827;padding:4px;">
+              <span style="display:block;font-size:22px;margin-bottom:4px;">📑</span>Addresses
+            </button>
+          </div>
+
+          <div id="addrEditorBox" class="hidden" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);">
+            <div class="field" style="margin:0 0 8px;">Saved Address<input id="profAddr" placeholder="আপনার ডেলিভারি ঠিকানা লিখুন"></div>
+            <button class="btn light" onclick="saveProfileAddr()">Save Address</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN PANEL -->
     <section id="admin" class="panel hidden">
-      <h2>RBM Admin Panel</h2>
+      <h2 style="margin:0 0 6px;">RBM Online Shop Admin Panel</h2>
       <p class="muted">Demo PIN: 2468</p>
       <div class="field">Demo PIN<input id="pin" type="password" placeholder="2468"></div>
       <button class="btn" onclick="login()">Login</button>
@@ -397,25 +512,25 @@
         <div class="stats-grid" id="adminStats"></div>
         <div id="storageMeter" class="muted" style="margin-bottom:10px;"></div>
 
-        <div class="panel" style="margin:12px 0;">
-          <h3>Store, Delivery Charge & Contact Settings</h3>
+        <div class="panel">
+          <h3>Store & Delivery Settings</h3>
           <div class="row">
-            <div class="field">Store Name<input id="setName" placeholder="RBM"></div>
-            <div class="field">bKash / Support Phone<input id="setPhone" placeholder="01320806371"></div>
-            <div class="field">Dhaka Charge (৳)<input id="setDhakaFee" type="number" min="0" value="60"></div>
-            <div class="field">Outside Charge (৳)<input id="setOutFee" type="number" min="0" value="120"></div>
+            <div class="field">Store Name<input id="setName" placeholder="RBM Online Shop"></div>
+            <div class="field">Phone / bKash<input id="setPhone" placeholder="01320806371"></div>
+            <div class="field">Dhaka Fee (৳)<input id="setDhakaFee" type="number" min="0" value="60"></div>
+            <div class="field">Outside Fee (৳)<input id="setOutFee" type="number" min="0" value="120"></div>
           </div>
           <div class="row">
             <div class="field">New Category<input id="newCatInput" placeholder="e.g. Groceries"></div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button class="btn" onclick="saveStoreSettings()">Save Settings</button>
             <button class="btn info" onclick="addCustomCategory()">Add Category</button>
             <button class="btn light" onclick="exportBackup()">Backup JSON</button>
             <button class="btn light" onclick="importBackup()">Restore JSON</button>
             <button class="btn success" onclick="exportOrdersCSV()">Export CSV</button>
           </div>
-          <div id="extraCatList" style="margin-top:10px;"></div>
+          <div id="extraCatList" style="margin-top:8px;"></div>
         </div>
 
         <h3>Add a New Product</h3>
@@ -427,18 +542,18 @@
           <div class="field">Regular Price<input id="pold" type="number" min="0" placeholder="650"></div>
           <div class="field">Offer Price<input id="pprice" type="number" min="1" placeholder="350"></div>
           <div class="field">Stock Qty<input id="pstock" type="number" min="0" value="20"></div>
-          <div class="field">Category<input id="pcat" placeholder="Fashion"></div>
+          <div class="field">Category<input id="pcat" placeholder="Electronics"></div>
         </div>
-        <div class="field">Color Labels (comma separated)<input id="pcolors" placeholder="Black, White"></div>
+        <div class="field">Color Labels (comma separated)<input id="pcolors" placeholder="Color-# 01 Bright White, Black"></div>
         <div class="field">Choose Product Images<input id="photo" type="file" accept="image/*" multiple></div>
         <button class="btn" onclick="addProduct()">Add Product</button>
 
         <h3>Manage Products (Edit / Delete)</h3>
         <div id="adminProducts"></div>
 
-        <h3>Order List (Search / Confirm / Delete)</h3>
+        <h3>Order List</h3>
         <div class="row" style="margin-bottom:8px;">
-          <input id="adminOrderSearch" placeholder="Search by Order ID, Name or Phone..." oninput="drawOrders()">
+          <input id="adminOrderSearch" placeholder="Search Order ID, Name or Phone..." oninput="drawOrders()">
           <button class="btn danger" style="width:auto;" onclick="deleteCancelledOrders()">Delete Cancelled</button>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
@@ -462,16 +577,11 @@
     </section>
   </main>
 
-  <div class="float-support">
-    <a class="float-btn" id="waFloat" style="background:#25d366" href="https://wa.me/8801320806371" target="_blank">WhatsApp</a>
-    <a class="float-btn" id="callFloat" style="background:var(--teal)" href="tel:01320806371">Call: 01320806371</a>
-  </div>
-
-  <!-- 5-Button Cartup Style Bottom Navigation -->
+  <!-- 5-Button Bottom Navigation (Home, Categories, Message, Cart, Account) -->
   <nav class="bottom-nav">
     <button class="bnav-btn active" id="bnav_home" onclick="show('home')"><span class="ico">🏠</span>Home</button>
-    <button class="bnav-btn" id="bnav_track" onclick="show('track')"><span class="ico">📦</span>Orders</button>
-    <button class="bnav-btn" id="bnav_msg" onclick="show('account')"><span class="ico">💬</span>Message</button>
+    <button class="bnav-btn" id="bnav_categories" onclick="show('categories')"><span class="ico">⊞</span>Categories</button>
+    <button class="bnav-btn" id="bnav_message" onclick="show('message')"><span class="ico">💬</span>Message</button>
     <button class="bnav-btn" id="bnav_cart" onclick="show('cart')"><span class="ico">🛒</span>Cart<span class="bnav-badge" id="cc">0</span></button>
     <button class="bnav-btn" id="bnav_account" onclick="show('account')"><span class="ico">👤</span>Account</button>
   </nav>
@@ -487,19 +597,21 @@
         <span id="rbmImgCounter" class="rbm-counter">1/1</span>
       </div>
       <div id="rbmThumbs" class="rbm-thumbs"></div>
-      <div id="rbmModalCat" style="font-size:12px;color:var(--teal);font-weight:700;"></div>
-      <h3 id="rbmModalTitle" style="margin:4px 0 6px;font-size:17px;"></h3>
+      <div id="rbmModalCat" style="font-size:11px;color:var(--teal);font-weight:700;"></div>
+      <h3 id="rbmModalTitle" style="margin:3px 0 5px;font-size:16px;"></h3>
       <div id="rbmModalRating" style="font-size:12px;color:#f59e0b;font-weight:700;"></div>
-      <div class="price-row" style="margin:6px 0;">
-        <span id="rbmModalPrice" class="price" style="font-size:20px;"></span>
-        <span id="rbmModalOldPrice" class="old-price"></span>
-        <span id="rbmModalDisc" class="disc-pct"></span>
+      <div class="p-price-line" style="margin:6px 0;">
+        <span id="rbmModalPrice" class="p-now" style="font-size:19px;"></span>
+        <span id="rbmModalOldPrice" class="p-was"></span>
+        <span id="rbmModalDisc" class="p-off"></span>
       </div>
-      <div id="rbmModalStock" style="margin-bottom:8px;"></div>
+      <div id="rbmModalStock"></div>
+
+      <div style="margin-top:6px;"><b>Color:</b></div>
       <div id="rbmSwatches" class="swatch-row"></div>
 
       <div class="row">
-        <div class="field">Size:
+        <div class="field">Size / Variant:
           <select id="modalSize"><option>Free Size</option><option>S</option><option>M</option><option>L</option><option>XL</option></select>
         </div>
         <div class="field">Quantity:
@@ -507,18 +619,25 @@
         </div>
       </div>
 
+      <div class="info-strip">
+        <div><span>Standard Delivery</span><b>1–4 working days</b></div>
+        <div><span>7 Days Returns</span><b>Easy return policy</b></div>
+        <div><span>Seller Name</span><b id="modalSellerName">RBM Online Shop</b></div>
+        <div><span>Vouchers</span><b style="color:var(--pink);">RBM10 / SAVE50</b></div>
+      </div>
+
       <div class="modal-sticky-bar">
         <button type="button" class="modal-mini-btn" onclick="rbmCloseModal();show('home')"><span>🏪</span>Store</button>
-        <button type="button" class="modal-mini-btn" onclick="rbmCloseModal();show('account')"><span>💬</span>Chat</button>
+        <button type="button" class="modal-mini-btn" onclick="rbmCloseModal();show('message')"><span>💬</span>Chat</button>
         <button type="button" id="rbmModalAddBtn" class="modal-cart-btn">Add to Cart</button>
         <button type="button" id="rbmModalOrderBtn" class="modal-buy-btn">Buy Now</button>
       </div>
 
-      <hr style="margin:14px 0;border:0;border-top:1px solid var(--line);">
-      <b>Customer Reviews</b>
+      <hr style="margin:12px 0;border:0;border-top:1px solid var(--line);">
+      <b>Ratings and Reviews</b>
       <div id="modalReviews"></div>
       <div class="row" style="margin-top:8px;">
-        <select id="revRating" style="max-width:110px;">
+        <select id="revRating" style="max-width:105px;">
           <option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option>
         </select>
         <input id="revText" placeholder="মতামত লিখুন...">
@@ -532,25 +651,34 @@
 
     const BD_LOCATIONS = {
       "Dhaka": ["Dhaka North", "Dhaka South", "Savar", "Dhamrai", "Keraniganj", "Nawabganj", "Dohar"],
-      "Chattogram": ["Chattogram Sadar", "Cox's Bazar", "Cumilla", "Feni", "Brahmanbaria", "Noakhali", "Chandpur", "Lakshmipur"],
+      "Chattogram": ["Chattogram Sadar", "Cox's Bazar", "Cumilla", "Feni", "Brahmanbaria", "Nasirnagar", "Sarail", "Noakhali"],
       "Rajshahi": ["Rajshahi Sadar", "Bogura", "Pabna", "Sirajganj", "Naogaon", "Natore"],
       "Sylhet": ["Sylhet Sadar", "Moulvibazar", "Habiganj", "Sunamganj"],
-      "Khulna": ["Khulna Sadar", "Jashore", "Satkhira", "Kushtia", "Jhenaidah", "Bagerhat"],
+      "Khulna": ["Khulna Sadar", "Jashore", "Satkhira", "Kushtia", "Jhenaidah"],
       "Barishal": ["Barishal Sadar", "Bhola", "Patuakhali", "Pirojpur"],
       "Rangpur": ["Rangpur Sadar", "Dinajpur", "Gaibandha", "Kurigram"],
       "Mymensingh": ["Mymensingh Sadar", "Jamalpur", "Netrokona", "Sherpur"]
     };
 
-    let storeCfg = JSON.parse(localStorage.getItem('rbmStoreCfg') || 'null') || {
-      name: 'RBM', phone: '01320806371', dhakaFee: 60, outFee: 120
+    const SUBCAT_MAP = {
+      "Groceries": [{ n: "Cooking Ingredients", i: "🌾" }, { n: "Laundry & Household", i: "🧴" }, { n: "Beverages", i: "☕" }, { n: "Breakfast", i: "🥣" }, { n: "Candy & Chocolate", i: "🍫" }, { n: "Snacks", i: "🍿" }],
+      "Men": [{ n: "T-Shirts & Polos", i: "👕" }, { n: "Formal Shoes", i: "👞" }, { n: "Jackets & Hoodies", i: "🧥" }],
+      "Women": [{ n: "Ethnic Wear", i: "👗" }, { n: "Beauty & Care", i: "💄" }, { n: "Bags", i: "👜" }],
+      "Phones": [{ n: "Smartphones", i: "📱" }, { n: "Chargers & Cables", i: "🔌" }, { n: "Earbuds", i: "🎧" }],
+      "Watches": [{ n: "Smart Watches", i: "⌚" }, { n: "Analog Watches", i: "🕰️" }],
+      "Electronics": [{ n: "Audio & Sound", i: "🔊" }, { n: "Home Appliances", i: "🏠" }, { n: "Accessories", i: "⚡" }],
+      "Fashion": [{ n: "Sweatshirts", i: "🧶" }, { n: "Footwear", i: "👟" }, { n: "Caps & Belts", i: "🧢" }]
     };
+
+    let storeCfg = JSON.parse(localStorage.getItem('rbmStoreCfg') || 'null') || { name: 'RBM Online Shop', phone: '01320806371', dhakaFee: 60, outFee: 120 };
     if (!storeCfg.phone) storeCfg.phone = '01320806371';
     let extraCats = JSON.parse(localStorage.getItem('rbmExtraCats') || '[]');
 
     let rawProducts = JSON.parse(localStorage.getItem('rbmProducts') || 'null') || [
-      { id: 1, sku: 'RBM-001', name: 'Wireless Earbuds Bluetooth 5.3', oldPrice: 1200, price: 537, stock: 20, cat: 'Electronics', colors: ['Black', 'White'], likes: 21, reviews: [{ user: 'Rifat', rating: 5, text: 'সাউন্ড কোয়ালিটি দারুণ!' }], imgs: ['https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500'] },
-      { id: 2, sku: 'RBM-002', name: 'Smart Watch Fitness Tracker', oldPrice: 1850, price: 1180, stock: 12, cat: 'Watches', colors: ['Black', 'Silver'], likes: 13, reviews: [], imgs: ['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500'] },
-      { id: 3, sku: 'RBM-003', name: 'Stylish Cotton Sweatshirt', oldPrice: 950, price: 690, stock: 18, cat: 'Fashion', colors: ['Black', 'White'], likes: 16, reviews: [], imgs: ['https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500'] }
+      { id: 1, sku: 'RBM-001', name: 'Airpods_Pro Tws Bluetooth Headphone - Lenovo', oldPrice: 550, price: 227, stock: 20, cat: 'Electronics', colors: ['Color-# 01 Bright White', 'Black'], likes: 16, reviews: [], imgs: ['https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500'] },
+      { id: 2, sku: 'RBM-002', name: 'Black Formal Leather Shoes For Men', oldPrice: 2699, price: 1350, stock: 14, cat: 'Men', colors: ['Black'], likes: 12, reviews: [], imgs: ['https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500'] },
+      { id: 3, sku: 'RBM-003', name: 'Q21 Dual Lens Bulb IP Camera | 6MP WiFi CCTV Camera', oldPrice: 2800, price: 2199, stock: 21, cat: 'Electronics', colors: ['White'], likes: 21, reviews: [], imgs: ['https://images.unsplash.com/photo-1557324232-b8917d3c3dcb?w=500'] },
+      { id: 4, sku: 'RBM-004', name: '20W Type-C to Lightning Fast Charging Cable', oldPrice: 890, price: 366, stock: 19, cat: 'Phones', colors: ['White'], likes: 9, reviews: [], imgs: ['https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500'] }
     ];
     let products = rawProducts.map((p, i) => ({
       ...p, sku: p.sku || `RBM-00${i + 1}`, oldPrice: p.oldPrice || 0,
@@ -560,36 +688,39 @@
     }));
 
     let wishIds = JSON.parse(localStorage.getItem('rbmWish') || '[]');
+    if (!wishIds.length) { wishIds = [1]; localStorage.setItem('rbmWish', JSON.stringify(wishIds)); }
     let recentIds = JSON.parse(localStorage.getItem('rbmRecent') || '[]');
-    let currentUser = JSON.parse(localStorage.getItem('rbmUser') || 'null');
-    let cart = [], selectedCat = 'All', discOnly = false, flashOnly = false, orderFilter = 'All', msgFilter = 'All';
+    let currentUser = JSON.parse(localStorage.getItem('rbmUser') || 'null') || {
+      name: 'Md rifat Mia',
+      contact: '01320806371',
+      avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
+      addr: ''
+    };
+    let cart = [], selectedCat = 'All', activeLeftCat = 'Groceries', accOrderTab = 'All', discOnly = false, flashOnly = false, orderFilter = 'All', msgFilter = 'All';
     let currentModalProductId = null, currentImages = [], currentColors = [], currentImgIndex = 0;
 
     function getAvgRating(p) {
       const revs = Array.isArray(p.reviews) ? p.reviews : [];
-      if (!revs.length) return { avg: '5.0', count: 13 };
+      if (!revs.length) return { avg: '4.9', count: 16 };
       const sum = revs.reduce((s, r) => s + (Number(r.rating) || 5), 0);
       return { avg: (sum / revs.length).toFixed(1), count: revs.length };
     }
 
     function applyStoreCfg() {
-      const df = Number(storeCfg.dhakaFee) || 60, of = Number(storeCfg.outFee) || 120, ph = storeCfg.phone || '01320806371';
-      $('brandName').textContent = storeCfg.name || 'RBM';
+      const df = Number(storeCfg.dhakaFee) || 60, of = Number(storeCfg.outFee) || 120, ph = storeCfg.phone || '01320806371', sName = storeCfg.name || 'RBM Online Shop';
+      $('brandName').textContent = sName;
+      if ($('search')) $('search').placeholder = `Search in ${sName}...`;
+      if ($('modalSellerName')) $('modalSellerName').textContent = sName;
       if ($('faqPhone')) $('faqPhone').textContent = ph;
       if ($('faqPhoneLink')) $('faqPhoneLink').href = `tel:${ph}`;
       $('faqBkash').textContent = ph;
       $('bkashNumLabel').textContent = ph;
-      $('bkashOpt').textContent = `bKash (${ph})`;
-      $('callFloat').href = `tel:${ph}`;
-      $('callFloat').textContent = `Call: ${ph}`;
+      $('bkashOptLabel').textContent = `bKash (${ph})`;
       $('zoneDhaka').value = String(df);
-      $('zoneDhaka').textContent = `Inside Dhaka — Delivery ৳${df}`;
+      $('zoneDhaka').textContent = `Inside Dhaka — Fee ৳${df}`;
       $('zoneOutside').value = String(of);
-      $('zoneOutside').textContent = `Outside Dhaka — Delivery ৳${of}`;
-      let cleanNum = ph.replace(/\D/g, '');
-      if (cleanNum.startsWith('01')) cleanNum = '88' + cleanNum;
-      $('waFloat').href = `https://wa.me/${cleanNum}`;
-      if ($('setName')) $('setName').value = storeCfg.name || 'RBM';
+      $('zoneOutside').textContent = `Outside Dhaka — Fee ৳${of}`;
+      if ($('setName')) $('setName').value = sName;
       if ($('setPhone')) $('setPhone').value = ph;
       if ($('setDhakaFee')) $('setDhakaFee').value = df;
       if ($('setOutFee')) $('setOutFee').value = of;
@@ -597,7 +728,7 @@
 
     function saveStoreSettings() {
       storeCfg = {
-        name: ($('setName').value || 'RBM').trim(),
+        name: ($('setName').value || 'RBM Online Shop').trim(),
         phone: ($('setPhone').value || '01320806371').trim(),
         dhakaFee: Math.max(0, Number($('setDhakaFee').value) || 60),
         outFee: Math.max(0, Number($('setOutFee').value) || 120)
@@ -613,18 +744,16 @@
       localStorage.setItem('rbmExtraCats', JSON.stringify(extraCats));
       $('newCatInput').value = ''; render(); drawExtraCats();
     }
-
     function removeCustomCategory(catName) {
       extraCats = extraCats.filter(c => c !== catName);
       localStorage.setItem('rbmExtraCats', JSON.stringify(extraCats));
       if (selectedCat === catName) selectedCat = 'All';
       render(); drawExtraCats();
     }
-
     function drawExtraCats() {
       if (!$('extraCatList')) return;
       $('extraCatList').innerHTML = extraCats.length
-        ? '<b>Custom Categories:</b> ' + extraCats.map(c => `<span class="chip-btn">${escapeHTML(c)} <b style="color:#dc2626;margin-left:4px;" onclick="removeCustomCategory('${escapeHTML(c)}')">×</b></span>`).join('')
+        ? '<b>Custom Categories:</b> ' + extraCats.map(c => `<span class="chip-btn">${escapeHTML(c)} <b style="color:#dc2626;" onclick="removeCustomCategory('${escapeHTML(c)}')">×</b></span>`).join('')
         : '';
     }
 
@@ -634,7 +763,7 @@
       const h = String(Math.floor(remainingSec / 3600)).padStart(2, '0');
       const m = String(Math.floor((remainingSec % 3600) / 60)).padStart(2, '0');
       const s = String(remainingSec % 60).padStart(2, '0');
-      if ($('flashTimer')) $('flashTimer').textContent = `Ends in: ${h}:${m}:${s}`;
+      if ($('flashTimer')) $('flashTimer').textContent = `${h}:${m}:${s}`;
     }, 1000);
 
     function saveProducts() {
@@ -660,12 +789,15 @@
     }
     function pickThana(thana) { $('thana').value = thana; onThanaChange(); }
     function onThanaChange() { const thana = $('thana').value; document.querySelectorAll('#quickThanas .chip-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.thana === thana)); }
-    function togglePaymentBox() { const m = $('pay').value; $('codNote').classList.toggle('hidden', m !== 'Cash on Delivery'); $('bkashBox').classList.toggle('hidden', m !== 'bKash'); }
+    function syncPaySelect(val) { $('pay').value = val; togglePaymentBox(); }
+    function togglePaymentBox() { const m = $('pay').value; $('codNote').classList.toggle('hidden', m !== 'Cash on Delivery'); $('bkashBox').classList.toggle('hidden', m === 'Cash on Delivery'); }
 
     function show(id) {
-      ['home', 'track', 'wishlist', 'account', 'cart', 'checkout', 'admin'].forEach(x => $(x).classList.toggle('hidden', x !== id));
+      ['home', 'categories', 'message', 'cart', 'checkout', 'wishlist', 'account', 'admin'].forEach(x => $(x).classList.toggle('hidden', x !== id));
       document.querySelectorAll('.bnav-btn').forEach(btn => btn.classList.remove('active'));
       if ($('bnav_' + id)) $('bnav_' + id).classList.add('active');
+      if (id === 'categories') renderCategoriesSplit();
+      if (id === 'message') renderMessagesPane();
       if (id === 'wishlist') drawWishlist();
       if (id === 'cart') drawCart();
       if (id === 'checkout') {
@@ -683,6 +815,26 @@
       window.scrollTo(0, 0);
     }
 
+    function renderCategoriesSplit() {
+      const leftList = ['Groceries', 'Men', 'Women', 'Phones', 'Watches', 'Electronics', 'Fashion', ...new Set([...products.map(p => p.cat), ...extraCats])];
+      const uniqueLeft = [...new Set(leftList)];
+      if (!uniqueLeft.includes(activeLeftCat)) activeLeftCat = uniqueLeft[0] || 'Groceries';
+      $('catLeftList').innerHTML = uniqueLeft.map(c => `<div class="cat-left-item ${activeLeftCat === c ? 'active' : ''}" onclick="selectLeftCat('${escapeHTML(c)}')">${escapeHTML(c)}</div>`).join('');
+      $('catRightTitle').textContent = activeLeftCat;
+      const subs = SUBCAT_MAP[activeLeftCat] || [{ n: activeLeftCat + " Specials", i: "✨" }, { n: "Top Rated", i: "⭐" }, { n: "Best Deals", i: "🏷️" }];
+      $('subcatGrid').innerHTML = subs.map(s => `<div class="subcat-box" onclick="filterCat('${encodeURIComponent(activeLeftCat)}');show('home')"><span>${s.i}</span>${escapeHTML(s.n)}</div>`).join('');
+      const matched = products.filter(p => p.cat === activeLeftCat);
+      $('catProductsGrid').innerHTML = (matched.length ? matched : products).map(p => productCardHTML(p)).join('');
+    }
+    function selectLeftCat(c) { activeLeftCat = c; renderCategoriesSplit(); }
+
+    function switchMsgTab(tab) {
+      $('mTabChat').classList.toggle('active', tab === 'chat');
+      $('mTabOrders').classList.toggle('active', tab === 'orders');
+      $('msgChatPane').classList.toggle('hidden', tab !== 'chat');
+      $('msgOrdersPane').classList.toggle('hidden', tab !== 'orders');
+    }
+
     function searchTrackOrder() {
       const key = ($('trackInput').value || '').trim().toLowerCase();
       if (!key) return alert('Order ID বা মোবাইল নম্বর দিন।');
@@ -691,7 +843,7 @@
       $('trackResult').innerHTML = found.length
         ? found.map(o => `
           <div class="summary">
-            <b>${o.id}</b> <span class="status-pill status-${o.status.split(' ')[0]}">${escapeHTML(o.status)}</span><br>
+            <b>Order No : ${escapeHTML(o.id)}</b> <span class="status-pill status-${o.status.split(' ')[0]}">${escapeHTML(o.status)}</span><br>
             ${escapeHTML(o.name)} | ${escapeHTML(o.phone)}<br>Total: <b>৳${o.total}</b> (${escapeHTML(o.payment)})
             ${renderProgress(o.status)}
           </div>`).join('')
@@ -699,16 +851,33 @@
     }
 
     function toggleDiscOnly() { discOnly = !discOnly; $('discOnlyBtn').classList.toggle('active', discOnly); render(); }
-    function toggleFlashTab() {
-      flashOnly = !flashOnly;
-      $('secHeading').textContent = flashOnly ? '⚡ Flash Deals' : "Deals you can't miss";
-      render();
+    function toggleFlashTab() { flashOnly = !flashOnly; $('secHeading').textContent = flashOnly ? '⚡ Flash Deals' : "Deals you can't miss"; render(); }
+
+    function productCardHTML(p) {
+      const mainImg = (p.imgs && p.imgs[0]) || p.img || '';
+      const hasDisc = p.oldPrice > p.price, discPct = hasDisc ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
+      const rt = getAvgRating(p);
+      return `
+        <article class="p-card" onclick="openProductModal(${p.id})">
+          <div class="p-img"><img src="${mainImg}" alt=""></div>
+          <div class="p-body">
+            <span class="v-badge">✔ Verified</span>
+            <div class="p-name">${escapeHTML(p.name)}</div>
+            <div class="p-rate">★ ${rt.avg} <span class="muted">(${rt.count})</span></div>
+            <div class="p-price-line">
+              <span class="p-now">৳${p.price}</span>
+              ${hasDisc ? `<span class="p-was">৳${p.oldPrice}</span><span class="p-off">-${discPct}%</span>` : ''}
+            </div>
+            <div class="p-del">${p.stock > 0 ? 'FREE delivery' : '<span style="color:#dc2626">Out of Stock</span>'}</div>
+            <button class="p-add-btn" ${p.stock <= 0 ? 'disabled' : ''} onclick="event.stopPropagation(); addCart(${p.id}, 1, 'Free Size')">Add to Cart</button>
+          </div>
+        </article>`;
     }
 
     function render() {
       $('wc').textContent = wishIds.length;
       let q = $('search').value.toLowerCase();
-      let cats = ['All', 'Men', 'Women', 'Phones', 'Watches', 'Fashion', 'Electronics', ...new Set([...products.map(p => p.cat), ...extraCats])];
+      let cats = ['All', 'Men', 'Women', 'Phones', 'Watches', 'Groceries', 'Electronics', 'Fashion', ...new Set([...products.map(p => p.cat), ...extraCats])];
       cats = [...new Set(cats)];
       $('cats').innerHTML = cats.map(c => `<button class="${selectedCat === c ? 'active' : ''}" onclick="filterCat('${encodeURIComponent(c)}')">${escapeHTML(c)}</button>`).join('');
 
@@ -718,78 +887,38 @@
         (!discOnly || p.oldPrice > p.price) &&
         (!flashOnly || p.oldPrice > p.price || p.stock <= 5)
       );
-
       const sortVal = $('sortSelect').value;
       if (sortVal === 'low') list.sort((a, b) => a.price - b.price);
       if (sortVal === 'high') list.sort((a, b) => b.price - a.price);
       if (sortVal === 'discount') list.sort((a, b) => (b.oldPrice - b.price) - (a.oldPrice - a.price));
 
-      $('products').innerHTML = list.map(p => {
-        const mainImg = (p.imgs && p.imgs[0]) || p.img || '';
-        const countBadge = (p.imgs && p.imgs.length > 1) ? `<span class="img-count">${p.imgs.length} colors</span>` : '';
-        const hasDisc = p.oldPrice > p.price, discPct = hasDisc ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
-        const isWished = wishIds.includes(p.id);
-        const rt = getAvgRating(p);
-
-        return `
-          <article class="card" onclick="openProductModal(${p.id})">
-            <div class="card-img-box">
-              ${countBadge}
-              <button class="wish-float ${isWished ? 'active' : ''}" onclick="event.stopPropagation(); toggleWish(${p.id})">${isWished ? '♥' : '♡'}</button>
-              <img src="${mainImg}" alt="">
-            </div>
-            <div class="card-body">
-              <span class="verified-badge">✔ Verified</span>
-              <div class="card-title">${escapeHTML(p.name)}</div>
-              <div class="card-rating">★ ${rt.avg} <span class="muted">(${rt.count})</span></div>
-              <div class="price-row">
-                <span class="price">৳${p.price}</span>
-                ${hasDisc ? `<span class="old-price">৳${p.oldPrice}</span><span class="disc-pct">-${discPct}%</span>` : ''}
-              </div>
-              <div class="free-del">${p.stock > 0 ? 'FREE delivery' : '<span style="color:#dc2626">Out of Stock</span>'}</div>
-              <button class="add-outline-btn" ${p.stock <= 0 ? 'disabled' : ''} onclick="event.stopPropagation(); addCart(${p.id}, 1, 'Free Size')">Add to Cart</button>
-            </div>
-          </article>`;
-      }).join('') || 'No products found';
+      $('products').innerHTML = list.map(p => productCardHTML(p)).join('') || '<p class="muted">No products found</p>';
       renderRecent();
-    }
-
-    function toggleWish(id) {
-      if (wishIds.includes(id)) wishIds = wishIds.filter(x => x !== id);
-      else wishIds.push(id);
-      localStorage.setItem('rbmWish', JSON.stringify(wishIds));
-      render();
     }
 
     function drawWishlist() {
       const items = wishIds.map(id => products.find(p => p.id === id)).filter(Boolean);
-      $('wishlistItems').innerHTML = items.map(p => `
-        <article class="card" onclick="openProductModal(${p.id})">
-          <div class="card-img-box"><img src="${(p.imgs && p.imgs[0]) || p.img || ''}" alt=""></div>
-          <div class="card-body">
-            <div class="card-title">${escapeHTML(p.name)}</div>
-            <div class="price">৳${p.price}</div>
-            <button class="add-outline-btn" style="margin-top:6px;" onclick="event.stopPropagation(); addCart(${p.id}, 1, 'Free Size')">Add to Cart</button>
-          </div>
-        </article>`).join('') || '<p class="muted">উইশলিস্টে কোনো পণ্য সেভ করা নেই।</p>';
+      $('wishlistItems').innerHTML = items.map(p => productCardHTML(p)).join('') || '<p class="muted">উইশলিস্টে কোনো পণ্য সেভ করা নেই।</p>';
     }
 
     function renderRecent() {
       const items = recentIds.map(id => products.find(p => p.id === id)).filter(Boolean);
       $('recentWrap').classList.toggle('hidden', !items.length);
       $('recentList').innerHTML = items.map(p => `
-        <div class="quick-item" style="min-width:110px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px;" onclick="openProductModal(${p.id})">
-          <img src="${(p.imgs && p.imgs[0]) || p.img || ''}" style="width:100%;height:65px;object-fit:contain;" alt="">
+        <div class="q-card" style="min-width:110px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px;" onclick="openProductModal(${p.id})">
+          <img src="${(p.imgs && p.imgs[0]) || p.img || ''}" style="width:100%;height:62px;object-fit:contain;" alt="">
           <span style="margin-top:4px;">${escapeHTML(p.name.slice(0, 16))}</span>
           <b style="color:var(--pink);font-size:12px;">৳${p.price}</b>
         </div>`).join('');
+      if ($('cartRecentGrid')) {
+        $('cartRecentGrid').innerHTML = (items.length ? items : products.slice(0, 2)).map(p => productCardHTML(p)).join('');
+      }
     }
 
     function toggleModalZoom() { $('rbmImgWrap').classList.toggle('zoomed'); }
 
     function openProductModal(id) {
-      let p = products.find(x => x.id === id);
-      if (!p) return;
+      let p = products.find(x => x.id === id); if (!p) return;
       recentIds = [id, ...recentIds.filter(x => x !== id)].slice(0, 8);
       localStorage.setItem('rbmRecent', JSON.stringify(recentIds));
       renderRecent();
@@ -797,18 +926,18 @@
       $('rbmImgWrap').classList.remove('zoomed');
       currentModalProductId = p.id;
       currentImages = (p.imgs && p.imgs.length) ? p.imgs : (p.img ? [p.img] : []);
-      currentColors = Array.isArray(p.colors) ? p.colors : [];
+      currentColors = Array.isArray(p.colors) && p.colors.length ? p.colors : ['Color-# 01 Bright White'];
       currentImgIndex = 0;
 
       const rt = getAvgRating(p);
       $('rbmModalCat').textContent = p.cat + ' • SKU: ' + (p.sku || '');
       $('rbmModalTitle').textContent = p.name;
-      $('rbmModalRating').textContent = `★ ${rt.avg} (${rt.count} reviews)`;
+      $('rbmModalRating').textContent = `★ ${rt.avg} (${rt.count})`;
       $('rbmModalPrice').textContent = '৳' + p.price;
       const hasDisc = p.oldPrice > p.price;
       $('rbmModalOldPrice').textContent = hasDisc ? '৳' + p.oldPrice : '';
       $('rbmModalDisc').textContent = hasDisc ? `-${Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100)}%` : '';
-      $('rbmModalStock').innerHTML = p.stock > 0 ? `<span style="color:var(--teal);font-size:12px;font-weight:700;">In Stock: ${p.stock} pcs • 7 Days Returns</span>` : `<span style="color:#dc2626;font-size:12px;font-weight:700;">Out of Stock</span>`;
+      $('rbmModalStock').innerHTML = p.stock > 0 ? `<span style="color:var(--teal);font-size:12px;font-weight:700;">In Stock: ${p.stock} pcs</span>` : `<span style="color:#dc2626;font-size:12px;font-weight:700;">Out of Stock</span>`;
       $('modalQty').value = 1; $('modalSize').value = 'Free Size';
 
       const hasMany = currentImages.length > 1;
@@ -819,7 +948,7 @@
     }
 
     function renderReviews(p) {
-      $('modalReviews').innerHTML = (p.reviews || []).map(r => `<div class="review-box"><b>${escapeHTML(r.user)}</b> — ${'★'.repeat(r.rating)}<br>${escapeHTML(r.text)}</div>`).join('') || '<p class="muted">এখনো কোনো রিভিউ নেই।</p>';
+      $('modalReviews').innerHTML = (p.reviews || []).map(r => `<div class="review-box"><b>${escapeHTML(r.user)}</b> — ${'★'.repeat(r.rating)}<br>${escapeHTML(r.text)}</div>`).join('') || '<p class="muted">No reviews yet</p>';
     }
 
     function addReview() {
@@ -827,7 +956,7 @@
       let text = $('revText').value.trim(), rating = Number($('revRating').value) || 5;
       if (!p || !text) return alert('রিভিউ লিখুন।');
       p.reviews = p.reviews || [];
-      p.reviews.unshift({ user: currentUser ? currentUser.name : 'Customer', rating, text });
+      p.reviews.unshift({ user: currentUser ? currentUser.name : 'Md rifat Mia', rating, text });
       saveProducts(); $('revText').value = ''; renderReviews(p); render();
     }
 
@@ -837,24 +966,25 @@
       $('rbmThumbs').innerHTML = currentImages.length > 1
         ? currentImages.map((src, idx) => `<img src="${src}" class="rbm-thumb ${idx === currentImgIndex ? 'active' : ''}" onclick="selectSlide(${idx})">`).join('')
         : '';
-      $('rbmSwatches').innerHTML = currentColors.length
-        ? currentColors.map((col, idx) => `<button type="button" class="swatch-chip ${currentImgIndex === (idx < currentImages.length ? idx : currentImgIndex) ? 'active' : ''}" onclick="selectSlide(${idx < currentImages.length ? idx : currentImgIndex})">${escapeHTML(col)}</button>`).join('')
-        : '';
+      $('rbmSwatches').innerHTML = currentColors.map((col, idx) => {
+        const targetIdx = idx < currentImages.length ? idx : currentImgIndex;
+        return `<button type="button" class="swatch-chip ${currentImgIndex === targetIdx ? 'active' : ''}" onclick="selectSlide(${targetIdx})">${escapeHTML(col)}</button>`;
+      }).join('');
     }
     function selectSlide(idx) { $('rbmImgWrap').classList.remove('zoomed'); currentImgIndex = idx; renderModalGallery(); }
     function changeSlide(step) { if (!currentImages.length) return; $('rbmImgWrap').classList.remove('zoomed'); currentImgIndex = (currentImgIndex + step + currentImages.length) % currentImages.length; renderModalGallery(); }
     function rbmCloseModal() { $('rbmProductModal').classList.remove('active'); }
     function rbmCloseOnBackdrop(e) { if (e.target && e.target.id === 'rbmProductModal') rbmCloseModal(); }
-    function getSelectedColorLabel() { return currentColors[currentImgIndex] ? ` • ${currentColors[currentImgIndex]}` : ''; }
+    function getSelectedColorLabel() { return currentColors[currentImgIndex] ? currentColors[currentImgIndex] : 'Free Size'; }
 
     $('rbmModalAddBtn').addEventListener('click', function () {
       let q = Math.min(20, Math.max(1, Number($('modalQty').value) || 1));
-      if (currentModalProductId !== null) addCart(currentModalProductId, q, $('modalSize').value + getSelectedColorLabel());
+      if (currentModalProductId !== null) addCart(currentModalProductId, q, getSelectedColorLabel());
       rbmCloseModal();
     });
     $('rbmModalOrderBtn').addEventListener('click', function () {
       let q = Math.min(20, Math.max(1, Number($('modalQty').value) || 1));
-      if (currentModalProductId !== null) addCart(currentModalProductId, q, $('modalSize').value + getSelectedColorLabel());
+      if (currentModalProductId !== null) addCart(currentModalProductId, q, getSelectedColorLabel());
       rbmCloseModal(); show('checkout');
     });
 
@@ -881,15 +1011,19 @@
     function subtotal() { return cart.reduce((s, x) => s + x.price * x.qty, 0); }
 
     function drawCart() {
-      $('cartitems').innerHTML = cart.map((x, idx) => `
-        <div class="item">
-          <span>${escapeHTML(x.name)} (${escapeHTML(x.size || 'Free Size')}) — ৳${x.price}</span>
-          <div class="qty-box">
-            <button onclick="changeCartQty(${idx}, -1)">-</button><b>${x.qty}</b><button onclick="changeCartQty(${idx}, 1)">+</button>
-            <b style="margin-left:8px;">৳${x.price * x.qty}</b>
-            <button class="btn danger" style="padding:4px 8px;margin-left:6px;" onclick="removeCartItem(${idx})">×</button>
-          </div>
-        </div>`).join('') || 'Your cart is empty';
+      if (!cart.length) {
+        $('cartitems').innerHTML = `<div class="summary" style="text-align:center;padding:20px;"><b style="color:var(--pink);font-size:15px;">Cart is Empty!</b><p class="muted">We are eagerly waiting for your order</p><button class="btn-teal btn" onclick="show('home')">Continue Shopping</button></div>`;
+      } else {
+        $('cartitems').innerHTML = cart.map((x, idx) => `
+          <div class="item">
+            <span>${escapeHTML(x.name)} (${escapeHTML(x.size || 'Free Size')}) — ৳${x.price}</span>
+            <div class="qty-box">
+              <button onclick="changeCartQty(${idx}, -1)">-</button><b>${x.qty}</b><button onclick="changeCartQty(${idx}, 1)">+</button>
+              <b style="margin-left:6px;">৳${x.price * x.qty}</b>
+              <button class="btn danger" style="padding:3px 7px;" onclick="removeCartItem(${idx})">×</button>
+            </div>
+          </div>`).join('');
+      }
       $('total').textContent = 'Subtotal: ৳' + subtotal();
     }
 
@@ -901,26 +1035,45 @@
       return 0;
     }
     function updateTotal() {
+      if ($('checkoutItemsList')) {
+        $('checkoutItemsList').innerHTML = cart.map(x => `<div class="item"><span>${escapeHTML(x.name)} (${escapeHTML(x.size)}) × ${x.qty}</span><b>৳${x.price * x.qty}</b></div>`).join('') || '<span class="muted">No items</span>';
+      }
       let sub = subtotal(), disc = calcDiscount(sub), d = sub >= 1000 ? 0 : Number($('zone').value);
       let payTotal = Math.max(0, sub - disc) + d;
-      $('bill').innerHTML = `Subtotal: ৳${sub}<br>Voucher Discount: -৳${disc}<br>Delivery: ${sub >= 1000 && sub > 0 ? '<b>FREE</b>' : '৳' + d}<hr>Total: <b>৳${payTotal}</b>`;
+      $('bill').innerHTML = `Subtotal: ৳${sub}<br>Voucher Discount: -৳${disc}<br>Delivery Fee: ${sub >= 1000 && sub > 0 ? '<b>FREE</b>' : '৳' + d}<hr>Subtotal: <b>৳${payTotal}</b>`;
     }
 
     function customerLogin() {
-      let name = $('uName').value.trim(), contact = $('uContact').value.trim();
-      if (!name || !contact) return alert('নাম এবং জিমেইল বা মোবাইল নম্বর দিন।');
-      currentUser = { name, contact, addr: (currentUser && currentUser.addr) || '' };
-      localStorage.setItem('rbmUser', JSON.stringify(currentUser)); renderAccount();
+      let name = $('uName').value.trim();
+      let contact = $('uContact').value.trim();
+      let avatar = ($('uAvatar') && $('uAvatar').value.trim()) || '';
+      if (!name || !contact) return alert('নাম এবং মোবাইল বা জিমেইল দিন।');
+      currentUser = {
+        name,
+        contact,
+        avatar: avatar || (currentUser && currentUser.avatar) || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
+        addr: (currentUser && currentUser.addr) || ''
+      };
+      localStorage.setItem('rbmUser', JSON.stringify(currentUser));
+      renderAccount();
     }
     function saveProfileAddr() {
       if (!currentUser) return;
       currentUser.addr = $('profAddr').value.trim();
-      localStorage.setItem('rbmUser', JSON.stringify(currentUser)); alert('ঠিকানা সেভ হয়েছে।');
+      localStorage.setItem('rbmUser', JSON.stringify(currentUser));
+      alert('ঠিকানা সেভ হয়েছে।');
     }
-    function customerLogout() { currentUser = null; localStorage.removeItem('rbmUser'); renderAccount(); }
+    function customerLogout() {
+      currentUser = null;
+      localStorage.removeItem('rbmUser');
+      renderAccount();
+    }
+    function toggleAddrEditor() {
+      if ($('addrEditorBox')) $('addrEditorBox').classList.toggle('hidden');
+    }
 
     function renderProgress(status) {
-      if (status === 'Cancelled') return `<div class="muted" style="color:#dc2626;margin-top:6px;">Order Cancelled</div>`;
+      if (status === 'Cancelled') return `<div class="muted" style="color:#c81e1e;margin-top:6px;">Cancelled</div>`;
       const steps = ['New Order', 'Confirmed', 'Shipped', 'Delivered'], curIdx = Math.max(0, steps.indexOf(status));
       return `<div class="progress-track">${steps.map((st, idx) => `<div class="prog-step ${idx <= curIdx ? 'done' : ''}">${st}</div>`).join('')}</div>`;
     }
@@ -929,62 +1082,107 @@
       let o = (JSON.parse(localStorage.getItem('rbmOrders') || '[]')).find(x => x.id === orderId);
       if (!o) return;
       const win = window.open('', '_blank');
-      win.document.write(`<h3>${escapeHTML(storeCfg.name)} Invoice (${o.id})</h3><p>Name: ${escapeHTML(o.name)} | Phone: ${escapeHTML(o.phone)}<br>Address: ${escapeHTML(o.address)}<br>Total: <b>৳${o.total}</b> (${escapeHTML(o.payment)})</p>`);
+      win.document.write(`<h3>${escapeHTML(storeCfg.name || 'RBM Online Shop')} Invoice (${o.id})</h3><p>Name: ${escapeHTML(o.name)} | Phone: ${escapeHTML(o.phone)}<br>Address: ${escapeHTML(o.address)}<br>Total: <b>৳${o.total}</b> (${escapeHTML(o.payment)})</p>`);
       win.print();
     }
 
     function renderLastOrderSlip(order) {
       if (!order || !$('lastOrderSlip')) return;
       $('lastOrderSlip').classList.remove('hidden');
-      $('lastOrderSlip').innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div><b style="color:#166534;">অর্ডার কনফার্ম হয়েছে — ${order.id}</b><br><span class="muted">Total: <b>৳${order.total}</b></span></div>
-          <button class="btn light" onclick="printInvoice('${order.id}')">Receipt</button>
-        </div>`;
+      $('lastOrderSlip').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div><b style="color:#166534;">Order Placed — ${order.id}</b><br><span class="muted">Total: <b>৳${order.total}</b></span></div><button class="btn light" onclick="printInvoice('${order.id}')">Receipt</button></div>`;
+    }
+
+    function filterAccountOrders(tab) {
+      accOrderTab = tab;
+      renderAccount();
     }
 
     function renderAccount() {
       $('authBox').classList.toggle('hidden', !!currentUser);
       $('userDash').classList.toggle('hidden', !currentUser);
       if (!currentUser) return;
-      $('userTitle').textContent = currentUser.name; $('userSub').textContent = currentUser.contact;
-      $('profAddr').value = currentUser.addr || '';
-      let orders = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
-      $('myOrders').innerHTML = orders.map(o => `
-        <div class="summary">
-          <b>${o.id}</b> <span class="status-pill status-${o.status.split(' ')[0]}">${escapeHTML(o.status)}</span><br>
-          Total: <b>৳${o.total}</b> (${escapeHTML(o.payment)})
-          ${renderProgress(o.status)}
-          <div style="display:flex;gap:8px;margin-top:6px;">
-            ${o.status === 'New Order' ? `<button class="btn danger" style="padding:5px 9px;" onclick="cancelOrder('${o.id}')">Cancel</button>` : ''}
-            <button class="btn light" style="padding:5px 9px;" onclick="printInvoice('${o.id}')">Invoice</button>
-          </div>
-        </div>`).join('') || '<p class="muted">কোনো অর্ডার নেই।</p>';
 
-      let msgs = JSON.parse(localStorage.getItem('rbmMsgs') || '[]').filter(m => m.contact === currentUser.contact);
+      $('userTitle').textContent = currentUser.name;
+      if ($('accAvatarImg') && currentUser.avatar) $('accAvatarImg').src = currentUser.avatar;
+      if ($('accWishCount')) $('accWishCount').textContent = wishIds.length;
+      if ($('profAddr')) $('profAddr').value = currentUser.addr || '';
+
+      let allOrders = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
+      if (!allOrders.length) {
+        allOrders = [{
+          id: '26110454025890',
+          status: 'Cancelled',
+          payment: 'Cash on Delivery',
+          total: 227,
+          seller: storeCfg.name || 'RBM Online Shop',
+          items: [{
+            name: 'Airpods_Pro Tws Bluetooth Headphone - Lenovo',
+            size: 'Color-# 01 Bright White',
+            price: 227,
+            qty: 1,
+            img: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=200'
+          }]
+        }];
+      }
+
+      const cancelCount = allOrders.filter(o => o.status === 'Cancelled').length;
+      if ($('accCancelBadge')) $('accCancelBadge').textContent = cancelCount;
+
+      let filtered = allOrders;
+      if (accOrderTab === 'To Pay') filtered = allOrders.filter(o => o.payment !== 'Cash on Delivery' && o.status === 'New Order');
+      else if (accOrderTab === 'To Ship') filtered = allOrders.filter(o => o.status === 'New Order' || o.status === 'Confirmed');
+      else if (accOrderTab === 'To Receive') filtered = allOrders.filter(o => o.status === 'Shipped');
+      else if (accOrderTab === 'To Review' || accOrderTab === 'My Returns') filtered = allOrders.filter(o => o.status === 'Delivered');
+      else if (accOrderTab === 'Cancelled') filtered = allOrders.filter(o => o.status === 'Cancelled');
+
+      $('myOrders').innerHTML = filtered.slice(0, 2).map(o => {
+        const firstItem = (o.items && o.items[0]) || { name: 'Product', size: 'Free Size', price: o.total, qty: 1, img: '' };
+        const badgeBg = o.status === 'Cancelled' ? '#fbd5d5' : '#dcfce7';
+        const badgeColor = o.status === 'Cancelled' ? '#c81e1e' : '#166534';
+        return `
+          <div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <div style="font-size:13px;font-weight:600;color:#111827;">Order No : ${escapeHTML(o.id)}</div>
+              <span style="background:${badgeBg};color:${badgeColor};font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;">${escapeHTML(o.status)}</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <img src="${firstItem.img || 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=200'}" alt="" style="width:68px;height:68px;object-fit:contain;border:1px solid #f3f4f6;border-radius:8px;padding:4px;flex-shrink:0;">
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:13px;font-weight:600;color:#111827;line-height:1.35;">${escapeHTML(firstItem.name)}</div>
+                <div style="display:inline-block;background:#f3f4f6;color:#4b5563;font-size:11px;padding:2px 8px;border-radius:4px;margin:5px 0;">${escapeHTML(firstItem.size || 'Free Size')}</div>
+                <div style="font-size:12px;color:#374151;">৳${firstItem.price} x ${firstItem.qty} (QTY)</div>
+                <div style="font-size:14px;font-weight:800;color:var(--pink);margin-top:2px;">৳${o.total}</div>
+                <div style="font-size:12px;color:#1f2937;margin-top:4px;">Seller Name: ${escapeHTML(o.seller || storeCfg.name || 'RBM Online Shop')}</div>
+              </div>
+            </div>
+          </div>`;
+      }).join('') || `<div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;" class="muted">No ${escapeHTML(accOrderTab)} orders found.</div>`;
+    }
+
+    function renderMessagesPane() {
+      if (currentUser) {
+        if ($('chatName') && !$('chatName').value) $('chatName').value = currentUser.name;
+        if ($('chatContact') && !$('chatContact').value) $('chatContact').value = currentUser.contact;
+      }
+      const contactKey = ($('chatContact') && $('chatContact').value.trim()) || (currentUser && currentUser.contact) || '';
+      let msgs = JSON.parse(localStorage.getItem('rbmMsgs') || '[]');
+      if (contactKey) msgs = msgs.filter(m => m.contact === contactKey);
       $('myMessages').innerHTML = msgs.map(m => `
         <div class="note"><b>[${escapeHTML(m.topic)}]</b> ${escapeHTML(m.text)}
           ${m.reply ? `<div class="reply-box"><b>Support:</b> ${escapeHTML(m.reply)}</div>` : ''}
         </div>`).join('');
     }
 
-    function cancelOrder(id) {
-      let reason = prompt('বাতিল করার কারণ:', 'পরিবর্তন করেছি');
-      if (reason === null) return;
-      let orders = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
-      let o = orders.find(x => x.id === id);
-      if (o) { o.status = 'Cancelled'; o.reason = reason.trim(); }
-      localStorage.setItem('rbmOrders', JSON.stringify(orders)); renderAccount();
-    }
-
     function sendCustomerMsg() {
-      if (!currentUser) return;
+      let name = ($('chatName').value || (currentUser && currentUser.name) || 'Md rifat Mia').trim();
+      let contact = ($('chatContact').value || (currentUser && currentUser.contact) || '').trim();
       let topic = $('msgTopic').value, text = $('msgText').value.trim();
-      if (!text) return alert('মেসেজ লিখুন।');
+      if (!contact || !text) return alert('মোবাইল/জিমেইল এবং মেসেজ লিখুন।');
+      if (!currentUser) { currentUser = { name, contact, avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150', addr: '' }; localStorage.setItem('rbmUser', JSON.stringify(currentUser)); }
       let msgs = JSON.parse(localStorage.getItem('rbmMsgs') || '[]');
-      msgs.unshift({ id: 'M' + Date.now(), name: currentUser.name, contact: currentUser.contact, topic, text, reply: '', time: new Date().toLocaleString('en-BD') });
+      msgs.unshift({ id: 'M' + Date.now(), name, contact, topic, text, reply: '', time: new Date().toLocaleString('en-BD') });
       localStorage.setItem('rbmMsgs', JSON.stringify(msgs));
-      $('msgText').value = ''; renderAccount(); alert('মেসেজ পাঠানো হয়েছে।');
+      $('msgText').value = ''; renderMessagesPane(); alert('মেসেজ পাঠানো হয়েছে।');
     }
 
     function placeOrder() {
@@ -994,23 +1192,22 @@
       if (!name || !/^01[0-9]{9}$/.test(phone) || !district || !thana || !detailAddr || !cart.length) {
         return alert('নাম, ১১ সংখ্যার নম্বর, জেলা, থানা এবং ঠিকানা দিন।');
       }
-      if (payment === 'bKash' && (!/^01[0-9]{9}$/.test(bkashSender) || !bkashTrx)) {
-        return alert('বিকাশ নম্বর এবং TrxID দিন।');
+      if (payment !== 'Cash on Delivery' && (!/^01[0-9]{9}$/.test(bkashSender) || !bkashTrx)) {
+        return alert('পেমেন্ট নম্বর এবং Transaction ID (TrxID) দিন।');
       }
       cart.forEach(item => { let p = products.find(prod => prod.id === item.id); if (p) p.stock = Math.max(0, p.stock - item.qty); });
       saveProducts();
       let sub = subtotal(), disc = calcDiscount(sub), delivery = sub >= 1000 ? 0 : Number($('zone').value);
       let order = {
-        id: 'RBM' + Date.now(), name, phone, district, thana, address: `${detailAddr}, ${thana}, ${district}`,
-        items: cart.map(x => ({ name: x.name, size: x.size, price: x.price, qty: x.qty })),
+        id: String(Date.now()), name, phone, district, thana, address: `${detailAddr}, ${thana}, ${district}`,
+        seller: storeCfg.name || 'RBM Online Shop',
+        items: cart.map(x => ({ name: x.name, size: x.size, price: x.price, qty: x.qty, img: (x.imgs && x.imgs[0]) || x.img || '' })),
         subtotal: sub, discount: disc, delivery, total: Math.max(0, sub - disc) + delivery,
-        payment, payVerified: false, reason: '', adminNote: '',
-        bkashSender: payment === 'bKash' ? bkashSender : '', bkashTrx: payment === 'bKash' ? bkashTrx : '',
-        status: 'New Order', created: new Date().toLocaleString('en-BD')
+        payment, bkashSender, bkashTrx, status: 'New Order', created: new Date().toLocaleString('en-BD')
       };
       let orders = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
       orders.unshift(order); localStorage.setItem('rbmOrders', JSON.stringify(orders));
-      renderLastOrderSlip(order); alert('অর্ডার সফল হয়েছে! ID: ' + order.id);
+      renderLastOrderSlip(order); alert('অর্ডার সফল হয়েছে! Order No: ' + order.id);
       cart = []; $('cc').textContent = '0'; render(); show('home');
     }
 
@@ -1026,14 +1223,10 @@
       for (let k in localStorage) if (Object.prototype.hasOwnProperty.call(localStorage, k)) usedBytes += (localStorage[k].length + k.length) * 2;
       $('storageMeter').textContent = `Storage Used: ~${Math.round(usedBytes / 1024)} KB`;
     }
-
     function drawAdminStats() {
       let orders = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
       let sales = orders.filter(o => o.status !== 'Cancelled').reduce((s, o) => s + (o.total || 0), 0);
-      $('adminStats').innerHTML = `
-        <div class="stat-card"><span class="muted">Orders</span><b>${orders.length}</b></div>
-        <div class="stat-card"><span class="muted">Sales</span><b>৳${sales}</b></div>
-        <div class="stat-card"><span class="muted">Products</span><b>${products.length}</b></div>`;
+      $('adminStats').innerHTML = `<div class="stat-card"><span class="muted">Orders</span><b>${orders.length}</b></div><div class="stat-card"><span class="muted">Sales</span><b>৳${sales}</b></div><div class="stat-card"><span class="muted">Products</span><b>${products.length}</b></div>`;
     }
 
     function addProduct() {
@@ -1062,7 +1255,6 @@
           </div>
         </div>`).join('');
     }
-
     function editProduct(id) {
       let p = products.find(x => x.id === id); if (!p) return;
       let newPrice = Number(prompt('নতুন দাম:', p.price)), newStock = Number(prompt('নতুন স্টক:', p.stock));
@@ -1070,7 +1262,6 @@
       if (!isNaN(newStock) && newStock >= 0) p.stock = newStock;
       saveProducts(); render(); drawAdminProducts(); drawAdminStats();
     }
-
     function deleteProduct(id) {
       if (!confirm('এই পণ্যটি ডিলিট করবেন?')) return;
       products = products.filter(x => x.id !== id);
@@ -1105,7 +1296,7 @@
       if (orderFilter !== 'All') a = a.filter(o => orderFilter === 'bKash' ? o.payment === 'bKash' : o.status === orderFilter);
       $('orders').innerHTML = a.map(o => `
         <div class="summary">
-          <b>${o.id}</b> <span class="status-pill status-${o.status.split(' ')[0]}">${escapeHTML(o.status)}</span><br>
+          <b>Order No : ${escapeHTML(o.id)}</b> <span class="status-pill status-${o.status.split(' ')[0]}">${escapeHTML(o.status)}</span><br>
           ${escapeHTML(o.name)} | ${escapeHTML(o.phone)} | Total: ৳${o.total} (${escapeHTML(o.payment)})
           <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
             <button class="btn success" onclick="updateOrderStatus('${o.id}','Confirmed')">Confirm</button>
@@ -1122,7 +1313,7 @@
       const rows = [['Order ID', 'Name', 'Phone', 'Address', 'Total', 'Status']];
       orders.forEach(o => rows.push([o.id, o.name, o.phone, o.address, o.total, o.status]));
       const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'rbm-orders.csv'; a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'rbm-online-shop-orders.csv'; a.click();
     }
 
     function setMsgFilter(f) { msgFilter = f; drawAdminMsgs(); }
