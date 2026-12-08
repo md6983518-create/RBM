@@ -32,8 +32,10 @@
     }
     .search-box .brand-tag { font-size: 11px; font-weight: 800; color: var(--teal); white-space: nowrap; cursor: pointer; }
     .search-box input { flex: 1; border: 0; background: transparent; outline: none; font-size: 13px; padding: 4px; }
-    .icon-btn { border: 0; background: transparent; font-size: 18px; cursor: pointer; padding: 4px; color: #374151; }
-    .admin-pill { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .icon-btn { border: 0; background: transparent; font-size: 18px; cursor: pointer; padding: 4px; color: #374151; position: relative; }
+    .admin-pill { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; position: relative; }
+    .notif-dot { position: absolute; top: 1px; right: 1px; width: 8px; height: 8px; background: var(--pink); border-radius: 50%; display: none; }
+    .notif-dot.show { display: block; }
 
     .cat-bar { max-width: 1120px; margin: auto; padding: 0 12px; display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; }
     .cat-bar::-webkit-scrollbar { display: none; }
@@ -50,11 +52,26 @@
     .hero-slider {
       position: relative; border-radius: 14px; overflow: hidden; margin-bottom: 10px;
       background: linear-gradient(110deg, #006d77 0%, #0096c7 55%, #48cae4 100%);
-      color: #fff; padding: 18px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      color: #fff; padding: 16px 16px 26px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      transition: background 0.35s ease;
     }
+    .hero-slider.slide-alt-1 { background: linear-gradient(110deg, #831843 0%, #db2777 55%, #f472b6 100%); }
+    .hero-slider.slide-alt-2 { background: linear-gradient(110deg, #065f46 0%, #0d9488 55%, #2dd4bf 100%); }
     .hero-slider h1 { margin: 0 0 4px; font-size: 20px; }
-    .hero-slider p { margin: 0 0 10px; font-size: 12px; opacity: 0.95; }
-    .hero-cod-pill { background: #111827; color: #fff; font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 8px; text-align: center; }
+    .hero-slider p { margin: 0 0 10px; font-size: 12px; opacity: 0.96; }
+    .hero-right { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .hero-prod-img { width: 64px; height: 64px; object-fit: contain; background: rgba(255,255,255,0.22); border-radius: 12px; padding: 4px; }
+    .hero-cod-pill { background: #111827; color: #fff; font-size: 10px; font-weight: 700; padding: 5px 9px; border-radius: 8px; text-align: center; }
+    .hero-dots { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; gap: 6px; }
+    .hero-dot { width: 8px; height: 8px; border-radius: 999px; border: 0; background: rgba(255,255,255,0.45); cursor: pointer; padding: 0; }
+    .hero-dot.active { width: 20px; background: #fff; }
+    .hero-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); width: 26px; height: 26px;
+      border-radius: 50%; border: 0; background: rgba(17,24,39,0.35); color: #fff;
+      font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .hero-arrow.prev { left: 6px; }
+    .hero-arrow.next { right: 6px; }
 
     /* 3 Promo Cards */
     .promo-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
@@ -90,6 +107,13 @@
     .p-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
     .p-img { height: 150px; background: #fff; padding: 8px; display: flex; align-items: center; justify-content: center; position: relative; }
     .p-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .wish-heart-btn {
+      position: absolute; top: 6px; right: 6px; z-index: 2;
+      width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line);
+      background: rgba(255,255,255,0.92); color: #6b7280; font-size: 15px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .wish-heart-btn.active { color: var(--pink); border-color: #fbcfe8; background: #fdf2f8; }
     .p-body { padding: 8px; }
     .v-badge { display: inline-block; background: #111827; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; margin-bottom: 4px; }
     .p-name { font-size: 12px; font-weight: 600; color: #111827; line-height: 1.3; height: 32px; overflow: hidden; margin-bottom: 4px; }
@@ -116,6 +140,7 @@
     .panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin: 10px 0; }
     .btn { padding: 9px 14px; border: 0; border-radius: 8px; background: var(--pink); color: #fff; font-weight: 700; cursor: pointer; font-size: 13px; }
     .btn-teal { background: var(--teal); color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; }
     .light { background: #fff; color: #374151; border: 1px solid var(--line); }
     .danger { background: #dc2626; color: #fff; }
     .success { background: #16a34a; color: #fff; }
@@ -129,7 +154,7 @@
     .item { display: flex; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); align-items: center; flex-wrap: wrap; }
     .qty-box { display: flex; align-items: center; gap: 6px; }
     .qty-box button { width: 26px; height: 26px; border: 1px solid var(--line); background: #fff; border-radius: 6px; font-weight: bold; cursor: pointer; }
-    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; max-height: 92px; overflow-y: auto; }
     .chip-btn { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: #374151; font-size: 11px; font-weight: 700; cursor: pointer; }
     .chip-btn.active { background: var(--pink); color: #fff; border-color: var(--pink); }
 
@@ -146,7 +171,26 @@
     .note { background: #fdf2f8; border: 1px solid #fbcfe8; color: #9d174d; border-radius: 8px; padding: 9px; margin-top: 8px; font-size: 12px; }
     .reply-box { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; border-radius: 8px; padding: 8px; margin-top: 6px; font-size: 12px; }
     .bkash-box { background: #fff0f6; border: 1px solid #ffadd2; color: #9e1068; border-radius: 10px; padding: 10px; margin-top: 8px; }
-    .pay-option { display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; cursor: pointer; font-size: 13px; font-weight: 600; }
+    .pay-option { display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; cursor: pointer; font-size: 13px; font-weight: 600; background: #fff; }
+    .pay-icon-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; }
+    .desc-box { background: #f9fafb; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 8px 0; font-size: 12px; color: #374151; line-height: 1.45; }
+
+    /* Toast Notification */
+    .rbm-toast {
+      position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%) translateY(20px);
+      background: #111827; color: #fff; padding: 9px 16px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; z-index: 100000; opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease; box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+      white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+    }
+    .rbm-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Admin Order Alert Banner */
+    .admin-order-alert {
+      background: #fef3c7; border: 1px solid #f59e0b; color: #78350f;
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 700;
+    }
 
     /* Bottom Navigation Bar (5 Icons) */
     .bottom-nav {
@@ -165,14 +209,17 @@
       font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px;
     }
 
-    /* Product Detail Modal */
-    #rbmProductModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 99999; align-items: flex-end; justify-content: center; }
-    #rbmProductModal.active { display: flex; }
+    /* Product Detail Modal & Secondary Modals */
+    #rbmProductModal, #rbmEditModal, #rbmPolicyModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 99999; align-items: flex-end; justify-content: center; }
+    #rbmProductModal.active, #rbmEditModal.active, #rbmPolicyModal.active { display: flex; }
     .rbm-modal-box {
       background: #fff; color: #111; width: 100%; max-width: 520px; max-height: 94vh;
       overflow-y: auto; border-radius: 16px 16px 0 0; padding: 12px 14px 76px; position: relative;
     }
-    @media(min-width: 600px) { #rbmProductModal { align-items: center; padding: 16px; } .rbm-modal-box { border-radius: 16px; padding-bottom: 18px; } }
+    @media(min-width: 600px) {
+      #rbmProductModal, #rbmEditModal, #rbmPolicyModal { align-items: center; padding: 16px; }
+      .rbm-modal-box { border-radius: 16px; padding-bottom: 18px; }
+    }
     .rbm-close-btn { position: sticky; top: 0; float: right; width: 30px; height: 30px; border: none; border-radius: 50%; background: #f3f4f6; font-size: 18px; font-weight: bold; cursor: pointer; z-index: 3; }
     .rbm-modal-img-wrap { width: 100%; height: 240px; background: #fff; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 8px; clear: both; position: relative; cursor: zoom-in; }
     .rbm-modal-img-wrap.zoomed { height: 340px; background: #111; cursor: zoom-out; }
@@ -190,11 +237,13 @@
     .info-strip div { padding: 4px 0; border-bottom: 1px dashed #e5e7eb; display: flex; justify-content: space-between; }
     .info-strip div:last-child { border-bottom: 0; }
 
-    .modal-sticky-bar { display: flex; gap: 8px; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
-    .modal-mini-btn { border: 0; background: transparent; font-size: 10px; font-weight: 700; color: #374151; cursor: pointer; display: flex; flex-direction: column; align-items: center; padding: 0 5px; }
-    .modal-cart-btn { flex: 1; padding: 10px; border: 1.5px solid var(--teal); border-radius: 10px; background: #fff; color: var(--teal); font-weight: 700; font-size: 13px; cursor: pointer; }
-    .modal-buy-btn { flex: 1; padding: 10px; border: 0; border-radius: 10px; background: var(--pink); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .modal-sticky-bar { display: flex; gap: 6px; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+    .modal-mini-btn { border: 0; background: transparent; font-size: 10px; font-weight: 700; color: #374151; cursor: pointer; display: flex; flex-direction: column; align-items: center; padding: 0 4px; }
+    .modal-cart-btn { flex: 1; min-width: 84px; padding: 9px; border: 1.5px solid var(--teal); border-radius: 10px; background: #fff; color: var(--teal); font-weight: 700; font-size: 12px; cursor: pointer; }
+    .modal-buy-btn { flex: 1; min-width: 84px; padding: 9px; border: 0; border-radius: 10px; background: var(--pink); color: #fff; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .modal-wa-btn { width: 100%; margin-top: 8px; padding: 10px; border: 0; border-radius: 10px; background: #16a34a; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
     .review-box { background: #f9fafb; border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin-top: 6px; font-size: 12px; }
+    .verified-buyer-pill { display: inline-block; background: #dcfce7; color: #166534; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; margin-left: 6px; }
   </style>
 </head>
 <body>
@@ -207,7 +256,7 @@
         <button class="icon-btn" onclick="render()" title="Search">➜</button>
       </div>
       <button class="icon-btn" onclick="show('wishlist')" title="Wishlist">♡ <span id="wc">0</span></button>
-      <button class="admin-pill" onclick="show('admin')">Admin</button>
+      <button class="admin-pill" onclick="show('admin')">Admin<span id="adminNotifDot" class="notif-dot"></span></button>
     </div>
     <div class="cat-bar" id="cats"></div>
   </header>
@@ -215,13 +264,19 @@
   <main class="wrap">
     <!-- HOME -->
     <section id="home">
-      <div class="hero-slider">
+      <div class="hero-slider" id="heroSlider">
+        <button type="button" class="hero-arrow prev" onclick="stepHeroSlide(-1)" aria-label="Previous Slide">&lsaquo;</button>
         <div>
           <h1 id="heroTitle">RBM Online Shop Deals</h1>
           <p id="heroDesc">Up to 75% Off • 15% Pre Payment Savings</p>
-          <button class="btn" onclick="toggleFlashTab()">Shop Now</button>
+          <button class="btn" id="heroCtaBtn" onclick="handleHeroCta()">Shop Now</button>
         </div>
-        <div class="hero-cod-pill">Get Tk. 50 Off<br>on Delivery • <span id="flashTimer">03:45:12</span></div>
+        <div class="hero-right">
+          <img id="heroImg" class="hero-prod-img" src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=200" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200'" alt="Featured Deal">
+          <div class="hero-cod-pill">Get Tk. 50 Off<br>on Delivery • <span id="flashTimer">03:45:12</span></div>
+        </div>
+        <button type="button" class="hero-arrow next" onclick="stepHeroSlide(1)" aria-label="Next Slide">&rsaquo;</button>
+        <div class="hero-dots" id="heroDots"></div>
       </div>
 
       <div class="promo-row">
@@ -246,8 +301,8 @@
 
       <div class="sec-title"><span>Featured Brands</span></div>
       <div class="brands-grid">
-        <div class="brand-card" onclick="filterCat('Electronics')"><b>Panasonic & Electronics</b><span class="brand-tag">Up to 49% Off</span></div>
-        <div class="brand-card" onclick="filterCat('Fashion')"><b>Fashion & Lifestyle</b><span class="brand-tag">Flat 30% Off</span></div>
+        <div class="brand-card" onclick="filterCat('Electronics')"><b>⚡ Panasonic & Electronics</b><span class="brand-tag">Up to 49% Off</span></div>
+        <div class="brand-card" onclick="filterCat('Fashion')"><b>✨ Fashion & Lifestyle</b><span class="brand-tag">Flat 30% Off</span></div>
       </div>
 
       <div id="lastOrderSlip" class="panel hidden" style="border-color:#16a34a;background:#f0fdf4;"></div>
@@ -273,9 +328,18 @@
       </div>
 
       <div class="panel" style="margin-top:14px;">
-        <h3 style="margin:0 0 6px;font-size:14px;">Help & Support</h3>
+        <h3 style="margin:0 0 6px;font-size:14px;">Help, Policies & Support</h3>
         <p class="muted" style="margin:3px 0;"><b>Customer Care:</b> <a id="faqPhoneLink" href="tel:01320806371" style="color:var(--pink);font-weight:700;text-decoration:none;"><span id="faqPhone">01320806371</span></a></p>
-        <p class="muted" style="margin:3px 0;"><b>bKash / Nagad:</b> <span id="faqBkash">01320806371</span> • <b>Delivery:</b> 1–4 working days</p>
+        <p class="muted" style="margin:3px 0;"><b>bKash / Nagad / WhatsApp:</b> <span id="faqBkash">01320806371</span> • <b>Delivery:</b> 1–4 working days</p>
+        <p class="muted" style="margin:3px 0;"><b>Return & Refund:</b> ৭ দিনের মধ্যে ত্রুটিপূর্ণ পণ্যে সহজ রিটার্ন/রিপ্লেসমেন্ট সুবিধা।</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <a id="fbPageLink" href="https://facebook.com" target="_blank" rel="noopener" class="chip-btn" style="text-decoration:none;">📘 Facebook Page</a>
+          <button type="button" class="chip-btn" onclick="show('message')">💬 Live Chat</button>
+          <button type="button" class="chip-btn" onclick="switchMsgTab('orders');show('message')">📦 Track Order</button>
+          <button type="button" class="chip-btn" onclick="openPolicyModal('privacy')">🔒 Privacy</button>
+          <button type="button" class="chip-btn" onclick="openPolicyModal('terms')">📜 Terms</button>
+          <button type="button" class="chip-btn" onclick="openPolicyModal('refund')">↩️ Refund Policy</button>
+        </div>
       </div>
     </section>
 
@@ -348,7 +412,7 @@
         <div class="field">Full Name<input id="buyer" placeholder="Md rifat Mia"></div>
         <div class="field">Mobile Number<input id="phone" placeholder="01320806371" inputmode="tel"></div>
         <div class="row">
-          <div class="field">District (জেলা)
+          <div class="field">District (৬৪ জেলা)
             <select id="district" onchange="onDistrictChange()"><option value="">-- Select District --</option></select>
             <div class="chip-row" id="quickDistricts"></div>
           </div>
@@ -381,13 +445,55 @@
       <div class="summary">
         <b>Select payment method</b>
         <div style="margin-top:8px;">
-          <label class="pay-option"><input type="radio" name="payChoice" value="Cash on Delivery" checked onchange="syncPaySelect(this.value)"> Cash on Delivery</label>
-          <label class="pay-option"><input type="radio" name="payChoice" value="EMI" onchange="syncPaySelect(this.value)"> EMI (0% / Installment)</label>
-          <label class="pay-option"><input type="radio" name="payChoice" value="Credit/Debit Card" onchange="syncPaySelect(this.value)"> Credit/Debit Card (Add New Card)</label>
-          <label class="pay-option"><input type="radio" name="payChoice" value="bKash" onchange="syncPaySelect(this.value)"> <span id="bkashOptLabel">bKash (01320806371)</span></label>
-          <label class="pay-option"><input type="radio" name="payChoice" value="Nagad" onchange="syncPaySelect(this.value)"> Nagad</label>
-          <label class="pay-option"><input type="radio" name="payChoice" value="Upay" onchange="syncPaySelect(this.value)"> Upay</label>
-          <label class="pay-option"><input type="radio" name="payChoice" value="gpay" onchange="syncPaySelect(this.value)"> gpay</label>
+          <label class="pay-option">
+            <input type="radio" name="payChoice" value="Cash on Delivery" checked onchange="syncPaySelect(this.value)">
+            <span class="pay-icon-badge">
+              <svg width="22" height="16" viewBox="0 0 24 18"><rect width="24" height="18" rx="3" fill="#16a34a"/><circle cx="12" cy="9" r="3.5" fill="#fff"/></svg>
+              Cash on Delivery
+            </span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payChoice" value="EMI" onchange="syncPaySelect(this.value)">
+            <span class="pay-icon-badge">
+              <svg width="22" height="16" viewBox="0 0 24 18"><rect width="24" height="18" rx="3" fill="#0284c7"/><text x="12" y="12" text-anchor="middle" fill="#fff" font-size="7" font-weight="bold">EMI</text></svg>
+              EMI (0% / Installment)
+            </span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payChoice" value="Credit/Debit Card" onchange="syncPaySelect(this.value)">
+            <span class="pay-icon-badge">
+              <svg width="22" height="16" viewBox="0 0 24 18"><rect width="24" height="18" rx="3" fill="#1f2937"/><circle cx="9.5" cy="9" r="4" fill="#ef4444"/><circle cx="14.5" cy="9" r="4" fill="#f59e0b" fill-opacity="0.85"/></svg>
+              Credit/Debit Card (Add New Card)
+            </span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payChoice" value="bKash" onchange="syncPaySelect(this.value)">
+            <span class="pay-icon-badge">
+              <svg width="22" height="16" viewBox="0 0 24 18"><rect width="24" height="18" rx="3" fill="#e2136e"/><polygon points="5,4 15,9 8,14" fill="#fff"/></svg>
+              <span id="bkashOptLabel">bKash (01320806371)</span>
+            </span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payChoice" value="Nagad" onchange="syncPaySelect(this.value)">
+            <span class="pay-icon-badge">
+              <svg width="22" height="16" viewBox="0 0 24 18"><rect width="24" height="18" rx="3" fill="#f97316"/><path d="M7 13L12 4l5 9h-3l-2-4-2 4z" fill="#fff"/></svg>
+              Nagad
+            </span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payChoice" value="Upay" onchange="syncPaySelect(this.value)">
+            <span class="pay-icon-badge">
+              <svg width="22" height="16" viewBox="0 0 24 18"><rect width="24" height="18" rx="3" fill="#eab308"/><circle cx="12" cy="9" r="4.5" fill="#1d4ed8"/></svg>
+              Upay
+            </span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payChoice" value="gpay" onchange="syncPaySelect(this.value)">
+            <span class="pay-icon-badge">
+              <svg width="22" height="16" viewBox="0 0 24 18"><rect width="24" height="18" rx="3" fill="#fff" stroke="#d1d5db"/><text x="12" y="12" text-anchor="middle" fill="#2563eb" font-size="8" font-weight="bold">GPay</text></svg>
+              gpay
+            </span>
+          </label>
         </div>
         <select id="pay" class="hidden" onchange="togglePaymentBox()">
           <option value="Cash on Delivery">Cash on Delivery</option>
@@ -400,7 +506,7 @@
         </select>
         <div id="codNote" class="note">Cash on Delivery: Pay when you receive your parcel.</div>
         <div id="bkashBox" class="bkash-box hidden">
-          <b>bKash Number:</b> <code id="bkashNumLabel">01320806371</code>
+          <b>Payment Number:</b> <code id="bkashNumLabel">01320806371</code>
           <div class="field">Your bKash / Wallet Number<input id="bkashSender" placeholder="01XXXXXXXXX" inputmode="tel"></div>
           <div class="field">Transaction ID (TrxID)<input id="bkashTrx" placeholder="e.g. 9XK4L2P8"></div>
         </div>
@@ -416,7 +522,7 @@
       <div id="wishlistItems" class="prod-grid"></div>
     </section>
 
-    <!-- ACCOUNT (Exact Screenshot Layout) -->
+    <!-- ACCOUNT -->
     <section id="account" class="hidden">
       <div id="authBox" class="panel">
         <h2 style="margin:0 0 8px;font-size:18px;">Account</h2>
@@ -431,7 +537,7 @@
         <!-- Top Teal Profile Banner -->
         <div style="background:linear-gradient(180deg,#bceaf0 0%,#d7f3f7 100%);padding:16px 14px 18px;border-radius:0 0 14px 14px;display:flex;justify-content:space-between;align-items:center;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img id="accAvatarImg" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150" alt="Profile" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #fff;">
+            <img id="accAvatarImg" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'" alt="Profile" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #fff;">
             <div>
               <div id="userTitle" style="font-size:17px;font-weight:700;color:#111827;">Md rifat Mia</div>
               <div onclick="show('wishlist')" style="font-size:12px;color:#374151;cursor:pointer;margin-top:2px;">
@@ -478,14 +584,14 @@
             <button onclick="show('message')" style="background:transparent;border:0;cursor:pointer;font-size:11px;color:#111827;padding:4px;">
               <span style="display:block;font-size:22px;margin-bottom:4px;">🎧</span>Chat
             </button>
-            <button onclick="alert('Customer Care: ' + (storeCfg.phone || '01320806371'))" style="background:transparent;border:0;cursor:pointer;font-size:11px;color:#111827;padding:4px;">
+            <button onclick="showToast('Customer Care: ' + (storeCfg.phone || '01320806371'))" style="background:transparent;border:0;cursor:pointer;font-size:11px;color:#111827;padding:4px;">
               <span style="display:block;font-size:22px;margin-bottom:4px;">❓</span>Help
             </button>
             <button onclick="show('checkout')" style="background:transparent;border:0;cursor:pointer;font-size:11px;color:#111827;padding:4px;">
               <span style="display:block;font-size:22px;margin-bottom:4px;">💳</span>Payment
             </button>
             <button onclick="filterAccountOrders('Cancelled')" style="position:relative;background:transparent;border:0;cursor:pointer;font-size:11px;color:#111827;padding:4px;">
-              <span id="accCancelBadge" style="position:absolute;top:0;right:10px;background:var(--pink);color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:999px;">1</span>
+              <span id="accCancelBadge" style="position:absolute;top:0;right:10px;background:var(--pink);color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:999px;">0</span>
               <span style="display:block;font-size:22px;margin-bottom:4px;">📄</span>Cancellations
             </button>
             <button onclick="toggleAddrEditor()" style="background:transparent;border:0;cursor:pointer;font-size:11px;color:#111827;padding:4px;">
@@ -509,17 +615,35 @@
       <button class="btn" onclick="login()">Login</button>
 
       <div id="adminarea" class="hidden">
+        <div id="adminOrderBanner" class="admin-order-alert hidden">
+          <span id="adminOrderBannerText">🔔 নতুন অর্ডার এসেছে!</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" id="bannerWaBtn" class="btn btn-wa hidden" style="padding:5px 10px;font-size:11px;" onclick="sendLatestOrderWa()">📲 WhatsApp Alert</button>
+            <button type="button" class="btn success" style="padding:5px 10px;font-size:11px;" onclick="ackAdminOrders()">Seen</button>
+          </div>
+        </div>
+
         <div class="stats-grid" id="adminStats"></div>
         <div id="storageMeter" class="muted" style="margin-bottom:10px;"></div>
 
         <div class="panel">
-          <h3>Store & Delivery Settings</h3>
+          <h3>Store, Delivery & WhatsApp Notification Settings</h3>
           <div class="row">
             <div class="field">Store Name<input id="setName" placeholder="RBM Online Shop"></div>
-            <div class="field">Phone / bKash<input id="setPhone" placeholder="01320806371"></div>
+            <div class="field">Phone / bKash / WhatsApp<input id="setPhone" placeholder="01320806371"></div>
+            <div class="field">Admin WhatsApp Number<input id="setWaPhone" placeholder="01320806371"></div>
+          </div>
+          <div class="row">
             <div class="field">Dhaka Fee (৳)<input id="setDhakaFee" type="number" min="0" value="60"></div>
             <div class="field">Outside Fee (৳)<input id="setOutFee" type="number" min="0" value="120"></div>
+            <div class="field">Auto-open WhatsApp on Order
+              <select id="setAutoWa">
+                <option value="no">No (Manual Button)</option>
+                <option value="yes">Yes (Open WhatsApp Automatically)</option>
+              </select>
+            </div>
           </div>
+          <div class="field">Facebook Page URL<input id="setFbUrl" placeholder="https://facebook.com/yourpage"></div>
           <div class="row">
             <div class="field">New Category<input id="newCatInput" placeholder="e.g. Groceries"></div>
           </div>
@@ -544,11 +668,13 @@
           <div class="field">Stock Qty<input id="pstock" type="number" min="0" value="20"></div>
           <div class="field">Category<input id="pcat" placeholder="Electronics"></div>
         </div>
+        <div class="field">Product Description (বিস্তারিত বিবরণ)<textarea id="pdesc" placeholder="ম্যাটেরিয়াল, সাইজ, ফিচার বা ওয়ারেন্টি লিখুন..."></textarea></div>
         <div class="field">Color Labels (comma separated)<input id="pcolors" placeholder="Color-# 01 Bright White, Black"></div>
-        <div class="field">Choose Product Images<input id="photo" type="file" accept="image/*" multiple></div>
+        <div class="field">Image URLs (comma separated, optional)<input id="pimgurl" placeholder="https://example.com/img1.jpg, https://example.com/img2.jpg"></div>
+        <div class="field">Choose Product Images (optional if URL given)<input id="photo" type="file" accept="image/*" multiple></div>
         <button class="btn" onclick="addProduct()">Add Product</button>
 
-        <h3>Manage Products (Edit / Delete)</h3>
+        <h3>Manage Products (Full Edit / Delete)</h3>
         <div id="adminProducts"></div>
 
         <h3>Order List</h3>
@@ -577,6 +703,8 @@
     </section>
   </main>
 
+  <div id="rbmToast" class="rbm-toast"></div>
+
   <!-- 5-Button Bottom Navigation (Home, Categories, Message, Cart, Account) -->
   <nav class="bottom-nav">
     <button class="bnav-btn active" id="bnav_home" onclick="show('home')"><span class="ico">🏠</span>Home</button>
@@ -591,7 +719,7 @@
     <div class="rbm-modal-box">
       <button type="button" class="rbm-close-btn" onclick="rbmCloseModal()">&times;</button>
       <div class="rbm-modal-img-wrap" id="rbmImgWrap" onclick="toggleModalZoom()">
-        <img id="rbmModalImg" src="" alt="Product Preview" />
+        <img id="rbmModalImg" src="" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500'" alt="Product Preview" />
         <button type="button" id="rbmPrevBtn" class="rbm-nav-btn rbm-prev-btn" onclick="event.stopPropagation(); changeSlide(-1)">&lsaquo;</button>
         <button type="button" id="rbmNextBtn" class="rbm-nav-btn rbm-next-btn" onclick="event.stopPropagation(); changeSlide(1)">&rsaquo;</button>
         <span id="rbmImgCounter" class="rbm-counter">1/1</span>
@@ -606,6 +734,7 @@
         <span id="rbmModalDisc" class="p-off"></span>
       </div>
       <div id="rbmModalStock"></div>
+      <div id="rbmModalDesc" class="desc-box hidden"></div>
 
       <div style="margin-top:6px;"><b>Color:</b></div>
       <div id="rbmSwatches" class="swatch-row"></div>
@@ -628,10 +757,11 @@
 
       <div class="modal-sticky-bar">
         <button type="button" class="modal-mini-btn" onclick="rbmCloseModal();show('home')"><span>🏪</span>Store</button>
-        <button type="button" class="modal-mini-btn" onclick="rbmCloseModal();show('message')"><span>💬</span>Chat</button>
+        <button type="button" class="modal-mini-btn" onclick="shareProduct()"><span>🔗</span>Share</button>
         <button type="button" id="rbmModalAddBtn" class="modal-cart-btn">Add to Cart</button>
         <button type="button" id="rbmModalOrderBtn" class="modal-buy-btn">Buy Now</button>
       </div>
+      <button type="button" id="rbmModalWaBtn" class="modal-wa-btn" onclick="orderOnWhatsApp()">📲 Order on WhatsApp</button>
 
       <hr style="margin:12px 0;border:0;border-top:1px solid var(--line);">
       <b>Ratings and Reviews</b>
@@ -646,18 +776,137 @@
     </div>
   </div>
 
+  <!-- Full Product Edit Modal (Admin) -->
+  <div id="rbmEditModal" onclick="if(event.target.id==='rbmEditModal')closeEditModal()">
+    <div class="rbm-modal-box">
+      <button type="button" class="rbm-close-btn" onclick="closeEditModal()">&times;</button>
+      <h3 style="margin:0 0 10px;clear:both;">Edit Product</h3>
+      <input type="hidden" id="editProdId">
+      <div class="field">Product Name<input id="editName"></div>
+      <div class="row">
+        <div class="field">SKU<input id="editSku"></div>
+        <div class="field">Category<input id="editCat"></div>
+      </div>
+      <div class="row">
+        <div class="field">Regular Price (৳)<input id="editOldPrice" type="number" min="0"></div>
+        <div class="field">Offer Price (৳)<input id="editPrice" type="number" min="1"></div>
+        <div class="field">Stock Qty<input id="editStock" type="number" min="0"></div>
+      </div>
+      <div class="field">Colors (comma separated)<input id="editColors"></div>
+      <div class="field">Description<textarea id="editDesc"></textarea></div>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button type="button" class="btn" style="flex:1;" onclick="saveEditedProduct()">Save Changes</button>
+        <button type="button" class="btn light" onclick="closeEditModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Policy Modal -->
+  <div id="rbmPolicyModal" onclick="if(event.target.id==='rbmPolicyModal')closePolicyModal()">
+    <div class="rbm-modal-box">
+      <button type="button" class="rbm-close-btn" onclick="closePolicyModal()">&times;</button>
+      <h3 id="policyTitle" style="margin:0 0 10px;clear:both;"></h3>
+      <div id="policyBody" class="desc-box" style="margin:0;"></div>
+    </div>
+  </div>
+
   <script>
     const $ = id => document.getElementById(id);
+    const FALLBACK_IMG = 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500';
 
+    const HERO_SLIDES = [
+      {
+        cls: '',
+        title: 'RBM Online Shop Deals',
+        desc: 'Up to 75% Off • 15% Pre Payment Savings',
+        cta: 'Shop Now',
+        action: 'flash',
+        img: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=200'
+      },
+      {
+        cls: 'slide-alt-1',
+        title: 'Fashion & Lifestyle Fest',
+        desc: 'Trending Styles • Voucher RBM10 for 10% Extra Off',
+        cta: 'Explore Fashion',
+        action: 'fashion',
+        img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200'
+      },
+      {
+        cls: 'slide-alt-2',
+        title: 'Free Delivery Over ৳1000',
+        desc: '64 Districts Delivery • Cash on Delivery & Mobile Pay',
+        cta: 'Mega Discounts',
+        action: 'discount',
+        img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200'
+      }
+    ];
+
+    // বাংলাদেশের ৬৪টি জেলা এবং সব থানা/উপজেলা
     const BD_LOCATIONS = {
-      "Dhaka": ["Dhaka North", "Dhaka South", "Savar", "Dhamrai", "Keraniganj", "Nawabganj", "Dohar"],
-      "Chattogram": ["Chattogram Sadar", "Cox's Bazar", "Cumilla", "Feni", "Brahmanbaria", "Nasirnagar", "Sarail", "Noakhali"],
-      "Rajshahi": ["Rajshahi Sadar", "Bogura", "Pabna", "Sirajganj", "Naogaon", "Natore"],
-      "Sylhet": ["Sylhet Sadar", "Moulvibazar", "Habiganj", "Sunamganj"],
-      "Khulna": ["Khulna Sadar", "Jashore", "Satkhira", "Kushtia", "Jhenaidah"],
-      "Barishal": ["Barishal Sadar", "Bhola", "Patuakhali", "Pirojpur"],
-      "Rangpur": ["Rangpur Sadar", "Dinajpur", "Gaibandha", "Kurigram"],
-      "Mymensingh": ["Mymensingh Sadar", "Jamalpur", "Netrokona", "Sherpur"]
+      "Dhaka": ["Dhamrai", "Dohar", "Keraniganj", "Nawabganj", "Savar", "Adabor", "Badda", "Bangshal", "Bimanbandar", "Cantonment", "Chawkbazar", "Dakshin Khan", "Darus Salam", "Demra", "Dhanmondi", "Gendaria", "Gulshan", "Hazaribagh", "Jatrabari", "Kadamtali", "Kafrul", "Kalabagan", "Kamrangirchar", "Khilgaon", "Khilkhet", "Kotwali", "Lalbagh", "Mirpur", "Mohammadpur", "Motijheel", "Mugda", "New Market", "Pallabi", "Paltan", "Ramna", "Rampura", "Sabujbagh", "Shah Ali", "Shahbagh", "Sher-e-Bangla Nagar", "Shyampur", "Sutrapur", "Tejgaon", "Turag", "Uttar Khan", "Uttara", "Wari"],
+      "Gazipur": ["Gazipur Sadar", "Kaliakair", "Kaliganj", "Kapasia", "Sreepur", "Tongi"],
+      "Narayanganj": ["Narayanganj Sadar", "Araihazar", "Bandar", "Rupganj", "Sonargaon", "Fatullah", "Siddhirganj"],
+      "Manikganj": ["Manikganj Sadar", "Singair", "Shibalaya", "Saturia", "Harirampur", "Ghior", "Daulatpur"],
+      "Munshiganj": ["Munshiganj Sadar", "Sreenagar", "Sirajdikhan", "Lohajang", "Gazaria", "Tongibari"],
+      "Narsingdi": ["Narsingdi Sadar", "Belabo", "Monohardi", "Palash", "Raipura", "Shibpur"],
+      "Tangail": ["Tangail Sadar", "Sakhipur", "Basail", "Madhupur", "Ghatail", "Kalihati", "Nagarpur", "Mirzapur", "Gopalpur", "Delduar", "Bhuapur", "Dhanbari"],
+      "Kishoreganj": ["Kishoreganj Sadar", "Hossainpur", "Pakundia", "Katiadi", "Karimganj", "Tarail", "Itna", "Mithamain", "Nikli", "Austagram", "Bajitpur", "Bhairab", "Kuliarchar"],
+      "Faridpur": ["Faridpur Sadar", "Boalmari", "Alfadanga", "Madhukhali", "Nagarkanda", "Saltha", "Sadarpur", "Bhanga", "Charbhadrasan"],
+      "Gopalganj": ["Gopalganj Sadar", "Kashiani", "Kotalipara", "Muksudpur", "Tungipara"],
+      "Madaripur": ["Madaripur Sadar", "Shibchar", "Kalkini", "Rajoir", "Dasar"],
+      "Rajbari": ["Rajbari Sadar", "Goalanda", "Pangsha", "Kalukhali", "Baliakandi"],
+      "Shariatpur": ["Shariatpur Sadar", "Naria", "Zanjira", "Bhedarganj", "Damudya", "Gosairhat"],
+      "Chattogram": ["Anwara", "Banshkhali", "Boalkhali", "Chandanaish", "Fatikchhari", "Hathazari", "Lohagara", "Mirsharai", "Patiya", "Rangunia", "Raozan", "Sandwip", "Satkania", "Sitakunda", "Bakalia", "Bayezid", "Bandar", "Chandgaon", "Double Mooring", "Halishahar", "Khulshi", "Kotwali", "Pahartali", "Patenga"],
+      "Cox's Bazar": ["Cox's Bazar Sadar", "Chakaria", "Pekua", "Kutubdia", "Ramu", "Teknaf", "Ukhiya", "Maheshkhali"],
+      "Cumilla": ["Cumilla Sadar", "Cumilla Sadar South", "Barura", "Brahmanpara", "Burichang", "Chandina", "Chauddagram", "Daudkandi", "Debidwar", "Homna", "Laksam", "Lalmai", "Meghna", "Monohorgonj", "Muradnagar", "Nangalkot", "Titas"],
+      "Brahmanbaria": ["Brahmanbaria Sadar", "Ashuganj", "Akhaura", "Kasba", "Nabinagar", "Nasirnagar", "Sarail", "Bancharampur", "Bijoynagar"],
+      "Chandpur": ["Chandpur Sadar", "Haimchar", "Kachua", "Matlab North", "Matlab South", "Faridganj", "Shahrasti", "Hajiganj"],
+      "Feni": ["Feni Sadar", "Chhagalnaiya", "Daganbhuiyan", "Parshuram", "Sonagazi", "Fulgazi"],
+      "Noakhali": ["Noakhali Sadar", "Begumganj", "Chatkhil", "Companiganj", "Hatiya", "Senbagh", "Sonaimuri", "Subarnachar", "Kabirhat"],
+      "Lakshmipur": ["Lakshmipur Sadar", "Raipur", "Ramganj", "Ramgati", "Kamalnagar"],
+      "Khagrachhari": ["Khagrachhari Sadar", "Dighinala", "Lakshmichhari", "Mahalchhari", "Manikchhari", "Matiranga", "Panchhari", "Ramgarh"],
+      "Rangamati": ["Rangamati Sadar", "Bagaichhari", "Barkal", "Kawkhali", "Belaichhari", "Kaptai", "Juraichhari", "Langadu", "Naniarchar", "Rajasthali"],
+      "Bandarban": ["Bandarban Sadar", "Alikadam", "Lama", "Naikhongchhari", "Rowangchhari", "Ruma", "Thanchi"],
+      "Rajshahi": ["Bagha", "Bagmara", "Charghat", "Durgapur", "Godagari", "Mohanpur", "Paba", "Puthia", "Tanore", "Boalia", "Motihar", "Rajpara", "Shah Makhdum"],
+      "Bogura": ["Bogura Sadar", "Adamdighi", "Dhunat", "Dhupchanchia", "Gabtali", "Kahaloo", "Nandigram", "Sariakandi", "Shajahanpur", "Sherpur", "Shibganj", "Sonatola"],
+      "Pabna": ["Pabna Sadar", "Atgharia", "Bera", "Bhangura", "Chatmohar", "Faridpur", "Ishwardi", "Santhia", "Sujanagar"],
+      "Sirajganj": ["Sirajganj Sadar", "Belkuchi", "Chauhali", "Kamarkhanda", "Kazipur", "Raiganj", "Shahjadpur", "Tarash", "Ullahpara"],
+      "Naogaon": ["Naogaon Sadar", "Atrai", "Badalgachhi", "Dhamoirhat", "Manda", "Mohadevpur", "Niamatpur", "Patnitala", "Porsha", "Raninagar", "Sapahar"],
+      "Natore": ["Natore Sadar", "Baraigram", "Bagatipara", "Gurudaspur", "Lalpur", "Singra", "Naldanga"],
+      "Chapainawabganj": ["Chapainawabganj Sadar", "Bholahat", "Gomastapur", "Nachole", "Shibganj"],
+      "Joypurhat": ["Joypurhat Sadar", "Akkelpur", "Kalai", "Khetlal", "Panchbibi"],
+      "Khulna": ["Batiaghata", "Dacope", "Dumuria", "Dighalia", "Koyra", "Paikgachha", "Phultala", "Rupsha", "Terokhada", "Daulatpur", "Khalishpur", "Khan Jahan Ali", "Khulna Sadar", "Sonadanga"],
+      "Jashore": ["Jashore Sadar", "Abhaynagar", "Bagherpara", "Chaugachha", "Jhikargachha", "Keshabpur", "Manirampur", "Sharsha"],
+      "Satkhira": ["Satkhira Sadar", "Assasuni", "Debhata", "Kalaroa", "Kaliganj", "Shyamnagar", "Tala"],
+      "Kushtia": ["Kushtia Sadar", "Bheramara", "Daulatpur", "Khoksa", "Kumarkhali", "Mirpur"],
+      "Jhenaidah": ["Jhenaidah Sadar", "Harinakundu", "Kaliganj", "Kotchandpur", "Maheshpur", "Shailkupa"],
+      "Bagerhat": ["Bagerhat Sadar", "Chitalmari", "Fakirhat", "Kachua", "Mollahat", "Mongla", "Morrelganj", "Rampal", "Sharankhola"],
+      "Chuadanga": ["Chuadanga Sadar", "Alamdanga", "Damurhuda", "Jibannagar"],
+      "Magura": ["Magura Sadar", "Mohammadpur", "Shalikha", "Sreepur"],
+      "Meherpur": ["Meherpur Sadar", "Gangni", "Mujibnagar"],
+      "Narail": ["Narail Sadar", "Kalia", "Lohagara"],
+      "Sylhet": ["Sylhet Sadar", "Beanibazar", "Bishwanath", "Companiganj", "Dakshin Surma", "Fenchuganj", "Golapganj", "Gowainghat", "Jaintiapur", "Kanaighat", "Osmani Nagar", "Zakiganj", "Balaganj"],
+      "Moulvibazar": ["Moulvibazar Sadar", "Barlekha", "Juri", "Kamalganj", "Kulaura", "Rajnagar", "Sreemangal"],
+      "Habiganj": ["Habiganj Sadar", "Ajmiriganj", "Bahubal", "Baniachong", "Chunarughat", "Lakhai", "Madhabpur", "Nabiganj", "Shaistaganj"],
+      "Sunamganj": ["Sunamganj Sadar", "Bishwamvarpur", "Chhatak", "Derai", "Dharamapasha", "Dowarabazar", "Jagannathpur", "Jamalganj", "Shalla", "Tahirpur", "Madhyanagar"],
+      "Barishal": ["Barishal Sadar", "Agailjhara", "Babuganj", "Bakerganj", "Banaripara", "Gaurnadi", "Hizla", "Mehendiganj", "Muladi", "Wazirpur"],
+      "Bhola": ["Bhola Sadar", "Burhanuddin", "Char Fasson", "Daulatkhan", "Lalmohan", "Manpura", "Tazumuddin"],
+      "Patuakhali": ["Patuakhali Sadar", "Bauphal", "Dashmina", "Dumki", "Galachipa", "Kalapara", "Mirzaganj", "Rangabali"],
+      "Pirojpur": ["Pirojpur Sadar", "Bhandaria", "Kawkhali", "Mathbaria", "Nazirpur", "Nesarabad", "Indurkani"],
+      "Barguna": ["Barguna Sadar", "Amtali", "Bamna", "Betagi", "Patharghata", "Taltali"],
+      "Jhalokati": ["Jhalokati Sadar", "Kathalia", "Nalchity", "Rajapur"],
+      "Rangpur": ["Rangpur Sadar", "Badarganj", "Gangachara", "Kaunia", "Mithapukur", "Pirgachha", "Pirganj", "Taraganj"],
+      "Dinajpur": ["Dinajpur Sadar", "Birampur", "Birganj", "Biral", "Bochaganj", "Chirirbandar", "Fulbari", "Ghoraghat", "Hakimpur", "Kaharole", "Khansama", "Nawabganj", "Parbatipur"],
+      "Gaibandha": ["Gaibandha Sadar", "Fulchhari", "Gobindaganj", "Palashbari", "Sadullapur", "Sundarganj", "Saghata"],
+      "Kurigram": ["Kurigram Sadar", "Bhurungamari", "Char Rajibpur", "Chilmari", "Phulbari", "Nageshwari", "Rajarhat", "Raomari", "Ulipur"],
+      "Lalmonirhat": ["Lalmonirhat Sadar", "Aditmari", "Hatibandha", "Kaliganj", "Patgram"],
+      "Nilphamari": ["Nilphamari Sadar", "Dimla", "Domar", "Jaldhaka", "Kishoreganj", "Saidpur"],
+      "Panchagarh": ["Panchagarh Sadar", "Atwari", "Boda", "Debiganj", "Tetulia"],
+      "Thakurgaon": ["Thakurgaon Sadar", "Baliadangi", "Haripur", "Pirganj", "Ranisankail"],
+      "Mymensingh": ["Mymensingh Sadar", "Bhaluka", "Dhobaura", "Fulbaria", "Gaffargaon", "Gauripur", "Haluaghat", "Ishwarganj", "Muktagachha", "Nandail", "Phulpur", "Tara Khanda"],
+      "Jamalpur": ["Jamalpur Sadar", "Bakshiganj", "Dewanganj", "Islampur", "Madarganj", "Melandaha", "Sarishabari"],
+      "Netrokona": ["Netrokona Sadar", "Atpara", "Barhatta", "Durgapur", "Kalmakanda", "Kendua", "Khaliajuri", "Madan", "Mohanganj", "Purbadhala"],
+      "Sherpur": ["Sherpur Sadar", "Jhenaigati", "Nakla", "Nalitabari", "Sreebardi"]
     };
 
     const SUBCAT_MAP = {
@@ -670,21 +919,36 @@
       "Fashion": [{ n: "Sweatshirts", i: "🧶" }, { n: "Footwear", i: "👟" }, { n: "Caps & Belts", i: "🧢" }]
     };
 
-    let storeCfg = JSON.parse(localStorage.getItem('rbmStoreCfg') || 'null') || { name: 'RBM Online Shop', phone: '01320806371', dhakaFee: 60, outFee: 120 };
+    let storeCfg = JSON.parse(localStorage.getItem('rbmStoreCfg') || 'null') || {
+      name: 'RBM Online Shop',
+      phone: '01320806371',
+      waPhone: '01320806371',
+      autoWa: 'no',
+      dhakaFee: 60,
+      outFee: 120,
+      fbUrl: 'https://facebook.com'
+    };
     if (!storeCfg.phone) storeCfg.phone = '01320806371';
+    if (!storeCfg.waPhone) storeCfg.waPhone = storeCfg.phone;
+    if (!storeCfg.autoWa) storeCfg.autoWa = 'no';
+
     let extraCats = JSON.parse(localStorage.getItem('rbmExtraCats') || '[]');
+    let unackedOrders = Number(localStorage.getItem('rbmUnackedOrders') || '0');
+    let latestOrderObj = JSON.parse(localStorage.getItem('rbmLatestOrder') || 'null');
 
     let rawProducts = JSON.parse(localStorage.getItem('rbmProducts') || 'null') || [
-      { id: 1, sku: 'RBM-001', name: 'Airpods_Pro Tws Bluetooth Headphone - Lenovo', oldPrice: 550, price: 227, stock: 20, cat: 'Electronics', colors: ['Color-# 01 Bright White', 'Black'], likes: 16, reviews: [], imgs: ['https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500'] },
-      { id: 2, sku: 'RBM-002', name: 'Black Formal Leather Shoes For Men', oldPrice: 2699, price: 1350, stock: 14, cat: 'Men', colors: ['Black'], likes: 12, reviews: [], imgs: ['https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500'] },
-      { id: 3, sku: 'RBM-003', name: 'Q21 Dual Lens Bulb IP Camera | 6MP WiFi CCTV Camera', oldPrice: 2800, price: 2199, stock: 21, cat: 'Electronics', colors: ['White'], likes: 21, reviews: [], imgs: ['https://images.unsplash.com/photo-1557324232-b8917d3c3dcb?w=500'] },
-      { id: 4, sku: 'RBM-004', name: '20W Type-C to Lightning Fast Charging Cable', oldPrice: 890, price: 366, stock: 19, cat: 'Phones', colors: ['White'], likes: 9, reviews: [], imgs: ['https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500'] }
+      { id: 1, sku: 'RBM-001', name: 'Airpods_Pro Tws Bluetooth Headphone - Lenovo', desc: 'HD সাউন্ড, টাচ কন্ট্রোল ও চার্জিং কেসসহ লম্বা ব্যাটারি ব্যাকআপ।', oldPrice: 550, price: 227, stock: 20, cat: 'Electronics', colors: ['Color-# 01 Bright White', 'Black'], likes: 16, reviews: [], imgs: ['https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500', 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500'] },
+      { id: 2, sku: 'RBM-002', name: 'Black Formal Leather Shoes For Men', desc: 'অফিস ও অনুষ্ঠানের জন্য আরামদায়ক ও টেকসই ফরমাল লেদার শু।', oldPrice: 2699, price: 1350, stock: 14, cat: 'Men', colors: ['Black'], likes: 12, reviews: [], imgs: ['https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500', 'https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=500'] },
+      { id: 3, sku: 'RBM-003', name: 'Q21 Dual Lens Bulb IP Camera | 6MP WiFi CCTV Camera', desc: 'নাইট ভিশন, টু-ওয়ে অডিও ও মোবাইল অ্যাপ থেকে লাইভ মনিটরিং সুবিধা।', oldPrice: 2800, price: 2199, stock: 21, cat: 'Electronics', colors: ['White'], likes: 21, reviews: [], imgs: ['https://images.unsplash.com/photo-1557324232-b8917d3c3dcb?w=500', 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500'] },
+      { id: 4, sku: 'RBM-004', name: '20W Type-C to Lightning Fast Charging Cable', desc: 'ফাস্ট চার্জিং সাপোর্টেড ও শক্তপোক্ত কোটেড কেবল।', oldPrice: 890, price: 366, stock: 19, cat: 'Phones', colors: ['White'], likes: 9, reviews: [], imgs: ['https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500', 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=500'] },
+      { id: 5, sku: 'RBM-005', name: 'Classic Digital & Sport Wrist Watch', desc: 'ওয়াটার রেজিস্ট্যান্ট ডিজাইন ও আরামদায়ক স্ট্র্যাপসহ আধুনিক ঘড়ি।', oldPrice: 1450, price: 790, stock: 25, cat: 'Watches', colors: ['Black', 'Silver'], likes: 15, reviews: [], imgs: ['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500', 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500'] },
+      { id: 6, sku: 'RBM-006', name: 'Premium Cotton Hoodie & Streetwear Jacket', desc: 'শীত ও ক্যাজুয়াল লুকের জন্য সফট ও আরামদায়ক প্রিমিয়াম ফ্যাব্রিক।', oldPrice: 1850, price: 1120, stock: 18, cat: 'Fashion', colors: ['Charcoal', 'Navy'], likes: 24, reviews: [], imgs: ['https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500', 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500'] }
     ];
     let products = rawProducts.map((p, i) => ({
-      ...p, sku: p.sku || `RBM-00${i + 1}`, oldPrice: p.oldPrice || 0,
+      ...p, sku: p.sku || `RBM-00${i + 1}`, desc: p.desc || '', oldPrice: p.oldPrice || 0,
       stock: typeof p.stock === 'number' ? p.stock : 20, colors: Array.isArray(p.colors) ? p.colors : [],
       likes: p.likes || 0, reviews: Array.isArray(p.reviews) ? p.reviews : [],
-      imgs: Array.isArray(p.imgs) && p.imgs.length ? p.imgs : (p.img ? [p.img] : [])
+      imgs: Array.isArray(p.imgs) && p.imgs.length ? p.imgs : (p.img ? [p.img] : [FALLBACK_IMG])
     }));
 
     let wishIds = JSON.parse(localStorage.getItem('rbmWish') || '[]');
@@ -696,8 +960,177 @@
       avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
       addr: ''
     };
-    let cart = [], selectedCat = 'All', activeLeftCat = 'Groceries', accOrderTab = 'All', discOnly = false, flashOnly = false, orderFilter = 'All', msgFilter = 'All';
-    let currentModalProductId = null, currentImages = [], currentColors = [], currentImgIndex = 0;
+    let cart = JSON.parse(localStorage.getItem('rbmCart') || '[]');
+    let selectedCat = 'All', activeLeftCat = 'Groceries', accOrderTab = 'All', discOnly = false, flashOnly = false, orderFilter = 'All', msgFilter = 'All';
+    let currentModalProductId = null, currentImages = [], currentColors = [], currentImgIndex = 0, toastTimer = null, heroSlideIdx = 0;
+
+    function renderHeroSlide() {
+      const sl = HERO_SLIDES[heroSlideIdx % HERO_SLIDES.length];
+      const box = $('heroSlider');
+      if (!box || !sl) return;
+      box.classList.remove('slide-alt-1', 'slide-alt-2');
+      if (sl.cls) box.classList.add(sl.cls);
+      $('heroTitle').textContent = sl.title;
+      $('heroDesc').textContent = sl.desc;
+      $('heroCtaBtn').textContent = sl.cta;
+      if ($('heroImg')) $('heroImg').src = sl.img;
+      if ($('heroDots')) {
+        $('heroDots').innerHTML = HERO_SLIDES.map((_, idx) =>
+          `<button type="button" class="hero-dot ${idx === heroSlideIdx ? 'active' : ''}" onclick="goHeroSlide(${idx})" aria-label="Slide ${idx + 1}"></button>`
+        ).join('');
+      }
+    }
+    function goHeroSlide(idx) { heroSlideIdx = (idx + HERO_SLIDES.length) % HERO_SLIDES.length; renderHeroSlide(); }
+    function stepHeroSlide(step) { goHeroSlide(heroSlideIdx + step); }
+    function handleHeroCta() {
+      const sl = HERO_SLIDES[heroSlideIdx % HERO_SLIDES.length];
+      if (!sl) return toggleFlashTab();
+      if (sl.action === 'fashion') filterCat('Fashion');
+      else if (sl.action === 'discount') toggleDiscOnly();
+      else toggleFlashTab();
+    }
+    setInterval(() => {
+      if ($('home') && !$('home').classList.contains('hidden')) {
+        heroSlideIdx = (heroSlideIdx + 1) % HERO_SLIDES.length;
+        renderHeroSlide();
+      }
+    }, 4500);
+
+    function persistCart() {
+      try { localStorage.setItem('rbmCart', JSON.stringify(cart)); } catch (_) {}
+      if ($('cc')) $('cc').textContent = cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    function showToast(msg) {
+      const el = $('rbmToast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function playAlertTone() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(920, ctx.currentTime);
+        gain.gain.setValueAtTime(0.09, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.22);
+      } catch (_) {}
+    }
+
+    function triggerBrowserOrderNotif(order) {
+      try {
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification(`নতুন অর্ডার #${order.id}`, {
+            body: `${order.name} (${order.phone}) - ৳${order.total} [${order.thana}, ${order.district}]`
+          });
+        }
+      } catch (_) {}
+    }
+
+    function updateAdminNotifUI() {
+      const dot = $('adminNotifDot');
+      const banner = $('adminOrderBanner');
+      const bannerText = $('adminOrderBannerText');
+      const waBtn = $('bannerWaBtn');
+      if (dot) dot.classList.toggle('show', unackedOrders > 0);
+      if (banner) {
+        banner.classList.toggle('hidden', unackedOrders <= 0);
+        if (bannerText) bannerText.textContent = `🔔 নতুন ${unackedOrders}টি অর্ডার এসেছে! নিচে Order List চেক করুন।`;
+        if (waBtn) waBtn.classList.toggle('hidden', !latestOrderObj);
+      }
+    }
+
+    function ackAdminOrders() {
+      unackedOrders = 0;
+      localStorage.setItem('rbmUnackedOrders', '0');
+      updateAdminNotifUI();
+    }
+
+    function sendLatestOrderWa() {
+      if (latestOrderObj) sendOrderToWhatsApp(latestOrderObj);
+    }
+
+    function toggleWishlist(e, id) {
+      if (e) e.stopPropagation();
+      let added = false;
+      if (wishIds.includes(id)) wishIds = wishIds.filter(x => x !== id);
+      else { wishIds.push(id); added = true; }
+      localStorage.setItem('rbmWish', JSON.stringify(wishIds));
+      showToast(added ? '♥ উইশলিস্টে সেভ হয়েছে' : 'উইশলিস্ট থেকে সরানো হয়েছে');
+      render();
+      if (!$('wishlist').classList.contains('hidden')) drawWishlist();
+      if ($('accWishCount')) $('accWishCount').textContent = wishIds.length;
+    }
+
+    function buildVariantLabel(size, color) {
+      const s = (size || 'Free Size').trim();
+      const c = (color || '').trim();
+      if (!c || c === s || c === 'Free Size') return s;
+      return `${s} • ${c}`;
+    }
+
+    function shareProduct() {
+      const p = products.find(x => x.id === currentModalProductId);
+      if (!p) return;
+      const shareText = `${p.name} — ৳${p.price} (${storeCfg.name || 'RBM Online Shop'})`;
+      const shareUrl = window.location.href;
+      if (navigator.share) {
+        navigator.share({ title: p.name, text: shareText, url: shareUrl }).catch(() => {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(`${shareText} ${shareUrl}`).then(() => showToast('🔗 প্রোডাক্ট লিংক কপি হয়েছে')).catch(() => showToast(shareText));
+      } else {
+        showToast(shareText);
+      }
+    }
+
+    function orderOnWhatsApp() {
+      const p = products.find(x => x.id === currentModalProductId);
+      if (!p) return;
+      const qty = Math.min(20, Math.max(1, Number($('modalQty').value) || 1));
+      const variant = buildVariantLabel($('modalSize').value, getSelectedColorLabel());
+      let phone = (storeCfg.waPhone || storeCfg.phone || '01320806371').replace(/[^0-9]/g, '');
+      if (phone.startsWith('01') && phone.length === 11) phone = '88' + phone;
+      const msg = `হ্যালো ${storeCfg.name || 'RBM Online Shop'}, আমি এই পণ্যটি অর্ডার করতে চাই:\n• পণ্য: ${p.name}\n• SKU: ${p.sku}\n• ভ্যারিয়েন্ট: ${variant}\n• পরিমাণ: ${qty}\n• মোট মূল্য: ৳${p.price * qty}`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function sendOrderToWhatsApp(order) {
+      let phone = (storeCfg.waPhone || storeCfg.phone || '01320806371').replace(/[^0-9]/g, '');
+      if (phone.startsWith('01') && phone.length === 11) phone = '88' + phone;
+      const itemsText = (order.items || []).map(i => `- ${i.name} (${i.size}) x${i.qty} = ৳${i.price * i.qty}`).join('\n');
+      const payExtra = order.payment !== 'Cash on Delivery' ? `\nওয়ালেট/ট্রানজেকশন: ${order.bkashSender || ''} | TrxID: ${order.bkashTrx || ''}` : '';
+      const txt = `🔔 নতুন অর্ডার (${order.id})\nনাম: ${order.name}\nফোন: ${order.phone}\nজেলা/থানা: ${order.thana || ''}, ${order.district || ''}\nঠিকানা: ${order.address}\nপেমেন্ট: ${order.payment}${payExtra}\nআইটেম:\n${itemsText}\nমোট: ৳${order.total}`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+
+    function cancelCustomerOrder(orderId) {
+      if (!confirm('আপনি কি এই অর্ডারটি বাতিল করতে চান?')) return;
+      let orders = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
+      const target = orders.find(o => o.id === orderId);
+      if (!target || target.status !== 'New Order') return alert('শুধুমাত্র New Order অবস্থায় থাকা অর্ডার বাতিল করা যাবে।');
+      target.status = 'Cancelled';
+      if (Array.isArray(target.items)) {
+        target.items.forEach(item => {
+          const prod = products.find(p => p.name === item.name);
+          if (prod) prod.stock = (prod.stock || 0) + (item.qty || 1);
+        });
+        saveProducts();
+      }
+      localStorage.setItem('rbmOrders', JSON.stringify(orders));
+      render();
+      renderAccount();
+      showToast('অর্ডারটি বাতিল করা হয়েছে');
+    }
 
     function getAvgRating(p) {
       const revs = Array.isArray(p.reviews) ? p.reviews : [];
@@ -707,13 +1140,19 @@
     }
 
     function applyStoreCfg() {
-      const df = Number(storeCfg.dhakaFee) || 60, of = Number(storeCfg.outFee) || 120, ph = storeCfg.phone || '01320806371', sName = storeCfg.name || 'RBM Online Shop';
+      const df = Number(storeCfg.dhakaFee) || 60,
+            of = Number(storeCfg.outFee) || 120,
+            ph = storeCfg.phone || '01320806371',
+            wa = storeCfg.waPhone || ph,
+            sName = storeCfg.name || 'RBM Online Shop',
+            fb = storeCfg.fbUrl || 'https://facebook.com';
       $('brandName').textContent = sName;
       if ($('search')) $('search').placeholder = `Search in ${sName}...`;
       if ($('modalSellerName')) $('modalSellerName').textContent = sName;
       if ($('faqPhone')) $('faqPhone').textContent = ph;
       if ($('faqPhoneLink')) $('faqPhoneLink').href = `tel:${ph}`;
-      $('faqBkash').textContent = ph;
+      if ($('fbPageLink')) $('fbPageLink').href = fb;
+      $('faqBkash').textContent = `${ph} / WA: ${wa}`;
       $('bkashNumLabel').textContent = ph;
       $('bkashOptLabel').textContent = `bKash (${ph})`;
       $('zoneDhaka').value = String(df);
@@ -722,19 +1161,26 @@
       $('zoneOutside').textContent = `Outside Dhaka — Fee ৳${of}`;
       if ($('setName')) $('setName').value = sName;
       if ($('setPhone')) $('setPhone').value = ph;
+      if ($('setWaPhone')) $('setWaPhone').value = wa;
+      if ($('setAutoWa')) $('setAutoWa').value = storeCfg.autoWa || 'no';
       if ($('setDhakaFee')) $('setDhakaFee').value = df;
       if ($('setOutFee')) $('setOutFee').value = of;
+      if ($('setFbUrl')) $('setFbUrl').value = fb;
+      updateAdminNotifUI();
     }
 
     function saveStoreSettings() {
       storeCfg = {
         name: ($('setName').value || 'RBM Online Shop').trim(),
         phone: ($('setPhone').value || '01320806371').trim(),
+        waPhone: ($('setWaPhone').value || $('setPhone').value || '01320806371').trim(),
+        autoWa: ($('setAutoWa') && $('setAutoWa').value) || 'no',
         dhakaFee: Math.max(0, Number($('setDhakaFee').value) || 60),
-        outFee: Math.max(0, Number($('setOutFee').value) || 120)
+        outFee: Math.max(0, Number($('setOutFee').value) || 120),
+        fbUrl: ($('setFbUrl').value || 'https://facebook.com').trim()
       };
       localStorage.setItem('rbmStoreCfg', JSON.stringify(storeCfg));
-      applyStoreCfg(); onDistrictChange(); alert('সেটিংস সেভ হয়েছে।');
+      applyStoreCfg(); onDistrictChange(); showToast('সেটিংস সেভ হয়েছে');
     }
 
     function addCustomCategory() {
@@ -757,6 +1203,23 @@
         : '';
     }
 
+    function openPolicyModal(type) {
+      const titles = {
+        privacy: '🔒 Privacy Policy',
+        terms: '📜 Terms & Conditions',
+        refund: '↩️ Return & Refund Policy'
+      };
+      const bodies = {
+        privacy: 'আপনার নাম, মোবাইল নম্বর ও ডেলিভারি ঠিকানা শুধুমাত্র অর্ডার প্রসেসিং ও ডেলিভারির কাজে ব্যবহৃত হয়। কোনো তৃতীয় পক্ষের কাছে ব্যক্তিগত তথ্য বিক্রি করা হয় না।',
+        terms: 'অর্ডার কনফার্ম করার আগে পণ্যের সাইজ, কালার ও ঠিকানা যাচাই করুন। স্টক ও ডেলিভারি সময় এলাকাভেদে ১–৪ কর্মদিবস হতে পারে।',
+        refund: 'পণ্য হাতে পাওয়ার পর ত্রুটিপূর্ণ, ক্ষতিগ্রস্ত বা ভুল আইটেম পেলে ডেলিভারি ম্যানের সামনে অথবা ৭ দিনের মধ্যে সাপোর্টে যোগাযোগ করে রিটার্ন/রিপ্লেসমেন্টের জন্য আবেদন করা যাবে।'
+      };
+      $('policyTitle').textContent = titles[type] || 'Policy';
+      $('policyBody').textContent = bodies[type] || '';
+      $('rbmPolicyModal').classList.add('active');
+    }
+    function closePolicyModal() { $('rbmPolicyModal').classList.remove('active'); }
+
     let remainingSec = 3 * 3600 + 45 * 60 + 12;
     setInterval(() => {
       remainingSec = remainingSec > 0 ? remainingSec - 1 : 3 * 3600;
@@ -768,12 +1231,12 @@
 
     function saveProducts() {
       try { localStorage.setItem('rbmProducts', JSON.stringify(products)); return true; }
-      catch (e) { alert('Storage is full. Please use smaller images.'); return false; }
+      catch (e) { alert('Storage is full. Please use smaller images or Image URL.'); return false; }
     }
 
     function initLocations() {
       const distSelect = $('district'), districts = Object.keys(BD_LOCATIONS);
-      distSelect.innerHTML = '<option value="">-- Select District --</option>' + districts.map(d => `<option value="${escapeHTML(d)}">${escapeHTML(d)}</option>`).join('');
+      distSelect.innerHTML = '<option value="">-- Select District (৬৪ জেলা) --</option>' + districts.map(d => `<option value="${escapeHTML(d)}">${escapeHTML(d)}</option>`).join('');
       $('quickDistricts').innerHTML = districts.map(d => `<button type="button" class="chip-btn" data-dist="${escapeHTML(d)}" onclick="pickDistrict('${escapeHTML(d)}')">${escapeHTML(d)}</button>`).join('');
     }
     function pickDistrict(dist) { $('district').value = dist; onDistrictChange(); }
@@ -854,12 +1317,16 @@
     function toggleFlashTab() { flashOnly = !flashOnly; $('secHeading').textContent = flashOnly ? '⚡ Flash Deals' : "Deals you can't miss"; render(); }
 
     function productCardHTML(p) {
-      const mainImg = (p.imgs && p.imgs[0]) || p.img || '';
+      const mainImg = (p.imgs && p.imgs[0]) || p.img || FALLBACK_IMG;
       const hasDisc = p.oldPrice > p.price, discPct = hasDisc ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
       const rt = getAvgRating(p);
+      const isWished = wishIds.includes(p.id);
       return `
         <article class="p-card" onclick="openProductModal(${p.id})">
-          <div class="p-img"><img src="${mainImg}" alt=""></div>
+          <div class="p-img">
+            <button type="button" class="wish-heart-btn ${isWished ? 'active' : ''}" title="Wishlist" onclick="toggleWishlist(event, ${p.id})">${isWished ? '♥' : '♡'}</button>
+            <img src="${mainImg}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" alt="">
+          </div>
           <div class="p-body">
             <span class="v-badge">✔ Verified</span>
             <div class="p-name">${escapeHTML(p.name)}</div>
@@ -883,7 +1350,7 @@
 
       let list = products.filter(p =>
         (selectedCat === 'All' || p.cat === selectedCat) &&
-        (p.name.toLowerCase().includes(q) || (p.sku || '').toLowerCase().includes(q)) &&
+        (p.name.toLowerCase().includes(q) || (p.sku || '').toLowerCase().includes(q) || (p.desc || '').toLowerCase().includes(q)) &&
         (!discOnly || p.oldPrice > p.price) &&
         (!flashOnly || p.oldPrice > p.price || p.stock <= 5)
       );
@@ -906,7 +1373,7 @@
       $('recentWrap').classList.toggle('hidden', !items.length);
       $('recentList').innerHTML = items.map(p => `
         <div class="q-card" style="min-width:110px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px;" onclick="openProductModal(${p.id})">
-          <img src="${(p.imgs && p.imgs[0]) || p.img || ''}" style="width:100%;height:62px;object-fit:contain;" alt="">
+          <img src="${(p.imgs && p.imgs[0]) || p.img || FALLBACK_IMG}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" style="width:100%;height:62px;object-fit:contain;" alt="">
           <span style="margin-top:4px;">${escapeHTML(p.name.slice(0, 16))}</span>
           <b style="color:var(--pink);font-size:12px;">৳${p.price}</b>
         </div>`).join('');
@@ -925,7 +1392,7 @@
 
       $('rbmImgWrap').classList.remove('zoomed');
       currentModalProductId = p.id;
-      currentImages = (p.imgs && p.imgs.length) ? p.imgs : (p.img ? [p.img] : []);
+      currentImages = (p.imgs && p.imgs.length) ? p.imgs : (p.img ? [p.img] : [FALLBACK_IMG]);
       currentColors = Array.isArray(p.colors) && p.colors.length ? p.colors : ['Color-# 01 Bright White'];
       currentImgIndex = 0;
 
@@ -938,6 +1405,14 @@
       $('rbmModalOldPrice').textContent = hasDisc ? '৳' + p.oldPrice : '';
       $('rbmModalDisc').textContent = hasDisc ? `-${Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100)}%` : '';
       $('rbmModalStock').innerHTML = p.stock > 0 ? `<span style="color:var(--teal);font-size:12px;font-weight:700;">In Stock: ${p.stock} pcs</span>` : `<span style="color:#dc2626;font-size:12px;font-weight:700;">Out of Stock</span>`;
+      if ($('rbmModalDesc')) {
+        if (p.desc && p.desc.trim()) {
+          $('rbmModalDesc').classList.remove('hidden');
+          $('rbmModalDesc').innerHTML = `<b>বিবরণ:</b> ${escapeHTML(p.desc)}`;
+        } else {
+          $('rbmModalDesc').classList.add('hidden');
+        }
+      }
       $('modalQty').value = 1; $('modalSize').value = 'Free Size';
 
       const hasMany = currentImages.length > 1;
@@ -948,7 +1423,7 @@
     }
 
     function renderReviews(p) {
-      $('modalReviews').innerHTML = (p.reviews || []).map(r => `<div class="review-box"><b>${escapeHTML(r.user)}</b> — ${'★'.repeat(r.rating)}<br>${escapeHTML(r.text)}</div>`).join('') || '<p class="muted">No reviews yet</p>';
+      $('modalReviews').innerHTML = (p.reviews || []).map(r => `<div class="review-box"><b>${escapeHTML(r.user)}</b><span class="verified-buyer-pill">✓ Verified Buyer</span> — ${'★'.repeat(r.rating)}<br>${escapeHTML(r.text)}</div>`).join('') || '<p class="muted">No reviews yet</p>';
     }
 
     function addReview() {
@@ -957,14 +1432,14 @@
       if (!p || !text) return alert('রিভিউ লিখুন।');
       p.reviews = p.reviews || [];
       p.reviews.unshift({ user: currentUser ? currentUser.name : 'Md rifat Mia', rating, text });
-      saveProducts(); $('revText').value = ''; renderReviews(p); render();
+      saveProducts(); $('revText').value = ''; renderReviews(p); render(); showToast('রিভিউ পোস্ট হয়েছে');
     }
 
     function renderModalGallery() {
-      $('rbmModalImg').src = currentImages[currentImgIndex] || '';
+      $('rbmModalImg').src = currentImages[currentImgIndex] || FALLBACK_IMG;
       $('rbmImgCounter').textContent = `${currentImgIndex + 1}/${Math.max(currentImages.length, 1)}`;
       $('rbmThumbs').innerHTML = currentImages.length > 1
-        ? currentImages.map((src, idx) => `<img src="${src}" class="rbm-thumb ${idx === currentImgIndex ? 'active' : ''}" onclick="selectSlide(${idx})">`).join('')
+        ? currentImages.map((src, idx) => `<img src="${src}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" class="rbm-thumb ${idx === currentImgIndex ? 'active' : ''}" onclick="selectSlide(${idx})">`).join('')
         : '';
       $('rbmSwatches').innerHTML = currentColors.map((col, idx) => {
         const targetIdx = idx < currentImages.length ? idx : currentImgIndex;
@@ -979,12 +1454,12 @@
 
     $('rbmModalAddBtn').addEventListener('click', function () {
       let q = Math.min(20, Math.max(1, Number($('modalQty').value) || 1));
-      if (currentModalProductId !== null) addCart(currentModalProductId, q, getSelectedColorLabel());
+      if (currentModalProductId !== null) addCart(currentModalProductId, q, buildVariantLabel($('modalSize').value, getSelectedColorLabel()));
       rbmCloseModal();
     });
     $('rbmModalOrderBtn').addEventListener('click', function () {
       let q = Math.min(20, Math.max(1, Number($('modalQty').value) || 1));
-      if (currentModalProductId !== null) addCart(currentModalProductId, q, getSelectedColorLabel());
+      if (currentModalProductId !== null) addCart(currentModalProductId, q, buildVariantLabel($('modalSize').value, getSelectedColorLabel()));
       rbmCloseModal(); show('checkout');
     });
 
@@ -997,17 +1472,18 @@
       let maxAllowed = Math.min(20, p.stock), x = cart.find(i => i.id === id && i.size === size);
       if (x) x.qty = Math.min(maxAllowed, x.qty + qty);
       else cart.push({ ...p, size, qty: Math.min(maxAllowed, qty) });
-      $('cc').textContent = cart.reduce((s, i) => s + i.qty, 0);
+      persistCart();
+      showToast('🛒 কার্টে যোগ হয়েছে');
     }
 
     function changeCartQty(idx, delta) {
       let x = cart[idx]; if (!x) return;
       x.qty = Math.min(Math.min(20, x.stock || 20), Math.max(0, x.qty + delta));
       if (x.qty === 0) cart.splice(idx, 1);
-      $('cc').textContent = cart.reduce((s, i) => s + i.qty, 0); drawCart();
+      persistCart(); drawCart();
     }
-    function removeCartItem(idx) { cart.splice(idx, 1); $('cc').textContent = cart.reduce((s, i) => s + i.qty, 0); drawCart(); }
-    function clearCart() { if (!cart.length) return; cart = []; $('cc').textContent = '0'; drawCart(); }
+    function removeCartItem(idx) { cart.splice(idx, 1); persistCart(); drawCart(); }
+    function clearCart() { if (!cart.length) return; cart = []; persistCart(); drawCart(); showToast('কার্ট খালি করা হয়েছে'); }
     function subtotal() { return cart.reduce((s, x) => s + x.price * x.qty, 0); }
 
     function drawCart() {
@@ -1055,13 +1531,13 @@
         addr: (currentUser && currentUser.addr) || ''
       };
       localStorage.setItem('rbmUser', JSON.stringify(currentUser));
-      renderAccount();
+      renderAccount(); showToast('একাউন্ট সেভ হয়েছে');
     }
     function saveProfileAddr() {
       if (!currentUser) return;
       currentUser.addr = $('profAddr').value.trim();
       localStorage.setItem('rbmUser', JSON.stringify(currentUser));
-      alert('ঠিকানা সেভ হয়েছে।');
+      showToast('ঠিকানা সেভ হয়েছে');
     }
     function customerLogout() {
       currentUser = null;
@@ -1082,14 +1558,42 @@
       let o = (JSON.parse(localStorage.getItem('rbmOrders') || '[]')).find(x => x.id === orderId);
       if (!o) return;
       const win = window.open('', '_blank');
-      win.document.write(`<h3>${escapeHTML(storeCfg.name || 'RBM Online Shop')} Invoice (${o.id})</h3><p>Name: ${escapeHTML(o.name)} | Phone: ${escapeHTML(o.phone)}<br>Address: ${escapeHTML(o.address)}<br>Total: <b>৳${o.total}</b> (${escapeHTML(o.payment)})</p>`);
+      if (!win) return alert('পপ-আপ ব্লক করা আছে; অনুগ্রহ করে পপ-আপ চালু করুন।');
+      const itemsRows = (o.items || []).map(i =>
+        `<tr><td style="padding:6px;border-bottom:1px solid #e5e7eb;">${escapeHTML(i.name)} (${escapeHTML(i.size || 'Free Size')})</td><td style="padding:6px;border-bottom:1px solid #e5e7eb;text-align:center;">${i.qty}</td><td style="padding:6px;border-bottom:1px solid #e5e7eb;text-align:right;">৳${i.price}</td><td style="padding:6px;border-bottom:1px solid #e5e7eb;text-align:right;">৳${i.price * i.qty}</td></tr>`
+      ).join('');
+      win.document.write(`
+        <!doctype html><html><head><title>Invoice #${escapeHTML(o.id)}</title>
+        <style>body{font-family:Arial,sans-serif;padding:24px;color:#111;max-width:700px;margin:auto;}table{width:100%;border-collapse:collapse;margin-top:12px;}th{text-align:left;background:#f3f4f6;padding:8px;border-bottom:2px solid #d1d5db;}</style></head>
+        <body>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #111;padding-bottom:12px;">
+            <div><h2 style="margin:0;">${escapeHTML(storeCfg.name || 'RBM Online Shop')}</h2><div>Phone: ${escapeHTML(storeCfg.phone || '01320806371')}</div></div>
+            <div style="text-align:right;"><b>INVOICE</b><br>Order #: ${escapeHTML(o.id)}<br>Date: ${escapeHTML(o.created || '')}<br>Status: ${escapeHTML(o.status)}</div>
+          </div>
+          <p style="margin-top:12px;"><b>Customer:</b> ${escapeHTML(o.name)} (${escapeHTML(o.phone)})<br><b>Address:</b> ${escapeHTML(o.address)}<br><b>Payment:</b> ${escapeHTML(o.payment)}</p>
+          <table><thead><tr><th>Item</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Unit</th><th style="text-align:right;">Total</th></tr></thead><tbody>${itemsRows}</tbody></table>
+          <div style="margin-top:14px;text-align:right;line-height:1.7;">
+            Subtotal: ৳${o.subtotal || o.total}<br>
+            Discount: -৳${o.discount || 0}<br>
+            Delivery Fee: ৳${o.delivery || 0}<br>
+            <strong style="font-size:16px;">Grand Total: ৳${o.total}</strong>
+          </div>
+        </body></html>`);
+      win.document.close();
       win.print();
     }
 
     function renderLastOrderSlip(order) {
       if (!order || !$('lastOrderSlip')) return;
       $('lastOrderSlip').classList.remove('hidden');
-      $('lastOrderSlip').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div><b style="color:#166534;">Order Placed — ${order.id}</b><br><span class="muted">Total: <b>৳${order.total}</b></span></div><button class="btn light" onclick="printInvoice('${order.id}')">Receipt</button></div>`;
+      $('lastOrderSlip').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div><b style="color:#166534;">🔔 Order Placed — ${escapeHTML(order.id)}</b><br><span class="muted">Total: <b>৳${order.total}</b> • ${escapeHTML(order.payment)} • ${escapeHTML(order.thana || '')}, ${escapeHTML(order.district || '')}</span></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-wa" onclick='sendOrderToWhatsApp(${JSON.stringify(order).replace(/'/g, "&#39;")})'>📲 WhatsApp Notify</button>
+            <button class="btn light" onclick="printInvoice('${escapeHTML(order.id)}')">🖨️ Invoice</button>
+          </div>
+        </div>`;
     }
 
     function filterAccountOrders(tab) {
@@ -1108,23 +1612,6 @@
       if ($('profAddr')) $('profAddr').value = currentUser.addr || '';
 
       let allOrders = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
-      if (!allOrders.length) {
-        allOrders = [{
-          id: '26110454025890',
-          status: 'Cancelled',
-          payment: 'Cash on Delivery',
-          total: 227,
-          seller: storeCfg.name || 'RBM Online Shop',
-          items: [{
-            name: 'Airpods_Pro Tws Bluetooth Headphone - Lenovo',
-            size: 'Color-# 01 Bright White',
-            price: 227,
-            qty: 1,
-            img: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=200'
-          }]
-        }];
-      }
-
       const cancelCount = allOrders.filter(o => o.status === 'Cancelled').length;
       if ($('accCancelBadge')) $('accCancelBadge').textContent = cancelCount;
 
@@ -1135,10 +1622,11 @@
       else if (accOrderTab === 'To Review' || accOrderTab === 'My Returns') filtered = allOrders.filter(o => o.status === 'Delivered');
       else if (accOrderTab === 'Cancelled') filtered = allOrders.filter(o => o.status === 'Cancelled');
 
-      $('myOrders').innerHTML = filtered.slice(0, 2).map(o => {
-        const firstItem = (o.items && o.items[0]) || { name: 'Product', size: 'Free Size', price: o.total, qty: 1, img: '' };
+      $('myOrders').innerHTML = filtered.slice(0, 5).map(o => {
+        const firstItem = (o.items && o.items[0]) || { name: 'Product', size: 'Free Size', price: o.total, qty: 1, img: FALLBACK_IMG };
         const badgeBg = o.status === 'Cancelled' ? '#fbd5d5' : '#dcfce7';
         const badgeColor = o.status === 'Cancelled' ? '#c81e1e' : '#166534';
+        const canCancel = o.status === 'New Order';
         return `
           <div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -1146,7 +1634,7 @@
               <span style="background:${badgeBg};color:${badgeColor};font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;">${escapeHTML(o.status)}</span>
             </div>
             <div style="display:flex;gap:12px;align-items:flex-start;">
-              <img src="${firstItem.img || 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=200'}" alt="" style="width:68px;height:68px;object-fit:contain;border:1px solid #f3f4f6;border-radius:8px;padding:4px;flex-shrink:0;">
+              <img src="${firstItem.img || FALLBACK_IMG}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" alt="" style="width:68px;height:68px;object-fit:contain;border:1px solid #f3f4f6;border-radius:8px;padding:4px;flex-shrink:0;">
               <div style="flex:1;min-width:0;">
                 <div style="font-size:13px;font-weight:600;color:#111827;line-height:1.35;">${escapeHTML(firstItem.name)}</div>
                 <div style="display:inline-block;background:#f3f4f6;color:#4b5563;font-size:11px;padding:2px 8px;border-radius:4px;margin:5px 0;">${escapeHTML(firstItem.size || 'Free Size')}</div>
@@ -1154,6 +1642,10 @@
                 <div style="font-size:14px;font-weight:800;color:var(--pink);margin-top:2px;">৳${o.total}</div>
                 <div style="font-size:12px;color:#1f2937;margin-top:4px;">Seller Name: ${escapeHTML(o.seller || storeCfg.name || 'RBM Online Shop')}</div>
               </div>
+            </div>
+            <div style="margin-top:10px;display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;">
+              <button type="button" class="btn light" style="padding:6px 10px;font-size:11px;" onclick="printInvoice('${o.id}')">🖨️ Invoice</button>
+              ${canCancel ? `<button type="button" class="btn danger" style="padding:6px 12px;font-size:11px;" onclick="cancelCustomerOrder('${o.id}')">Cancel Order</button>` : ''}
             </div>
           </div>`;
       }).join('') || `<div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;" class="muted">No ${escapeHTML(accOrderTab)} orders found.</div>`;
@@ -1182,7 +1674,7 @@
       let msgs = JSON.parse(localStorage.getItem('rbmMsgs') || '[]');
       msgs.unshift({ id: 'M' + Date.now(), name, contact, topic, text, reply: '', time: new Date().toLocaleString('en-BD') });
       localStorage.setItem('rbmMsgs', JSON.stringify(msgs));
-      $('msgText').value = ''; renderMessagesPane(); alert('মেসেজ পাঠানো হয়েছে।');
+      $('msgText').value = ''; renderMessagesPane(); showToast('মেসেজ পাঠানো হয়েছে');
     }
 
     function placeOrder() {
@@ -1201,19 +1693,36 @@
       let order = {
         id: String(Date.now()), name, phone, district, thana, address: `${detailAddr}, ${thana}, ${district}`,
         seller: storeCfg.name || 'RBM Online Shop',
-        items: cart.map(x => ({ name: x.name, size: x.size, price: x.price, qty: x.qty, img: (x.imgs && x.imgs[0]) || x.img || '' })),
+        items: cart.map(x => ({ name: x.name, size: x.size, price: x.price, qty: x.qty, img: (x.imgs && x.imgs[0]) || x.img || FALLBACK_IMG })),
         subtotal: sub, discount: disc, delivery, total: Math.max(0, sub - disc) + delivery,
         payment, bkashSender, bkashTrx, status: 'New Order', created: new Date().toLocaleString('en-BD')
       };
       let orders = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
       orders.unshift(order); localStorage.setItem('rbmOrders', JSON.stringify(orders));
-      renderLastOrderSlip(order); alert('অর্ডার সফল হয়েছে! Order No: ' + order.id);
-      cart = []; $('cc').textContent = '0'; render(); show('home');
+
+      latestOrderObj = order;
+      localStorage.setItem('rbmLatestOrder', JSON.stringify(order));
+      unackedOrders += 1;
+      localStorage.setItem('rbmUnackedOrders', String(unackedOrders));
+      updateAdminNotifUI();
+      playAlertTone();
+      triggerBrowserOrderNotif(order);
+
+      renderLastOrderSlip(order);
+      showToast(`🔔 নতুন অর্ডার #${order.id} • WhatsApp নোটিফিকেশন প্রস্তুত`);
+      cart = []; persistCart(); render(); show('home');
+
+      if (storeCfg.autoWa === 'yes') {
+        setTimeout(() => sendOrderToWhatsApp(order), 350);
+      }
     }
 
     function login() {
       if ($('pin').value === '2468') {
         sessionStorage.rbmAdmin = 'yes'; $('adminarea').classList.remove('hidden');
+        if ('Notification' in window && Notification.permission === 'default') {
+          Notification.requestPermission().catch(() => {});
+        }
         applyStoreCfg(); drawExtraCats(); drawAdminStats(); drawStorageMeter(); drawAdminProducts(); drawOrders(); drawAdminMsgs();
       } else alert('Incorrect PIN');
     }
@@ -1231,18 +1740,30 @@
 
     function addProduct() {
       let name = $('pname').value.trim(), sku = ($('psku').value || '').trim() || ('RBM-' + String(Date.now()).slice(-4));
+      let desc = ($('pdesc') && $('pdesc').value || '').trim();
       let oldPrice = Number($('pold').value) || 0, price = Number($('pprice').value), stock = Number($('pstock').value) || 0, cat = $('pcat').value.trim();
       let colors = ($('pcolors').value || '').split(',').map(s => s.trim()).filter(Boolean);
+      let urlImgs = ($('pimgurl').value || '').split(',').map(s => s.trim()).filter(Boolean);
       let files = Array.from($('photo').files || []);
-      if (!name || price <= 0 || !cat || !files.length) return alert('নাম, দাম, ক্যাটাগরি এবং ছবি দিন।');
+      if (!name || price <= 0 || !cat || (!files.length && !urlImgs.length)) return alert('নাম, দাম, ক্যাটাগরি এবং ছবি বা ছবির লিংক দিন।');
       if (files.some(f => f.size > 1000000)) return alert('প্রতিটি ছবি ১ মেগাবাইটের কম রাখুন।');
-      Promise.all(files.map(file => new Promise((resolve, reject) => {
-        const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(file);
-      }))).then(imgs => {
-        products.unshift({ id: Date.now(), sku, name, oldPrice, price, stock, cat, colors, likes: 0, reviews: [], imgs, img: imgs[0] });
-        if (saveProducts()) { render(); drawAdminProducts(); drawAdminStats(); drawStorageMeter(); alert('Product added.'); }
-        else products.shift();
-      });
+
+      const finishAdd = (imgs) => {
+        if (!imgs.length) return alert('অন্তত একটি ছবি প্রয়োজন।');
+        products.unshift({ id: Date.now(), sku, name, desc, oldPrice, price, stock, cat, colors, likes: 0, reviews: [], imgs, img: imgs[0] });
+        if (saveProducts()) {
+          $('pname').value = ''; $('pdesc').value = ''; $('pold').value = ''; $('pprice').value = ''; $('pcolors').value = ''; $('pimgurl').value = ''; $('photo').value = '';
+          render(); drawAdminProducts(); drawAdminStats(); drawStorageMeter(); showToast('নতুন প্রোডাক্ট যোগ হয়েছে');
+        } else products.shift();
+      };
+
+      if (files.length) {
+        Promise.all(files.map(file => new Promise((resolve, reject) => {
+          const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(file);
+        }))).then(fileImgs => finishAdd([...urlImgs, ...fileImgs]));
+      } else {
+        finishAdd(urlImgs);
+      }
     }
 
     function drawAdminProducts() {
@@ -1257,10 +1778,38 @@
     }
     function editProduct(id) {
       let p = products.find(x => x.id === id); if (!p) return;
-      let newPrice = Number(prompt('নতুন দাম:', p.price)), newStock = Number(prompt('নতুন স্টক:', p.stock));
-      if (!isNaN(newPrice) && newPrice > 0) p.price = newPrice;
-      if (!isNaN(newStock) && newStock >= 0) p.stock = newStock;
-      saveProducts(); render(); drawAdminProducts(); drawAdminStats();
+      $('editProdId').value = p.id;
+      $('editName').value = p.name || '';
+      $('editSku').value = p.sku || '';
+      $('editCat').value = p.cat || '';
+      $('editOldPrice').value = p.oldPrice || 0;
+      $('editPrice').value = p.price || 1;
+      $('editStock').value = p.stock || 0;
+      $('editColors').value = Array.isArray(p.colors) ? p.colors.join(', ') : '';
+      $('editDesc').value = p.desc || '';
+      $('rbmEditModal').classList.add('active');
+    }
+    function closeEditModal() { $('rbmEditModal').classList.remove('active'); }
+    function saveEditedProduct() {
+      const id = Number($('editProdId').value);
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const name = $('editName').value.trim();
+      const price = Number($('editPrice').value);
+      const cat = $('editCat').value.trim();
+      if (!name || isNaN(price) || price <= 0 || !cat) return alert('নাম, সঠিক অফার দাম এবং ক্যাটাগরি দিন।');
+      p.name = name;
+      p.sku = $('editSku').value.trim() || p.sku;
+      p.cat = cat;
+      p.oldPrice = Math.max(0, Number($('editOldPrice').value) || 0);
+      p.price = price;
+      p.stock = Math.max(0, Number($('editStock').value) || 0);
+      p.colors = ($('editColors').value || '').split(',').map(s => s.trim()).filter(Boolean);
+      p.desc = $('editDesc').value.trim();
+      saveProducts();
+      closeEditModal();
+      render(); drawAdminProducts(); drawAdminStats();
+      showToast('প্রোডাক্ট আপডেট হয়েছে');
     }
     function deleteProduct(id) {
       if (!confirm('এই পণ্যটি ডিলিট করবেন?')) return;
@@ -1287,7 +1836,7 @@
     function updateOrderStatus(id, status) {
       let orders = JSON.parse(localStorage.getItem('rbmOrders') || '[]'), o = orders.find(x => x.id === id);
       if (o) o.status = status;
-      localStorage.setItem('rbmOrders', JSON.stringify(orders)); drawOrders(); drawAdminStats();
+      localStorage.setItem('rbmOrders', JSON.stringify(orders)); drawOrders(); drawAdminStats(); showToast(`Status: ${status}`);
     }
     function drawOrders() {
       let a = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
@@ -1297,8 +1846,11 @@
       $('orders').innerHTML = a.map(o => `
         <div class="summary">
           <b>Order No : ${escapeHTML(o.id)}</b> <span class="status-pill status-${o.status.split(' ')[0]}">${escapeHTML(o.status)}</span><br>
-          ${escapeHTML(o.name)} | ${escapeHTML(o.phone)} | Total: ৳${o.total} (${escapeHTML(o.payment)})
+          ${escapeHTML(o.name)} | ${escapeHTML(o.phone)} | Total: ৳${o.total} (${escapeHTML(o.payment)})<br>
+          <span class="muted">Location: ${escapeHTML(o.address || '')}</span>
           <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+            <button class="btn btn-wa" onclick='sendOrderToWhatsApp(${JSON.stringify(o).replace(/'/g, "&#39;")})'>📲 WhatsApp</button>
+            <button class="btn light" onclick="printInvoice('${o.id}')">🖨️ Invoice</button>
             <button class="btn success" onclick="updateOrderStatus('${o.id}','Confirmed')">Confirm</button>
             <button class="btn info" onclick="updateOrderStatus('${o.id}','Shipped')">Shipped</button>
             <button class="btn success" onclick="updateOrderStatus('${o.id}','Delivered')">Delivered</button>
@@ -1346,7 +1898,7 @@
     function saveAdminReply(idx) {
       let msgs = JSON.parse(localStorage.getItem('rbmMsgs') || '[]'), val = $(`repInput_${idx}`).value.trim();
       if (!msgs[idx] || !val) return;
-      msgs[idx].reply = val; localStorage.setItem('rbmMsgs', JSON.stringify(msgs)); drawAdminMsgs();
+      msgs[idx].reply = val; localStorage.setItem('rbmMsgs', JSON.stringify(msgs)); drawAdminMsgs(); showToast('রিপ্লাই সেভ হয়েছে');
     }
 
     function exportBackup() {
@@ -1364,7 +1916,7 @@
       } catch (e) { alert('সঠিক JSON দিন।'); }
     }
 
-    applyStoreCfg(); initLocations(); renderAccount(); render();
+    renderHeroSlide(); applyStoreCfg(); initLocations(); persistCart(); renderAccount(); render();
   </script>
 </body>
   </html>
