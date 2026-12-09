@@ -11,10 +11,10 @@
   <title>RBM Online Shop</title>
   <style>
     :root {
-      --teal: #007b8a;
-      --teal-soft: #e5f4f6;
-      --pink: #e61e6c;
-      --pink-dark: #c41358;
+      --teal: #ea580c;
+      --teal-soft: #fff7ed;
+      --pink: #ea580c;
+      --pink-dark: #c2410c;
       --bg: #f5f6f8;
       --line: #e5e7eb;
       --ink: #111827;
@@ -28,7 +28,7 @@
     .hdr-top { max-width: 1120px; margin: auto; padding: 8px 12px 4px; display: flex; align-items: center; gap: 8px; }
     .search-box {
       flex: 1; display: flex; align-items: center; gap: 6px;
-      background: #f3f4f6; border: 1.5px solid #2b8a98; border-radius: 999px; padding: 4px 10px;
+      background: #f3f4f6; border: 1.5px solid #ea580c; border-radius: 999px; padding: 4px 10px;
     }
     .search-box .brand-tag { font-size: 11px; font-weight: 800; color: var(--teal); white-space: nowrap; cursor: pointer; }
     .search-box input { flex: 1; border: 0; background: transparent; outline: none; font-size: 13px; padding: 4px; }
@@ -43,7 +43,7 @@
       border: 0; background: transparent; padding: 8px 2px; font-size: 13px; font-weight: 600;
       color: #4b5563; cursor: pointer; white-space: nowrap; border-bottom: 2.5px solid transparent;
     }
-    .cat-bar button.active { color: #111827; font-weight: 800; border-bottom-color: #111827; }
+    .cat-bar button.active { color: var(--pink-dark); font-weight: 800; border-bottom-color: var(--pink); }
 
     .wrap { max-width: 1120px; margin: auto; padding: 10px 12px; }
     .hidden { display: none !important; }
@@ -51,12 +51,12 @@
     /* Hero Slider */
     .hero-slider {
       position: relative; border-radius: 14px; overflow: hidden; margin-bottom: 10px;
-      background: linear-gradient(110deg, #006d77 0%, #0096c7 55%, #48cae4 100%);
+      background: linear-gradient(110deg, #9a3412 0%, #ea580c 55%, #fb923c 100%);
       color: #fff; padding: 16px 16px 26px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
       transition: background 0.35s ease;
     }
-    .hero-slider.slide-alt-1 { background: linear-gradient(110deg, #831843 0%, #db2777 55%, #f472b6 100%); }
-    .hero-slider.slide-alt-2 { background: linear-gradient(110deg, #065f46 0%, #0d9488 55%, #2dd4bf 100%); }
+    .hero-slider.slide-alt-1 { background: linear-gradient(110deg, #7c2d12 0%, #c2410c 55%, #f97316 100%); }
+    .hero-slider.slide-alt-2 { background: linear-gradient(110deg, #854d0e 0%, #d97706 55%, #fbbf24 100%); }
     .hero-slider h1 { margin: 0 0 4px; font-size: 20px; }
     .hero-slider p { margin: 0 0 10px; font-size: 12px; opacity: 0.96; }
     .hero-right { display: flex; flex-direction: column; align-items: center; gap: 6px; }
@@ -91,7 +91,7 @@
 
     /* Mega Banner & Featured Brands */
     .mega-strip {
-      background: linear-gradient(90deg, #fce7f3, #e0f2fe); border: 1px solid #fbcfe8;
+      background: linear-gradient(90deg, #ffedd5, #fef3c7); border: 1px solid #fed7aa;
       border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
       display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; cursor: pointer;
     }
@@ -99,7 +99,7 @@
     .brands-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
     .brand-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; cursor: pointer; }
     .brand-card b { display: block; font-size: 13px; margin-bottom: 3px; }
-    .brand-tag { display: inline-block; background: #fee2e2; color: #b91c1c; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
+    .brand-tag { display: inline-block; background: #ffedd5; color: #c2410c; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
 
     /* Deals You Can't Miss 2-Column Grid */
     .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -113,7 +113,7 @@
       background: rgba(255,255,255,0.92); color: #6b7280; font-size: 15px;
       display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
-    .wish-heart-btn.active { color: var(--pink); border-color: #fbcfe8; background: #fdf2f8; }
+    .wish-heart-btn.active { color: var(--pink); border-color: #fed7aa; background: #fff7ed; }
     .p-body { padding: 8px; }
     .v-badge { display: inline-block; background: #111827; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; margin-bottom: 4px; }
     .p-name { font-size: 12px; font-weight: 600; color: #111827; line-height: 1.3; height: 32px; overflow: hidden; margin-bottom: 4px; }
@@ -122,9 +122,12 @@
     .p-now { color: var(--pink); font-weight: 800; font-size: 14px; }
     .p-was { color: #9ca3af; font-size: 10px; text-decoration: line-through; }
     .p-off { color: var(--pink); font-size: 10px; font-weight: 700; }
-    .p-del { font-size: 10px; color: #6b7280; font-weight: 600; margin: 3px 0 7px; }
+    .p-del { font-size: 10px; color: #6b7280; font-weight: 600; margin: 3px 0 6px; }
+    .p-actions { display: grid; gap: 5px; }
     .p-add-btn { width: 100%; padding: 6px; border-radius: 6px; border: 1.5px solid var(--teal); background: #fff; color: var(--teal); font-weight: 700; font-size: 12px; cursor: pointer; }
     .p-add-btn:hover { background: var(--teal-soft); }
+    .p-wa-btn { width: 100%; padding: 6px; border-radius: 6px; border: 0; background: #16a34a; color: #fff; font-weight: 700; font-size: 11px; cursor: pointer; }
+    .p-wa-btn:hover { background: #15803d; }
 
     /* Categories Split Layout */
     .cat-split { display: grid; grid-template-columns: 102px 1fr; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; min-height: 360px; }
@@ -139,9 +142,11 @@
     /* Panels, Buttons, Orders & Account */
     .panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin: 10px 0; }
     .btn { padding: 9px 14px; border: 0; border-radius: 8px; background: var(--pink); color: #fff; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .btn:hover { background: var(--pink-dark); }
     .btn-teal { background: var(--teal); color: #fff; }
     .btn-wa { background: #16a34a; color: #fff; }
     .light { background: #fff; color: #374151; border: 1px solid var(--line); }
+    .light:hover { background: #f9fafb; }
     .danger { background: #dc2626; color: #fff; }
     .success { background: #16a34a; color: #fff; }
     .info { background: #0284c7; color: #fff; }
@@ -152,6 +157,10 @@
     .muted { color: var(--muted); font-size: 12px; }
     .summary { background: #f9fafb; border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin: 8px 0; }
     .item { display: flex; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); align-items: center; flex-wrap: wrap; }
+    .chk-item { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .chk-item:last-child { border-bottom: 0; }
+    .chk-thumb { width: 52px; height: 52px; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 3px; flex-shrink: 0; }
+    .chk-size-sel { width: auto; padding: 4px 8px; font-size: 11px; font-weight: 700; border-radius: 6px; }
     .qty-box { display: flex; align-items: center; gap: 6px; }
     .qty-box button { width: 26px; height: 26px; border: 1px solid var(--line); background: #fff; border-radius: 6px; font-weight: bold; cursor: pointer; }
     .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; max-height: 92px; overflow-y: auto; }
@@ -166,13 +175,16 @@
     .prog-step { flex: 1; min-width: 60px; text-align: center; font-size: 10px; font-weight: 700; padding: 4px; border-radius: 6px; background: #e5e7eb; color: #4b5563; }
     .prog-step.done { background: var(--teal); color: #fff; }
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .stat-card { background: var(--teal-soft); border: 1px solid #bae6fd; border-radius: 10px; padding: 10px; }
+    .stat-card { background: var(--teal-soft); border: 1px solid #fed7aa; border-radius: 10px; padding: 10px; }
     .stat-card b { font-size: 16px; color: var(--teal); display: block; }
-    .note { background: #fdf2f8; border: 1px solid #fbcfe8; color: #9d174d; border-radius: 8px; padding: 9px; margin-top: 8px; font-size: 12px; }
+    .note { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: 8px; padding: 9px; margin-top: 8px; font-size: 12px; }
     .reply-box { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; border-radius: 8px; padding: 8px; margin-top: 6px; font-size: 12px; }
-    .bkash-box { background: #fff0f6; border: 1px solid #ffadd2; color: #9e1068; border-radius: 10px; padding: 10px; margin-top: 8px; }
-    .pay-option { display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; cursor: pointer; font-size: 13px; font-weight: 600; background: #fff; }
-    .pay-icon-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; }
+    .bkash-box { background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; border-radius: 10px; padding: 10px; margin-top: 8px; }
+    .pay-option { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; cursor: pointer; font-size: 13px; font-weight: 600; background: #fff; }
+    .pay-option input { width: auto; margin: 0; }
+    .pay-icon-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+    .bkash-logo-pill { display: inline-flex; align-items: center; gap: 3px; background: #e2136e; color: #fff; font-weight: 800; font-size: 11px; padding: 2px 7px; border-radius: 5px; letter-spacing: 0.2px; }
+    .nagad-logo-pill { display: inline-flex; align-items: center; gap: 3px; background: #f36f21; color: #fff; font-weight: 800; font-size: 11px; padding: 2px 7px; border-radius: 5px; }
     .desc-box { background: #f9fafb; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 8px 0; font-size: 12px; color: #374151; line-height: 1.45; }
 
     /* Toast Notification */
@@ -187,25 +199,25 @@
 
     /* Admin Order Alert Banner */
     .admin-order-alert {
-      background: #fef3c7; border: 1px solid #f59e0b; color: #78350f;
+      background: #fff7ed; border: 1px solid #fb923c; color: #9a3412;
       border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 700;
     }
 
-    /* Bottom Navigation Bar (5 Icons) */
+    /* Bottom Navigation Bar */
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
       background: #fff; border-top: 1px solid var(--line);
-      display: flex; justify-content: space-around; align-items: center; padding: 5px 4px;
+      display: flex; justify-content: space-around; align-items: center; padding: 5px 2px;
     }
     .bnav-btn {
       background: transparent; border: 0; color: #4b5563; font-size: 10px; font-weight: 700;
-      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; position: relative; padding: 2px 6px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; position: relative; padding: 2px 4px;
     }
     .bnav-btn .ico { font-size: 18px; }
     .bnav-btn.active { color: var(--pink); font-weight: 800; }
     .bnav-badge {
-      position: absolute; top: 0; right: 2px; background: var(--pink); color: #fff;
+      position: absolute; top: 0; right: 0; background: var(--pink); color: #fff;
       font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px;
     }
 
@@ -335,7 +347,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
           <a id="fbPageLink" href="https://facebook.com" target="_blank" rel="noopener" class="chip-btn" style="text-decoration:none;">📘 Facebook Page</a>
           <button type="button" class="chip-btn" onclick="show('message')">💬 Live Chat</button>
-          <button type="button" class="chip-btn" onclick="switchMsgTab('orders');show('message')">📦 Track Order</button>
+          <button type="button" class="chip-btn" onclick="show('orders_box')">📦 Placed Orders</button>
           <button type="button" class="chip-btn" onclick="openPolicyModal('privacy')">🔒 Privacy</button>
           <button type="button" class="chip-btn" onclick="openPolicyModal('terms')">📜 Terms</button>
           <button type="button" class="chip-btn" onclick="openPolicyModal('refund')">↩️ Refund Policy</button>
@@ -360,7 +372,7 @@
     <section id="message" class="panel hidden">
       <div style="display:flex;gap:14px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px;">
         <button class="chip-btn active" id="mTabChat" onclick="switchMsgTab('chat')">💬 Chat</button>
-        <button class="chip-btn" id="mTabOrders" onclick="switchMsgTab('orders')">📦 Orders</button>
+        <button class="chip-btn" id="mTabOrders" onclick="switchMsgTab('orders')">📦 Track Order</button>
       </div>
       <div id="msgChatPane">
         <p class="muted">অর্ডার, পেমেন্ট বা ডেলিভারি নিয়ে সাপোর্টে মেসেজ পাঠান:</p>
@@ -388,6 +400,19 @@
       </div>
     </section>
 
+    <!-- DEDICATED PLACED ORDERS INBOX -->
+    <section id="orders_box" class="panel hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <div>
+          <h2 style="margin:0;font-size:18px;">📦 Placed Orders</h2>
+          <p class="muted" style="margin:2px 0 0;">কেউ অর্ডার করলে সব অর্ডার এখানে একসাথে জমা হবে।</p>
+        </div>
+        <button class="btn light" onclick="show('home')">+ Shop More</button>
+      </div>
+      <input id="ordersBoxSearch" placeholder="Order ID, নাম বা ফোন নম্বর দিয়ে খুঁজুন..." oninput="drawPlacedOrdersBox()" style="margin-bottom:10px;">
+      <div id="placedOrdersList"></div>
+    </section>
+
     <!-- MY CART -->
     <section id="cart" class="panel hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -411,8 +436,9 @@
         <b>Shipping to:</b>
         <div class="field">Full Name<input id="buyer" placeholder="Md rifat Mia"></div>
         <div class="field">Mobile Number<input id="phone" placeholder="01320806371" inputmode="tel"></div>
+        <div class="field">Quick District Search (সহজে জেলা খুঁজুন)<input id="districtFilter" placeholder="জেলা খুঁজুন (যেমন: Dhaka, Chattogram, Brahmanbaria...)" oninput="filterDistrictDropdown()"></div>
         <div class="row">
-          <div class="field">District (৬৪ জেলা)
+          <div class="field">District (৬৪ জেলা — ৭ সেটে সাজানো)
             <select id="district" onchange="onDistrictChange()"><option value="">-- Select District --</option></select>
             <div class="chip-row" id="quickDistricts"></div>
           </div>
@@ -469,15 +495,15 @@
           <label class="pay-option">
             <input type="radio" name="payChoice" value="bKash" onchange="syncPaySelect(this.value)">
             <span class="pay-icon-badge">
-              <svg width="22" height="16" viewBox="0 0 24 18"><rect width="24" height="18" rx="3" fill="#e2136e"/><polygon points="5,4 15,9 8,14" fill="#fff"/></svg>
+              <span class="bkash-logo-pill">bKash</span>
               <span id="bkashOptLabel">bKash (01320806371)</span>
             </span>
           </label>
           <label class="pay-option">
             <input type="radio" name="payChoice" value="Nagad" onchange="syncPaySelect(this.value)">
             <span class="pay-icon-badge">
-              <svg width="22" height="16" viewBox="0 0 24 18"><rect width="24" height="18" rx="3" fill="#f97316"/><path d="M7 13L12 4l5 9h-3l-2-4-2 4z" fill="#fff"/></svg>
-              Nagad
+              <span class="nagad-logo-pill">নগদ</span>
+              <span>Nagad</span>
             </span>
           </label>
           <label class="pay-option">
@@ -534,10 +560,10 @@
       </div>
 
       <div id="userDash" class="hidden">
-        <!-- Top Teal Profile Banner -->
-        <div style="background:linear-gradient(180deg,#bceaf0 0%,#d7f3f7 100%);padding:16px 14px 18px;border-radius:0 0 14px 14px;display:flex;justify-content:space-between;align-items:center;">
+        <!-- Top Orange Profile Banner -->
+        <div style="background:linear-gradient(180deg,#ffedd5 0%,#fff7ed 100%);padding:16px 14px 18px;border-radius:0 0 14px 14px;display:flex;justify-content:space-between;align-items:center;border:1px solid #fed7aa;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img id="accAvatarImg" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'" alt="Profile" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #fff;">
+            <img id="accAvatarImg" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'" alt="Profile" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #ea580c;">
             <div>
               <div id="userTitle" style="font-size:17px;font-weight:700;color:#111827;">Md rifat Mia</div>
               <div onclick="show('wishlist')" style="font-size:12px;color:#374151;cursor:pointer;margin-top:2px;">
@@ -577,7 +603,7 @@
         <!-- Order Cards List -->
         <div id="myOrders" style="margin-top:8px;"></div>
 
-        <!-- Pink Divider & 5 Action Icons -->
+        <!-- Orange Divider & 5 Action Icons -->
         <div style="background:#fff;margin-top:10px;padding:12px 10px;border-radius:10px;border:1px solid var(--line);">
           <div style="width:14px;height:3px;background:var(--pink);border-radius:999px;margin:0 auto 12px;"></div>
           <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center;">
@@ -616,7 +642,7 @@
 
       <div id="adminarea" class="hidden">
         <div id="adminOrderBanner" class="admin-order-alert hidden">
-          <span id="adminOrderBannerText">🔔 নতুন অর্ডার এসেছে!</span>
+          <span id="adminOrderBannerText">🔔 নতুন অর্ডার আপডেট এসেছে!</span>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" id="bannerWaBtn" class="btn btn-wa hidden" style="padding:5px 10px;font-size:11px;" onclick="sendLatestOrderWa()">📲 WhatsApp Alert</button>
             <button type="button" class="btn success" style="padding:5px 10px;font-size:11px;" onclick="ackAdminOrders()">Seen</button>
@@ -705,11 +731,12 @@
 
   <div id="rbmToast" class="rbm-toast"></div>
 
-  <!-- 5-Button Bottom Navigation (Home, Categories, Message, Cart, Account) -->
+  <!-- 6-Button Bottom Navigation with Dedicated Orders Icon -->
   <nav class="bottom-nav">
     <button class="bnav-btn active" id="bnav_home" onclick="show('home')"><span class="ico">🏠</span>Home</button>
     <button class="bnav-btn" id="bnav_categories" onclick="show('categories')"><span class="ico">⊞</span>Categories</button>
     <button class="bnav-btn" id="bnav_message" onclick="show('message')"><span class="ico">💬</span>Message</button>
+    <button class="bnav-btn" id="bnav_orders_box" onclick="show('orders_box')"><span class="ico">📦</span>Orders<span class="bnav-badge" id="oc">0</span></button>
     <button class="bnav-btn" id="bnav_cart" onclick="show('cart')"><span class="ico">🛒</span>Cart<span class="bnav-badge" id="cc">0</span></button>
     <button class="bnav-btn" id="bnav_account" onclick="show('account')"><span class="ico">👤</span>Account</button>
   </nav>
@@ -761,7 +788,7 @@
         <button type="button" id="rbmModalAddBtn" class="modal-cart-btn">Add to Cart</button>
         <button type="button" id="rbmModalOrderBtn" class="modal-buy-btn">Buy Now</button>
       </div>
-      <button type="button" id="rbmModalWaBtn" class="modal-wa-btn" onclick="orderOnWhatsApp()">📲 Order on WhatsApp</button>
+      <button type="button" id="rbmModalWaBtn" class="modal-wa-btn" onclick="orderOnWhatsApp()">📲 ছবি ও বিবরণসহ WhatsApp-এ অর্ডার করুন</button>
 
       <hr style="margin:12px 0;border:0;border-top:1px solid var(--line);">
       <b>Ratings and Reviews</b>
@@ -964,6 +991,54 @@
     let selectedCat = 'All', activeLeftCat = 'Groceries', accOrderTab = 'All', discOnly = false, flashOnly = false, orderFilter = 'All', msgFilter = 'All';
     let currentModalProductId = null, currentImages = [], currentColors = [], currentImgIndex = 0, toastTimer = null, heroSlideIdx = 0;
 
+    function syncOrderBadge() {
+      const orders = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
+      if ($('oc')) $('oc').textContent = orders.length;
+    }
+
+    function drawPlacedOrdersBox() {
+      syncOrderBadge();
+      const box = $('placedOrdersList');
+      if (!box) return;
+      let orders = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
+      const q = ($('ordersBoxSearch') && $('ordersBoxSearch').value || '').trim().toLowerCase();
+      if (q) {
+        orders = orders.filter(o =>
+          String(o.id).toLowerCase().includes(q) ||
+          String(o.name || '').toLowerCase().includes(q) ||
+          String(o.phone || '').toLowerCase().includes(q)
+        );
+      }
+      if (!orders.length) {
+        box.innerHTML = `<div class="summary" style="text-align:center;padding:18px;"><b style="color:var(--pink);">এখনো কোনো অর্ডার জমা হয়নি</b><p class="muted">কেউ অর্ডার করলে এখানে একসাথে জমা হবে।</p></div>`;
+        return;
+      }
+      box.innerHTML = orders.map(o => {
+        const itemsHtml = (o.items || []).map(i =>
+          `<div style="font-size:12px;color:#374151;padding:2px 0;">• ${escapeHTML(i.name)} (${escapeHTML(i.size || 'Free Size')}) × ${i.qty} = <b>৳${i.price * i.qty}</b></div>`
+        ).join('');
+        const canCancel = o.status === 'New Order';
+        return `
+          <div class="summary">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div><b>Order #${escapeHTML(o.id)}</b> <span class="muted">• ${escapeHTML(o.created || '')}</span></div>
+              <span class="status-pill status-${o.status.split(' ')[0]}">${escapeHTML(o.status)}</span>
+            </div>
+            <div style="margin-top:6px;font-size:12px;"><b>ক্রেতা:</b> ${escapeHTML(o.name)} (${escapeHTML(o.phone)}) • <b>ঠিকানা:</b> ${escapeHTML(o.address || '')}</div>
+            <div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);">${itemsHtml}</div>
+            <div style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div>মোট: <b style="color:var(--pink);font-size:15px;">৳${o.total}</b> <span class="muted">(${escapeHTML(o.payment)})</span></div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn light" style="padding:6px 10px;font-size:11px;" onclick="printInvoice('${o.id}')">🖨️ Invoice</button>
+                <button type="button" class="btn btn-wa" style="padding:6px 10px;font-size:11px;" onclick='sendOrderToWhatsApp(${JSON.stringify(o).replace(/'/g, "&#39;")})'>📲 WhatsApp</button>
+                ${canCancel ? `<button type="button" class="btn danger" style="padding:6px 10px;font-size:11px;" onclick="cancelCustomerOrder('${o.id}')">Cancel</button>` : ''}
+              </div>
+            </div>
+            ${renderProgress(o.status)}
+          </div>`;
+      }).join('');
+    }
+
     function renderHeroSlide() {
       const sl = HERO_SLIDES[heroSlideIdx % HERO_SLIDES.length];
       const box = $('heroSlider');
@@ -1007,7 +1082,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
     function playAlertTone() {
@@ -1027,12 +1102,18 @@
       } catch (_) {}
     }
 
-    function triggerBrowserOrderNotif(order) {
+    function triggerBrowserOrderNotif(order, isCancel = false) {
       try {
         if ('Notification' in window && Notification.permission === 'granted') {
-          new Notification(`নতুন অর্ডার #${order.id}`, {
-            body: `${order.name} (${order.phone}) - ৳${order.total} [${order.thana}, ${order.district}]`
-          });
+          if (isCancel) {
+            new Notification(`অর্ডার ক্যানসেল হয়েছে #${order.id}`, {
+              body: `${order.name} (${order.phone}) অর্ডারটি বাতিল করেছেন — ৳${order.total}`
+            });
+          } else {
+            new Notification(`নতুন অর্ডার #${order.id}`, {
+              body: `${order.name} (${order.phone}) - ৳${order.total} [${order.thana}, ${order.district}]`
+            });
+          }
         }
       } catch (_) {}
     }
@@ -1045,7 +1126,7 @@
       if (dot) dot.classList.toggle('show', unackedOrders > 0);
       if (banner) {
         banner.classList.toggle('hidden', unackedOrders <= 0);
-        if (bannerText) bannerText.textContent = `🔔 নতুন ${unackedOrders}টি অর্ডার এসেছে! নিচে Order List চেক করুন।`;
+        if (bannerText) bannerText.textContent = `🔔 ${unackedOrders}টি নতুন অর্ডার/ক্যানসেল নোটিফিকেশন এসেছে! নিচে Order List চেক করুন।`;
         if (waBtn) waBtn.classList.toggle('hidden', !latestOrderObj);
       }
     }
@@ -1079,6 +1160,37 @@
       return `${s} • ${c}`;
     }
 
+    function getWaPhoneNumber() {
+      let phone = (storeCfg.waPhone || storeCfg.phone || '01320806371').replace(/[^0-9]/g, '');
+      if (phone.startsWith('01') && phone.length === 11) phone = '88' + phone;
+      return phone;
+    }
+
+    function sendProductToWhatsApp(e, productId, customQty = 1, customSize = 'Free Size', customColor = '') {
+      if (e) e.stopPropagation();
+      const p = products.find(x => x.id === productId);
+      if (!p) return;
+      const qty = Math.min(20, Math.max(1, Number(customQty) || 1));
+      const defaultColor = (Array.isArray(p.colors) && p.colors[0]) ? p.colors[0] : 'Free Size';
+      const variant = buildVariantLabel(customSize, customColor || defaultColor);
+      const imgList = (Array.isArray(p.imgs) && p.imgs.length ? p.imgs : [p.img || FALLBACK_IMG]).filter(Boolean);
+      const photosText = imgList.map((url, idx) => `ছবি ${idx + 1}: ${url}`).join('\n');
+      const phone = getWaPhoneNumber();
+      const msg = [
+        `হ্যালো ${storeCfg.name || 'RBM Online Shop'}, আমি এই পণ্যটি অর্ডার করতে চাই:`,
+        `• পণ্য: ${p.name}`,
+        `• SKU: ${p.sku || 'N/A'}`,
+        `• ক্যাটাগরি: ${p.cat || 'General'}`,
+        `• ভ্যারিয়েন্ট: ${variant}`,
+        `• পরিমাণ: ${qty}`,
+        `• একক দাম: ৳${p.price}`,
+        `• মোট মূল্য: ৳${p.price * qty}`,
+        p.desc ? `• বিবরণ: ${p.desc}` : '',
+        photosText
+      ].filter(Boolean).join('\n');
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
     function shareProduct() {
       const p = products.find(x => x.id === currentModalProductId);
       if (!p) return;
@@ -1097,19 +1209,19 @@
       const p = products.find(x => x.id === currentModalProductId);
       if (!p) return;
       const qty = Math.min(20, Math.max(1, Number($('modalQty').value) || 1));
-      const variant = buildVariantLabel($('modalSize').value, getSelectedColorLabel());
-      let phone = (storeCfg.waPhone || storeCfg.phone || '01320806371').replace(/[^0-9]/g, '');
-      if (phone.startsWith('01') && phone.length === 11) phone = '88' + phone;
-      const msg = `হ্যালো ${storeCfg.name || 'RBM Online Shop'}, আমি এই পণ্যটি অর্ডার করতে চাই:\n• পণ্য: ${p.name}\n• SKU: ${p.sku}\n• ভ্যারিয়েন্ট: ${variant}\n• পরিমাণ: ${qty}\n• মোট মূল্য: ৳${p.price * qty}`;
-      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+      const sizeVal = $('modalSize').value;
+      const colorVal = getSelectedColorLabel();
+      sendProductToWhatsApp(null, p.id, qty, sizeVal, colorVal);
     }
 
     function sendOrderToWhatsApp(order) {
-      let phone = (storeCfg.waPhone || storeCfg.phone || '01320806371').replace(/[^0-9]/g, '');
-      if (phone.startsWith('01') && phone.length === 11) phone = '88' + phone;
-      const itemsText = (order.items || []).map(i => `- ${i.name} (${i.size}) x${i.qty} = ৳${i.price * i.qty}`).join('\n');
+      const phone = getWaPhoneNumber();
+      const itemsText = (order.items || []).map(i => {
+        const imgLine = i.img ? `\n   ছবি: ${i.img}` : '';
+        return `- ${i.name} (${i.size}) x${i.qty} = ৳${i.price * i.qty}${imgLine}`;
+      }).join('\n');
       const payExtra = order.payment !== 'Cash on Delivery' ? `\nওয়ালেট/ট্রানজেকশন: ${order.bkashSender || ''} | TrxID: ${order.bkashTrx || ''}` : '';
-      const txt = `🔔 নতুন অর্ডার (${order.id})\nনাম: ${order.name}\nফোন: ${order.phone}\nজেলা/থানা: ${order.thana || ''}, ${order.district || ''}\nঠিকানা: ${order.address}\nপেমেন্ট: ${order.payment}${payExtra}\nআইটেম:\n${itemsText}\nমোট: ৳${order.total}`;
+      const txt = `🔔 অর্ডার আপডেট (${order.id}) [${order.status}]\nনাম: ${order.name}\nফোন: ${order.phone}\nজেলা/থানা: ${order.thana || ''}, ${order.district || ''}\nঠিকানা: ${order.address}\nপেমেন্ট: ${order.payment}${payExtra}\nআইটেম:\n${itemsText}\nমোট: ৳${order.total}`;
       window.open(`https://wa.me/${phone}?text=${encodeURIComponent(txt)}`, '_blank');
     }
 
@@ -1127,9 +1239,23 @@
         saveProducts();
       }
       localStorage.setItem('rbmOrders', JSON.stringify(orders));
+
+      latestOrderObj = target;
+      localStorage.setItem('rbmLatestOrder', JSON.stringify(target));
+      unackedOrders += 1;
+      localStorage.setItem('rbmUnackedOrders', String(unackedOrders));
+      updateAdminNotifUI();
+      playAlertTone();
+      triggerBrowserOrderNotif(target, true);
+
       render();
       renderAccount();
-      showToast('অর্ডারটি বাতিল করা হয়েছে');
+      drawPlacedOrdersBox();
+      if (sessionStorage.rbmAdmin === 'yes') {
+        drawAdminStats();
+        drawOrders();
+      }
+      showToast(`🔔 নোটিফিকেশন: অর্ডার #${orderId} ক্যানসেল করা হয়েছে`);
     }
 
     function getAvgRating(p) {
@@ -1167,6 +1293,7 @@
       if ($('setOutFee')) $('setOutFee').value = of;
       if ($('setFbUrl')) $('setFbUrl').value = fb;
       updateAdminNotifUI();
+      syncOrderBadge();
     }
 
     function saveStoreSettings() {
@@ -1234,10 +1361,31 @@
       catch (e) { alert('Storage is full. Please use smaller images or Image URL.'); return false; }
     }
 
+    function filterDistrictDropdown() {
+      const q = ($('districtFilter') && $('districtFilter').value || '').trim().toLowerCase();
+      const distSelect = $('district');
+      const prevVal = distSelect.value;
+      const baseDistricts = Object.keys(BD_LOCATIONS);
+      const filteredBase = q ? baseDistricts.filter(d => d.toLowerCase().includes(q)) : baseDistricts;
+
+      let opts = '<option value="">-- Select District (৬৪ জেলা × ৭) --</option>';
+      for (let rep = 1; rep <= 7; rep++) {
+        opts += `<optgroup label="--- সব জেলা (Set ${rep}/7) ---">`;
+        filteredBase.forEach(d => {
+          opts += `<option value="${escapeHTML(d)}">${escapeHTML(d)} (${rep}/7)</option>`;
+        });
+        opts += `</optgroup>`;
+      }
+      distSelect.innerHTML = opts;
+      if (prevVal && filteredBase.includes(prevVal)) distSelect.value = prevVal;
+
+      $('quickDistricts').innerHTML = filteredBase.map(d =>
+        `<button type="button" class="chip-btn ${prevVal === d ? 'active' : ''}" data-dist="${escapeHTML(d)}" onclick="pickDistrict('${escapeHTML(d)}')">${escapeHTML(d)}</button>`
+      ).join('');
+    }
+
     function initLocations() {
-      const distSelect = $('district'), districts = Object.keys(BD_LOCATIONS);
-      distSelect.innerHTML = '<option value="">-- Select District (৬৪ জেলা) --</option>' + districts.map(d => `<option value="${escapeHTML(d)}">${escapeHTML(d)}</option>`).join('');
-      $('quickDistricts').innerHTML = districts.map(d => `<button type="button" class="chip-btn" data-dist="${escapeHTML(d)}" onclick="pickDistrict('${escapeHTML(d)}')">${escapeHTML(d)}</button>`).join('');
+      filterDistrictDropdown();
     }
     function pickDistrict(dist) { $('district').value = dist; onDistrictChange(); }
     function onDistrictChange() {
@@ -1256,11 +1404,12 @@
     function togglePaymentBox() { const m = $('pay').value; $('codNote').classList.toggle('hidden', m !== 'Cash on Delivery'); $('bkashBox').classList.toggle('hidden', m === 'Cash on Delivery'); }
 
     function show(id) {
-      ['home', 'categories', 'message', 'cart', 'checkout', 'wishlist', 'account', 'admin'].forEach(x => $(x).classList.toggle('hidden', x !== id));
+      ['home', 'categories', 'message', 'orders_box', 'cart', 'checkout', 'wishlist', 'account', 'admin'].forEach(x => $(x).classList.toggle('hidden', x !== id));
       document.querySelectorAll('.bnav-btn').forEach(btn => btn.classList.remove('active'));
       if ($('bnav_' + id)) $('bnav_' + id).classList.add('active');
       if (id === 'categories') renderCategoriesSplit();
       if (id === 'message') renderMessagesPane();
+      if (id === 'orders_box') drawPlacedOrdersBox();
       if (id === 'wishlist') drawWishlist();
       if (id === 'cart') drawCart();
       if (id === 'checkout') {
@@ -1336,13 +1485,17 @@
               ${hasDisc ? `<span class="p-was">৳${p.oldPrice}</span><span class="p-off">-${discPct}%</span>` : ''}
             </div>
             <div class="p-del">${p.stock > 0 ? 'FREE delivery' : '<span style="color:#dc2626">Out of Stock</span>'}</div>
-            <button class="p-add-btn" ${p.stock <= 0 ? 'disabled' : ''} onclick="event.stopPropagation(); addCart(${p.id}, 1, 'Free Size')">Add to Cart</button>
+            <div class="p-actions">
+              <button class="p-add-btn" ${p.stock <= 0 ? 'disabled' : ''} onclick="event.stopPropagation(); addCart(${p.id}, 1, 'Free Size')">Add to Cart</button>
+              <button class="p-wa-btn" onclick="sendProductToWhatsApp(event, ${p.id}, 1, 'Free Size')">📲 WhatsApp-এ ছবি ও বিবরণ</button>
+            </div>
           </div>
         </article>`;
     }
 
     function render() {
       $('wc').textContent = wishIds.length;
+      syncOrderBadge();
       let q = $('search').value.toLowerCase();
       let cats = ['All', 'Men', 'Women', 'Phones', 'Watches', 'Groceries', 'Electronics', 'Fashion', ...new Set([...products.map(p => p.cat), ...extraCats])];
       cats = [...new Set(cats)];
@@ -1480,9 +1633,14 @@
       let x = cart[idx]; if (!x) return;
       x.qty = Math.min(Math.min(20, x.stock || 20), Math.max(0, x.qty + delta));
       if (x.qty === 0) cart.splice(idx, 1);
-      persistCart(); drawCart();
+      persistCart(); drawCart(); updateTotal();
     }
-    function removeCartItem(idx) { cart.splice(idx, 1); persistCart(); drawCart(); }
+    function changeCheckoutItemSize(idx, newSize) {
+      let x = cart[idx]; if (!x) return;
+      x.size = newSize;
+      persistCart(); updateTotal();
+    }
+    function removeCartItem(idx) { cart.splice(idx, 1); persistCart(); drawCart(); updateTotal(); }
     function clearCart() { if (!cart.length) return; cart = []; persistCart(); drawCart(); showToast('কার্ট খালি করা হয়েছে'); }
     function subtotal() { return cart.reduce((s, x) => s + x.price * x.qty, 0); }
 
@@ -1492,7 +1650,10 @@
       } else {
         $('cartitems').innerHTML = cart.map((x, idx) => `
           <div class="item">
-            <span>${escapeHTML(x.name)} (${escapeHTML(x.size || 'Free Size')}) — ৳${x.price}</span>
+            <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:180px;">
+              <img src="${(x.imgs && x.imgs[0]) || x.img || FALLBACK_IMG}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" class="chk-thumb" alt="">
+              <span><b>${escapeHTML(x.name)}</b> <span class="muted">(${escapeHTML(x.size || 'Free Size')})</span> — ৳${x.price}</span>
+            </div>
             <div class="qty-box">
               <button onclick="changeCartQty(${idx}, -1)">-</button><b>${x.qty}</b><button onclick="changeCartQty(${idx}, 1)">+</button>
               <b style="margin-left:6px;">৳${x.price * x.qty}</b>
@@ -1512,7 +1673,27 @@
     }
     function updateTotal() {
       if ($('checkoutItemsList')) {
-        $('checkoutItemsList').innerHTML = cart.map(x => `<div class="item"><span>${escapeHTML(x.name)} (${escapeHTML(x.size)}) × ${x.qty}</span><b>৳${x.price * x.qty}</b></div>`).join('') || '<span class="muted">No items</span>';
+        const sizes = ['Free Size', 'S', 'M', 'L', 'XL'];
+        $('checkoutItemsList').innerHTML = cart.map((x, idx) => {
+          const thumb = (x.imgs && x.imgs[0]) || x.img || FALLBACK_IMG;
+          const opts = sizes.map(s => `<option value="${s}" ${(x.size || 'Free Size') === s ? 'selected' : ''}>${s}</option>`).join('');
+          return `
+            <div class="chk-item">
+              <img src="${thumb}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" class="chk-thumb" alt="">
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:12px;font-weight:700;line-height:1.3;">${escapeHTML(x.name)}</div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px;">
+                  <select class="chk-size-sel" onchange="changeCheckoutItemSize(${idx}, this.value)">${opts}</select>
+                  <div class="qty-box">
+                    <button type="button" onclick="changeCartQty(${idx}, -1)">-</button>
+                    <b>${x.qty}</b>
+                    <button type="button" onclick="changeCartQty(${idx}, 1)">+</button>
+                  </div>
+                  <b style="color:var(--pink);margin-left:auto;">৳${x.price * x.qty}</b>
+                </div>
+              </div>
+            </div>`;
+        }).join('') || '<span class="muted">No items</span>';
       }
       let sub = subtotal(), disc = calcDiscount(sub), d = sub >= 1000 ? 0 : Number($('zone').value);
       let payTotal = Math.max(0, sub - disc) + d;
@@ -1590,6 +1771,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div><b style="color:#166534;">🔔 Order Placed — ${escapeHTML(order.id)}</b><br><span class="muted">Total: <b>৳${order.total}</b> • ${escapeHTML(order.payment)} • ${escapeHTML(order.thana || '')}, ${escapeHTML(order.district || '')}</span></div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn light" onclick="show('orders_box')">📦 Orders</button>
             <button class="btn btn-wa" onclick='sendOrderToWhatsApp(${JSON.stringify(order).replace(/'/g, "&#39;")})'>📲 WhatsApp Notify</button>
             <button class="btn light" onclick="printInvoice('${escapeHTML(order.id)}')">🖨️ Invoice</button>
           </div>
@@ -1705,12 +1887,13 @@
       unackedOrders += 1;
       localStorage.setItem('rbmUnackedOrders', String(unackedOrders));
       updateAdminNotifUI();
+      syncOrderBadge();
       playAlertTone();
-      triggerBrowserOrderNotif(order);
+      triggerBrowserOrderNotif(order, false);
 
       renderLastOrderSlip(order);
-      showToast(`🔔 নতুন অর্ডার #${order.id} • WhatsApp নোটিফিকেশন প্রস্তুত`);
-      cart = []; persistCart(); render(); show('home');
+      showToast(`🔔 নতুন অর্ডার #${order.id} • Orders সেকশনে জমা হয়েছে`);
+      cart = []; persistCart(); render(); show('orders_box');
 
       if (storeCfg.autoWa === 'yes') {
         setTimeout(() => sendOrderToWhatsApp(order), 350);
@@ -1826,17 +2009,17 @@
     function deleteOrderRecord(id) {
       if (!confirm('অর্ডারটি ডিলিট করবেন?')) return;
       localStorage.setItem('rbmOrders', JSON.stringify(JSON.parse(localStorage.getItem('rbmOrders') || '[]').filter(o => o.id !== id)));
-      drawOrders(); drawAdminStats(); drawStorageMeter();
+      drawOrders(); drawPlacedOrdersBox(); drawAdminStats(); drawStorageMeter();
     }
     function deleteCancelledOrders() {
       if (!confirm('সব Cancelled অর্ডার ডিলিট করবেন?')) return;
       localStorage.setItem('rbmOrders', JSON.stringify(JSON.parse(localStorage.getItem('rbmOrders') || '[]').filter(o => o.status !== 'Cancelled')));
-      drawOrders(); drawAdminStats(); drawStorageMeter();
+      drawOrders(); drawPlacedOrdersBox(); drawAdminStats(); drawStorageMeter();
     }
     function updateOrderStatus(id, status) {
       let orders = JSON.parse(localStorage.getItem('rbmOrders') || '[]'), o = orders.find(x => x.id === id);
       if (o) o.status = status;
-      localStorage.setItem('rbmOrders', JSON.stringify(orders)); drawOrders(); drawAdminStats(); showToast(`Status: ${status}`);
+      localStorage.setItem('rbmOrders', JSON.stringify(orders)); drawOrders(); drawPlacedOrdersBox(); drawAdminStats(); showToast(`Status: ${status}`);
     }
     function drawOrders() {
       let a = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
@@ -1912,11 +2095,11 @@
         if (Array.isArray(d.products)) { products = d.products; saveProducts(); }
         if (Array.isArray(d.orders)) localStorage.setItem('rbmOrders', JSON.stringify(d.orders));
         if (Array.isArray(d.msgs)) localStorage.setItem('rbmMsgs', JSON.stringify(d.msgs));
-        applyStoreCfg(); render(); alert('রিস্টোর হয়েছে।');
+        applyStoreCfg(); render(); drawPlacedOrdersBox(); alert('রিস্টোর হয়েছে।');
       } catch (e) { alert('সঠিক JSON দিন।'); }
     }
 
-    renderHeroSlide(); applyStoreCfg(); initLocations(); persistCart(); renderAccount(); render();
+    renderHeroSlide(); applyStoreCfg(); initLocations(); persistCart(); syncOrderBadge(); renderAccount(); render();
   </script>
 </body>
   </html>
