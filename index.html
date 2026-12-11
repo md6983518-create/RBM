@@ -2679,3 +2679,26 @@
   </script>
 </body>
   </html>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBd-goddoIsMxEx_5KlRBBMpXGInwx6fbU",
+      authDomain: "rbm-online-shop.firebaseapp.com",
+      projectId: "rbm-online-shop",
+      storageBucket: "rbm-online-shop.firebasestorage.app",
+      messagingSenderId: "467743948026",
+      appId: "1:467743948026:web:d20e53573c981619fadd43",
+      measurementId: "G-E2WFX03SWX"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.rbmDb = db;
+    window.fbAddDoc = addDoc;
+    window.fbGetDocs = getDocs;
+    window.fbCollection = collection;
+  </script>
+</body>
