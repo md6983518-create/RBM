@@ -256,7 +256,8 @@
     .review-box { background: #f9fafb; border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin-top: 6px; font-size: 12px; }
     .verified-buyer-pill { display: inline-block; background: #dcfce7; color: #166534; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; margin-left: 6px; }
   </style>
-  </head><body>
+</head>
+<body>
   <header>
     <div class="hdr-top">
       <div class="search-box">
@@ -407,7 +408,9 @@
         </div>
         <div id="trackResult" style="margin-top:10px;"></div>
       </div>
-          </section><!-- DEDICATED PLACED ORDERS INBOX -->
+    </section>
+
+    <!-- DEDICATED PLACED ORDERS INBOX -->
     <section id="orders_box" class="panel hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
         <div>
@@ -700,7 +703,8 @@
       </div>
     </section>
   </main>
-<div id="rbmToast" class="rbm-toast"></div>
+
+  <div id="rbmToast" class="rbm-toast"></div>
 
   <!-- 6-Button Bottom Navigation -->
   <nav class="bottom-nav">
@@ -1502,7 +1506,9 @@
     };
     let cart = JSON.parse(localStorage.getItem('rbmCart') || '[]');
     let selectedCat = 'All', activeLeftCat = 'Groceries', accOrderTab = 'All', discOnly = false, flashOnly = false, orderFilter = 'All', msgFilter = 'All';
-    let currentModalProductId = null, currentImages = [], currentColors = [], currentImgIndex = 0, toastTimer = null, heroSlideIdx = 0;function syncOrderBadge() {
+    let currentModalProductId = null, currentImages = [], currentColors = [], currentImgIndex = 0, toastTimer = null, heroSlideIdx = 0;
+
+    function syncOrderBadge() {
       const orders = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
       if ($('oc')) $('oc').textContent = orders.length;
     }
@@ -2672,4 +2678,4 @@
     applyStoreCfg(); initLocations(); persistCart(); syncOrderBadge(); renderAccount(); applyLanguage();
   </script>
 </body>
-</html>
+  </html>
