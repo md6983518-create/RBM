@@ -1508,6 +1508,39 @@
     let selectedCat = 'All', activeLeftCat = 'Groceries', accOrderTab = 'All', discOnly = false, flashOnly = false, orderFilter = 'All', msgFilter = 'All';
     let currentModalProductId = null, currentImages = [], currentColors = [], currentImgIndex = 0, toastTimer = null, heroSlideIdx = 0;
 
+    // --- Firebase Firestore Helper Functions ---
+    async function syncOrderToFirestore(orderObj) {
+      if (!window.rbmDb || !window.fbAddDoc || !window.fbCollection) return;
+      try {
+        await window.fbAddDoc(window.fbCollection(window.rbmDb, "orders"), orderObj);
+      } catch (err) {
+        console.error("Firestore order error:", err);
+      }
+    }
+
+    async function syncProductToFirestore(productObj) {
+      if (!window.rbmDb || !window.fbAddDoc || !window.fbCollection) return;
+      try {
+        await window.fbAddDoc(window.fbCollection(window.rbmDb, "products"), productObj);
+      } catch (err) {
+        console.error("Firestore product error:", err);
+      }
+    }
+
+    async function loadProductsFromFirestore() {
+      if (!window.rbmDb || !window.fbGetDocs || !window.fbCollection) return;
+      try {
+        const snap = await window.fbGetDocs(window.fbCollection(window.rbmDb, "products"));
+        const cloudProds = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        if (cloudProds.length) {
+          products = [...cloudProds, ...products];
+          render();
+        }
+      } catch (err) {
+        console.error("Firestore load products error:", err);
+      }
+    }
+
     function syncOrderBadge() {
       const orders = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
       if ($('oc')) $('oc').textContent = orders.length;
@@ -2452,6 +2485,7 @@
       };
       let orders = JSON.parse(localStorage.getItem('rbmOrders') || '[]');
       orders.unshift(order); localStorage.setItem('rbmOrders', JSON.stringify(orders));
+      syncOrderToFirestore(order);
 
       latestOrderObj = order;
       localStorage.setItem('rbmLatestOrder', JSON.stringify(order));
@@ -2507,8 +2541,10 @@
 
       const finishAdd = (imgs) => {
         if (!imgs.length) return alert(currentLang === 'bn' ? 'অন্তত একটি ছবি প্রয়োজন।' : 'At least one image is required.');
-        products.unshift({ id: Date.now(), sku, name, desc, oldPrice, price, stock, cat, colors, likes: 0, reviews: [], imgs, img: imgs[0] });
+        const newProd = { id: Date.now(), sku, name, desc, oldPrice, price, stock, cat, colors, likes: 0, reviews: [], imgs, img: imgs[0] };
+        products.unshift(newProd);
         if (saveProducts()) {
+          syncProductToFirestore(newProd);
           $('pname').value = ''; $('pdesc').value = ''; $('pold').value = ''; $('pprice').value = ''; $('pcolors').value = ''; $('pimgurl').value = ''; $('photo').value = '';
           render(); drawAdminProducts(); drawAdminStats(); drawStorageMeter(); showToast(currentLang === 'bn' ? 'যোগ হয়েছে' : 'Added');
         } else products.shift();
@@ -2677,9 +2713,9 @@
 
     applyStoreCfg(); initLocations(); persistCart(); syncOrderBadge(); renderAccount(); applyLanguage();
   </script>
-</body>
-  </html>
-<script type="module">
+
+  <!-- Firebase & Firestore সংযোগ -->
+  <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -2700,5 +2736,10 @@
     window.fbAddDoc = addDoc;
     window.fbGetDocs = getDocs;
     window.fbCollection = collection;
+
+    if (typeof loadProductsFromFirestore === "function") {
+      loadProductsFromFirestore();
+    }
   </script>
 </body>
+  </html>
